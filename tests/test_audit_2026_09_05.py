@@ -99,8 +99,12 @@ def test_pdf_never_splits_a_number_in_half(admin_client):
     reader = pypdf.PdfReader(io.BytesIO(admin_client.get("/doc/1/export.pdf").data))
     lines = [ln.strip() for page in reader.pages
              for ln in (page.extract_text() or "").splitlines() if ln.strip()]
+    # Цели думи, не цели редове: pypdf 7 извлича реда на таблицата като ЕДИН
+    # текстов ред („84213990 PO-2026-0001 10 …“), pypdf 6 — по клетка на ред.
+    # Разкъсано число („842139“ + „90“) пак не е цяла дума и тестът пада.
+    words = {w for ln in lines for w in ln.split()}
     for value in ("84213990", "PO-2026-0001", "120.5000", "12.5000", "3750.00"):
-        assert value in lines, (
+        assert value in words, (
             "находка №2: %r е разкъсано между редовете в PDF-а" % value)
 
 
