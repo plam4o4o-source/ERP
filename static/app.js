@@ -1835,6 +1835,70 @@ function bindPalletCardNet(block, form) {
                     form.dataset.palletTare);
 }
 
+/* Заявка (30.11.2026): „изчисляване на нетно на материали на палет“ — бутонът
+   „Нето от материалите“ в палетната карта праща редовете на картата към
+   сървъра (pallet_net.py), показва разбивката по редове и предлага да попълни
+   „Нето, кг“. При промяна на редовете/брутото резултатът се маха (остарял). */
+function bindPalletNetMaterials(block, form, getApi) {
+  var box = block.querySelector("[data-pnet]");
+  if (!box || box.dataset.pnetBound) return;
+  box.dataset.pnetBound = "1";
+  var btn = box.querySelector("[data-pnet-calc]");
+  var out = box.querySelector("[data-pnet-out]");
+  var gross = block.querySelector('input[data-field="gross"]');
+  var net = block.querySelector('input[data-field="net"]');
+  var csrfInput = form.querySelector('[name="csrf_token"]');
+  var busy = false;
+
+  function clearOut() { if (out.firstChild) out.textContent = ""; }
+  var table = block.querySelector("table.items");
+  if (table) {
+    table.addEventListener("input", clearOut);
+    table.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("button")) setTimeout(clearOut, 0);
+    });
+  }
+  if (gross) gross.addEventListener("input", clearOut);
+
+  btn.addEventListener("click", function () {
+    var api = getApi();
+    if (busy || !api) return;
+    busy = true;
+    btn.classList.add("btn-busy");
+    var fmt = block.querySelector('[data-field="items_format"]');
+    var body = new FormData();
+    body.append("csrf_token", csrfInput ? csrfInput.value : "");
+    body.append("items", JSON.stringify(api.collect()));
+    body.append("items_format", fmt ? fmt.value : "orders");
+    body.append("gross", gross ? gross.value : "");
+    fetchJsonSafe(box.dataset.url, { method: "POST", body: body })
+      .then(function (data) {
+        if (!data.ok) { out.textContent = data.error || t("generic_error", "Грешка."); return; }
+        out.innerHTML = data.html;  // сървърно рендиран (Jinja, екраниран) фрагмент
+      })
+      .catch(function (err) {
+        out.textContent = (err && err.sessionExpired)
+          ? SESSION_EXPIRED_MSG : t("request_error", "Грешка при заявката.");
+      })
+      .then(function () {
+        busy = false;
+        btn.classList.remove("btn-busy");
+      });
+  });
+
+  out.addEventListener("click", function (e) {
+    var fill = e.target.closest ? e.target.closest("[data-pnet-fill]") : null;
+    if (!fill || !net) return;
+    var value = fill.getAttribute("data-pnet-fill");
+    // Десетичният знак следва брутото („520,5“ → нето със запетая).
+    if (gross && gross.value.indexOf(",") >= 0) value = value.replace(".", ",");
+    net.value = value;
+    net.dispatchEvent(new Event("input", { bubbles: true }));
+    markAutofilled(net);
+    net.focus();
+  });
+}
+
 function initPalletMultiCard(form, itemsTables) {
   var root = document.getElementById("pallet-cards");
   if (!root || !form) return;
@@ -1849,6 +1913,10 @@ function initPalletMultiCard(form, itemsTables) {
     if (table && itemsTables[table.id]) bindPalletQtyTotal(block, itemsTables[table.id]);
     bindPalletMaterialLookup(table);
     bindPalletCardNet(block, form);
+    bindPalletNetMaterials(block, form, function () {
+      var tb = block.querySelector("table.items");
+      return tb ? itemsTables[tb.id] : null;
+    });
   });
 
   var addBtn = document.getElementById("pallet-add-card-btn");
@@ -2000,6 +2068,10 @@ function initPalletMultiCard(form, itemsTables) {
       bindPalletQtyTotal(block, itemsTables[table.id]);
       bindPalletMaterialLookup(table);
     }
+    bindPalletNetMaterials(block, form, function () {
+      var tb = block.querySelector("table.items");
+      return tb ? itemsTables[tb.id] : null;
+    });
   }
 
   cardBlocks().forEach(wireRemove);

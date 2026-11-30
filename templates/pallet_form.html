@@ -194,6 +194,13 @@
             <div class="pallet-total-qty" style="padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius);color:var(--fg-soft)">—</div>
           </div>
         </div>
+        {# Заявка (30.11.2026): нето на материалите = Σ брой × нето тегло от
+           справочника (pallet_net.py, app.js bindPalletNetMaterials). #}
+        <div class="pnet-box" data-pnet data-url="{{ url_for('pallet_net_from_materials') }}">
+          <button type="button" class="btn-secondary btn-small" data-pnet-calc>{{ icon('layers', 14) }} {{ _('Нето от материалите') }}</button>
+          <span class="field-hint">{{ _('брой × нето тегло за брой от справочника „Материали“, по редовете по-долу') }}</span>
+          <div class="pnet-out" data-pnet-out aria-live="polite"></div>
+        </div>
       </fieldset>
 
       <fieldset>
@@ -284,6 +291,13 @@
           <div><label>{{ _('Общ брой') }} / Total qty</label>
             <div class="pallet-total-qty" style="padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius);color:var(--fg-soft)">—</div>
           </div>
+        </div>
+        {# Заявка (30.11.2026): нето на материалите = Σ брой × нето тегло от
+           справочника (pallet_net.py, app.js bindPalletNetMaterials). #}
+        <div class="pnet-box" data-pnet data-url="{{ url_for('pallet_net_from_materials') }}">
+          <button type="button" class="btn-secondary btn-small" data-pnet-calc>{{ icon('layers', 14) }} {{ _('Нето от материалите') }}</button>
+          <span class="field-hint">{{ _('брой × нето тегло за брой от справочника „Материали“, по редовете по-долу') }}</span>
+          <div class="pnet-out" data-pnet-out aria-live="polite"></div>
         </div>
       </fieldset>
       <fieldset>

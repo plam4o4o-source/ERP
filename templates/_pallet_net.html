@@ -1,0 +1,61 @@
+{# Заявка (30.11.2026): нето на материалите на палета (pallet_net.py) —
+   разбивка по редове. Ползва се във формата на палетната карта (in_form,
+   отговор на /pallet/net-from-materials) и в изгледа на издадена карта. #}
+{% set status_text = {
+  'not_found': _('няма го в справочника'),
+  'no_weight': _('в справочника няма нето тегло'),
+  'no_code': _('няма код на материала'),
+  'bad_qty': _('броят не се разчита'),
+} %}
+<div class="pnet" data-pnet-complete="{{ 1 if net.complete else 0 }}">
+  <p class="pnet-summary">
+    {% if net.complete %}
+    {{ _('Нето на материалите:') }} <b class="pnet-total">{{ fmt_num(net.total) }} {{ _('кг') }}</b>
+    {% if net.over_gross %}
+    <span class="pnet-warn">{{ icon('alert', 14) }} {{ _('по-голямо от брутото (%(gross)s кг) — проверете количествата и теглата в справочника.', gross=fmt_num(net.gross)) }}</span>
+    {% elif net.packaging %}
+    <span class="pnet-muted">· {{ _('бруто %(gross)s кг → палет и опаковка %(pack)s кг', gross=fmt_num(net.gross), pack=fmt_num(net.packaging)) }}</span>
+    {% endif %}
+    {% else %}
+    <span class="pnet-warn">{{ icon('alert', 14) }} {{ _('Нетото не може да се изчисли изцяло: %(n)d от %(total)d реда нямат данни (виж таблицата).', n=net.problems, total=net.rows|length) }}</span>
+    {% if net.total and net.total != '0' %}<span class="pnet-muted">{{ _('Сбор само на редовете с данни: %(kg)s кг (непълен).', kg=fmt_num(net.total)) }}</span>{% endif %}
+    {% endif %}
+  </p>
+  {% if not in_form and net.recorded %}
+  <p class="pnet-recorded">
+    {{ _('Записано в картата нето: %(kg)s кг', kg=fmt_num(net.recorded)) }}
+    {% if net.complete %}{% if net.matches_recorded %}<span class="pnet-ok">✓ {{ _('съвпада') }}</span>{% else %}<span class="pnet-warn">· {{ _('различава се от изчисленото') }}</span>{% endif %}{% endif %}
+  </p>
+  {% endif %}
+  <div class="pnet-table-wrap">
+  <table class="list pnet-table">
+    <thead><tr>
+      <th>№</th><th>{{ _('Код на материала') }}</th><th>{{ _('Описание') }}</th>
+      <th class="n">{{ _('Брой') }}</th><th class="n">{{ _('Нето, кг/бр') }}</th><th class="n">{{ _('Нето, кг') }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in net.rows %}
+    <tr class="{{ 'is-problem' if r.status != 'ok' }}">
+      <td>{{ r.no }}</td><td>{{ r.code or '—' }}</td><td>{{ r.description or '—' }}</td>
+      <td class="n">{{ fmt_num(r.qty) or '—' }}</td>
+      <td class="n">{{ fmt_num(r.net_pc) or '—' }}</td>
+      <td class="n">{% if r.status == 'ok' %}{{ fmt_num(r.net_row) }}{% else %}<span class="pnet-warn">{{ status_text[r.status] }}</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    {% if net.complete %}
+    <tfoot><tr><td colspan="5">{{ _('Общо нето') }}</td><td class="n"><b>{{ fmt_num(net.total) }}</b></td></tr></tfoot>
+    {% endif %}
+  </table>
+  </div>
+  {% if in_form %}
+  <div class="pnet-actions">
+    {% if net.complete and not net.over_gross %}
+    <button type="button" class="btn btn-small" data-pnet-fill="{{ net.total }}">{{ _('Попълни „Нето, кг“ = %(kg)s', kg=fmt_num(net.total)) }}</button>
+    {% endif %}
+    {% if net.rows|selectattr('status', 'equalto', 'not_found')|list or net.rows|selectattr('status', 'equalto', 'no_weight')|list %}
+    <a class="btn btn-secondary btn-small" href="{{ url_for('materials_list') }}" target="_blank" rel="noopener">{{ _('Справочник „Материали“') }}</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>

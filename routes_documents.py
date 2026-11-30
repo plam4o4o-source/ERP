@@ -108,6 +108,9 @@ def register(app):
     # Заявка (09.11.2026): подредба на палети в камиона с чертеж (load_plan.py).
     import load_plan
     load_plan.register(app)
+    # Заявка (30.11.2026): нето на материалите на палета (pallet_net.py).
+    import pallet_net
+    pallet_net.register(app)
     # Заявка (06.11.2026, SHIP): статус на пратката, POD, разход/марж, CO2,
     # „Повтори пратка“ и шаблон по клиент (shipment_status.py).
     shipment_status.register(app)

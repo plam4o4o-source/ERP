@@ -131,6 +131,14 @@
 </div>
 {# Одит (04.10.2026, A11y): картата „Прикачени“ е СЛЕД
    бланката и в DOM-а (и по ред на Tab), не само визуално (CSS order). #}
+{# Заявка (30.11.2026): нето на материалите на палета — разбивка по
+   справочника „Материали“ (pallet_net.py), под бланката, не се печата. #}
+{% if not bundle and not label_format %}{% set pnet = pallet_net_breakdown(d) %}{% if pnet %}
+<div class="card pallet-net-panel no-print">
+  <div class="card-title">{{ icon('layers', 16) }} {{ _('Нето от материалите') }}</div>
+  {% with net=pnet, in_form=False %}{% include "_pallet_net.html" %}{% endwith %}
+</div>
+{% endif %}{% endif %}
 {% if not bundle %}
 {{ m.doc_attachments(doc, doc_attachments|default([]), preview) }}
 {% endif %}

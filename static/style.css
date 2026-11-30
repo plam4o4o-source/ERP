@@ -2516,3 +2516,23 @@ main.container-print > .doc-toolbar.shipment-toolbar { flex-wrap: wrap; overflow
 .invoice-excel-cached-head { display: flex; gap: 6px; align-items: center; font-weight: 600; margin-bottom: 8px; overflow-wrap: anywhere; }
 .invoice-excel-cached-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .invoice-excel-cached-row select { flex: 1 1 260px; max-width: 520px; margin: 0; }
+
+/* Заявка (30.11.2026): нето на материалите на палета (_pallet_net.html, pallet_net.py). */
+.pnet-box { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.pnet-box .field-hint { margin: 0; }
+.pnet-out { flex: 1 1 100%; min-width: 0; }
+.pnet-out:empty { display: none; }
+.pnet-summary, .pnet-recorded { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.pnet-total { font-size: 16px; }
+.pnet-muted { color: var(--fg-soft); }
+.pnet-warn { color: var(--danger-text); display: inline-flex; gap: 4px; align-items: center; }
+.pnet-ok { color: var(--success); font-weight: 600; }
+.pnet-table-wrap { overflow-x: auto; max-width: 100%; }
+.pnet-table { font-size: 13px; }
+.pnet-table td.n, .pnet-table th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pnet-table tr.is-problem td { background: var(--err-bg); }
+.pnet-table tfoot td { font-weight: 600; border-top: 2px solid var(--border); }
+.pnet-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+@media screen {
+  main.container-print > .pallet-net-panel { order: 2; width: 100%; max-width: 210mm; margin: 14px auto 0; }
+}
