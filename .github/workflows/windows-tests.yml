@@ -1,27 +1,60 @@
-# Диагностика (10.12.2026): тестовете на Windows, разделени на 6 групи.
+# Диагностика (10.12.2026): тестовете на Windows, разделени на групи.
 #
 # Изданията 3.91.0 и 3.92.0 увиснаха в стъпката с тестовете на Windows
 # (release.yml) — машината губеше връзка с GitHub и не оставяше лог, така че
 # не се вижда кой тест е виновен. Тук същите тестове (Python 3.12, същите
-# заключени версии) текат в 6 отделни задачи с подробен изход (-v): групите,
+# заключени версии) текат в отделни задачи с подробен изход (-v): групите,
 # които минат, оставят пълен лог, а увисналата група стеснява търсенето.
+#
+# Вход „files“: празно → всички тестове в 6 групи; иначе списък с файлове,
+# разделени с интервал → всеки файл в отделна задача.
 # Пуска се само ръчно (workflow_dispatch) и не публикува нищо.
 name: Windows tests (diagnostic)
 
 on:
   workflow_dispatch:
+    inputs:
+      files:
+        description: "Тестови файлове (през интервал); празно = всички в 6 групи"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Split the tests into groups
+        id: plan
+        env:
+          FILES: ${{ github.event.inputs.files }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import glob, json, os
+          files = os.environ.get("FILES", "").split()
+          if files:
+              groups = files
+          else:
+              f = sorted(glob.glob("tests/test_*.py"))
+              groups = [" ".join(x for i, x in enumerate(f) if i % 6 == n) for n in range(6)]
+          print("groups=" + json.dumps(groups))
+          EOF
+
   shard:
+    needs: plan
     runs-on: windows-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        files: ${{ fromJSON(needs.plan.outputs.groups) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -36,10 +69,11 @@ jobs:
           pip install -r requirements.txt -c constraints-release.txt
           pip install "pytest>=8.0" pytest-timeout -c constraints-release.txt
 
-      - name: Run test group ${{ matrix.shard }} of 6
+      - name: Run tests
         shell: bash
         timeout-minutes: 20
+        env:
+          FILES: ${{ matrix.files }}
         run: |
-          files=$(python -c "import glob; f = sorted(glob.glob('tests/test_*.py')); print(' '.join(x for i, x in enumerate(f) if i % 6 == ${{ matrix.shard }}))")
-          echo "Files: $files"
-          python -m pytest -v -m "not e2e" -p no:cacheprovider --timeout=300 --timeout-method=thread --durations=15 $files
+          echo "Files: $FILES"
+          python -m pytest -v -m "not e2e" -p no:cacheprovider --timeout=300 --timeout-method=thread --durations=15 $FILES
