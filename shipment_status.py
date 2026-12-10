@@ -53,9 +53,11 @@ STEP_LABELS = {
 #: Видовете документи, които могат да са котва на пратката.
 ANCHOR_TYPES = ("cmr", "packing")
 #: Филтрите на /docs (?ship=…): етапите + двата готови.
-LIST_FILTERS = STEPS + ("uninvoiced", "wait_pod")
+LIST_FILTERS = STEPS + ("uninvoiced", "wait_pod", "overdue")
+# Заявка (10.12.2026, PH Logistics Modern): „Просрочени“ — натоварено ЧМР с
+# договорена дата на доставка преди днес (правилото на dashboard_modern.overdue_rows).
 FILTER_LABELS = dict(STEP_LABELS, uninvoiced=N_("Доставена, но нефактурирана"),
-                     wait_pod=N_("Чака POD"))
+                     wait_pod=N_("Чака POD"), overdue=N_("Просрочена доставка"))
 #: Настройка (таблица settings): „1“ — служителите също виждат разхода/маржа.
 MONEY_FOR_EMPLOYEES_KEY = "shipment_money_for_employees"
 #: Горна граница на сумите (EUR) и на CO2e (кг) — защита от грешно въведено.
@@ -239,6 +241,11 @@ def list_filter_sql(ship):
     if ship == "wait_pod":
         return ("d.id IN (SELECT document_id FROM shipment_status WHERE delivered_at IS NOT NULL"
                 " AND pod_at IS NULL)", [])
+    if ship == "overdue":
+        return ("d.doc_type = 'cmr' AND d.id IN (SELECT document_id FROM shipment_status WHERE status = 'loaded')"
+                " AND json_valid(d.data)"
+                " AND json_extract(d.data, '$.to_date_delivery') GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'"
+                " AND json_extract(d.data, '$.to_date_delivery') < ?", [date.today().isoformat()])
     if ship == "draft":
         # Котвите без отбелязан етап: ЧМР/опаковъчни листове без ред (или с
         # ред „чернова“), които не са част от пратка с друга котва.

@@ -52,6 +52,8 @@ def test_dashboard_stats_top_clients_ranks_by_document_count(admin_client, con):
 
 
 def test_dashboard_page_shows_monthly_stats_card(admin_client):
+    from conftest import use_classic_theme
+    use_classic_theme(admin_client)  # класическото табло (новото — tests/test_dashboard_modern.py)
     _issue_cmr(admin_client, "Клиент За Таблото ЕООД")
     resp = admin_client.get("/")
     body = resp.data.decode()

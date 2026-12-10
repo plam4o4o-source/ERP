@@ -16,6 +16,20 @@ _ICONS = {
              '<path d="M13.5 11h4l3 3v2.5h-7z"/>'
              '<circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/>'
              '<path d="M1.5 19h2.5M19 19h2.7"/>',
+    # Заявка (10.12.2026, PH Logistics Modern): горна лента, свиване на менюто, табло.
+    "chevrons-left": '<path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/>',
+    "bell": '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+    "help": '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    "home": '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.6-1.3.3-2.7 1.7-2.7H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/>'
+               '<circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/>',
+    "trending-up": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    "trending-down": '<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "euro": '<path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h9M4 14h9"/>',
+    "wallet": '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>',
+    "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    "zap": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     # Заявка (09.11.2026): подредба в камиона — ремарке отгоре с палети.
     "load-plan": '<rect x="2" y="6" width="20" height="12" rx="1.2"/>'
                  '<path d="M7.5 6v12M13 6v12M2 12h11M16.5 9.5h3M16.5 14.5h3"/>',

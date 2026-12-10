@@ -22,6 +22,9 @@ def register(app):
     app.add_url_rule("/barcode/<code>.svg", "barcode_svg", barcode_svg)
     app.add_url_rule("/update/pending-restart", "update_pending_restart",
                      update_pending_restart)
+    # Заявка (10.12.2026, PH Logistics Modern): горна лента, теми, известия (ui_modern.py).
+    import ui_modern
+    ui_modern.register(app)
 
 
 def _month_bounds(d):
@@ -168,6 +171,21 @@ def dashboard():
         "SELECT COUNT(*) AS c FROM documents WHERE doc_type = ? AND year = ?",
         (t, date.today().year),
     ).fetchone()["c"] for t in non_invoice}
+    # Заявка (10.12.2026, PH Logistics Modern, DASH): модерните теми — новото
+    # табло (dashboard_modern.py); класическите — непроменено по-долу.
+    import ui_modern
+    if db.is_modern_theme(ui_modern.current_theme()):
+        import dashboard_modern
+        import shipment_status
+        return render_template(
+            "dashboard_modern.html", recent=recent, counts=counts,
+            doc_types={k: v for k, v in db.DOC_TYPES.items() if k in non_invoice},
+            update=updater.check_cached(),
+            dash=dashboard_modern.build(con, request.args.get("period"),
+                                        money=shipment_status.money_visible()),
+            backup_status=(backup.status(con) if session.get("role") == "admin" else None),
+            clock_skew=db.clock_skew_warning(con),
+            rename=(updater.rename_status() if session.get("role") == "admin" else None))
     return render_template("dashboard.html", recent=recent, counts=counts,
                            doc_types={k: v for k, v in db.DOC_TYPES.items()
                                       if k in non_invoice},

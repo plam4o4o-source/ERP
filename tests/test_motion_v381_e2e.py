@@ -32,6 +32,7 @@ def test_reduced_motion_leaves_no_running_animations(live_server, e2e_context_fa
     for mode in ("no-preference", "reduce"):
         pg = _new_page(e2e_context_factory, reduced_motion=mode)
         _login(pg, live_server)
+        conftest.e2e_use_classic_theme(pg, live_server)  # класическият дизайн (Г9)
         pg.goto(live_server + "/clients/new")
         pg.fill('input[name="name"]', "Модал Тест ООД")
         pg.locator('main form[method="post"] button[type="submit"]').last.click()
@@ -112,6 +113,7 @@ def test_dashboard_chart_tooltip_counters_and_delta_badge(page, live_server, adm
     """Г1: подсказка при посочване и при фокус от клавиатурата; при второ
     отваряне в сесията плочката с нов документ показва „+1“."""
     _login(page, live_server)
+    conftest.e2e_use_classic_theme(page, live_server)  # графиката на класическото табло
     page.goto(live_server + "/")
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(600)

@@ -1,0 +1,81 @@
+{# Заявка (10.12.2026, PH Logistics Modern): горна лента — breadcrumb, глобално
+   търсене (#gs-form се мести тук от static/modern.js), бързи действия,
+   известия (реални — ui_modern.notifications), помощ и профил. Само в новите
+   теми и само на компютър (на телефон остава .mobile-topbar). #}
+<header class="topbar no-print" data-topbar>
+  <nav class="topbar-crumbs" aria-label="{{ _('Път') }}">
+    <a href="{{ url_for('dashboard') }}" title="{{ _('Табло') }}">{{ icon('home', 15) }}<span class="visually-hidden">{{ _('Табло') }}</span></a>
+    {% if ui_section and request.endpoint != 'dashboard' and ui_section[0] != page_title %}
+    <span class="sep">/</span>
+    {% if ui_section[1] %}<a href="{{ ui_section[1] }}">{{ ui_section[0] }}</a>{% else %}<span>{{ ui_section[0] }}</span>{% endif %}
+    {% endif %}
+    {% if page_title and page_title != APP_NAME %}
+    <span class="sep">/</span><span class="here" aria-current="page">{{ page_title }}</span>
+    {% endif %}
+  </nav>
+  <div class="topbar-search-slot" id="gs-topbar-slot"></div>
+  <div class="topbar-actions">
+    <div class="tb-menu">
+      <button type="button" class="tb-btn tb-primary" data-tb-toggle="tb-new" aria-haspopup="true" aria-expanded="false">{{ icon('plus', 16) }} <span>{{ _('Нов') }}</span></button>
+      <div class="tb-pop" id="tb-new" hidden>
+        <div class="tb-head">{{ _('Бързи действия') }}</div>
+        <a href="{{ url_for('cmr_new') }}">{{ icon('truck', 16) }} {{ _('Ново ЧМР') }}</a>
+        <a href="{{ url_for('packing_new') }}">{{ icon('box', 16) }} {{ _('Опаковъчен лист') }}</a>
+        <a href="{{ url_for('pallet_new') }}">{{ icon('layers', 16) }} {{ _('Палетна карта') }}</a>
+        <a href="{{ url_for('waybill_new') }}">{{ icon('route', 16) }} {{ _('Товарителница') }}</a>
+        <div class="tb-sep"></div>
+        <a href="{{ url_for('invoice_br_new') }}">{{ icon('file-text', 16) }} {{ _('Фактура за Бразилия') }}</a>
+        <a href="{{ url_for('invoice_no_new') }}">{{ icon('file-text', 16) }} {{ _('Фактура за Норвегия') }}</a>
+        <a href="{{ url_for('invoice_dubai_new') }}">{{ icon('file-text', 16) }} {{ _('Фактура за Дубай') }}</a>
+        <div class="tb-sep"></div>
+        <a href="{{ url_for('load_plan') }}">{{ icon('load-plan', 16) }} {{ _('Подредба в камиона') }}</a>
+      </div>
+    </div>
+    <div class="tb-menu">
+      <button type="button" class="tb-btn" data-tb-toggle="tb-notes" data-notes-url="{{ url_for('ui_notifications') }}"
+              aria-haspopup="true" aria-expanded="false" title="{{ _('Известия') }}" aria-label="{{ _('Известия') }}">
+        {{ icon('bell', 18) }}<span class="tb-count" data-tb-count hidden></span>
+      </button>
+      <div class="tb-pop" id="tb-notes" hidden data-t-empty="{{ _('Няма нови известия — всички пратки са обработени.') }}"
+           data-t-error="{{ _('Известията не се заредиха — опитайте пак.') }}">
+        <div class="tb-head">{{ _('Известия') }}</div>
+        <div data-tb-notes-list><div class="tb-note"><div class="skeleton" style="height:14px;margin:4px 0"></div><div class="skeleton" style="height:14px;width:70%"></div></div></div>
+      </div>
+    </div>
+    <div class="tb-menu">
+      <button type="button" class="tb-btn" data-tb-toggle="tb-help" aria-haspopup="true" aria-expanded="false" title="{{ _('Помощ') }}" aria-label="{{ _('Помощ') }}">{{ icon('help', 18) }}</button>
+      <div class="tb-pop" id="tb-help" hidden>
+        <div class="tb-head">{{ _('Клавишни комбинации') }}</div>
+        <div class="tb-note" style="display:flex;gap:10px">{{ _('Търсене в цялата програма') }} <kbd>Ctrl K</kbd></div>
+        <div class="tb-note" style="display:flex;gap:10px">{{ _('Търсене (извън поле)') }} <kbd>/</kbd></div>
+        <div class="tb-note" style="display:flex;gap:10px">{{ _('Затваряне на меню / диалог') }} <kbd>Esc</kbd></div>
+        <div class="tb-sep"></div>
+        <a href="{{ url_for('global_search') }}">{{ icon('search', 16) }} {{ _('Разширено търсене') }}</a>
+        {% if session.role == 'admin' %}<a href="{{ url_for('update_check') }}">{{ icon('refresh', 16) }} {{ _('Версия и обновления') }} <span class="tb-num">v{{ APP_VERSION }}</span></a>
+        {% else %}<div class="tb-note">{{ APP_NAME }} v{{ APP_VERSION }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="tb-menu">
+      <button type="button" class="tb-btn" data-tb-toggle="tb-user" aria-haspopup="true" aria-expanded="false" title="{{ session.full_name or session.username }}">
+        <span class="tb-avatar" aria-hidden="true">{{ (session.full_name or session.username or '?')[0]|upper }}</span>
+        <span class="visually-hidden">{{ _('Профил') }}</span>
+      </button>
+      <div class="tb-pop" id="tb-user" hidden>
+        <div class="tb-user-head">
+          <span class="tb-avatar" aria-hidden="true">{{ (session.full_name or session.username or '?')[0]|upper }}</span>
+          <div><div class="n">{{ session.full_name or session.username }}</div>
+            <div class="r">{{ _('Администратор') if session.role == 'admin' else _('Служител') }}</div></div>
+        </div>
+        <div class="tb-sep"></div>
+        <a href="{{ url_for('my_settings') }}">{{ icon('sliders', 16) }} {{ _('Моите настройки') }}</a>
+        <a href="{{ url_for('my_settings') }}#appearance">{{ icon('palette', 16) }} {{ _('Външен вид и тема') }}</a>
+        {% if session.role == 'admin' %}<a href="{{ url_for('system_settings') }}">{{ icon('server', 16) }} {{ _('Системни настройки') }}</a>{% endif %}
+        <div class="tb-sep"></div>
+        <form method="post" action="{{ url_for('logout') }}" style="margin:0">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="tb-item">{{ icon('logout', 16) }} {{ _('Изход') }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>

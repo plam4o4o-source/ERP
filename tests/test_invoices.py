@@ -904,6 +904,8 @@ def test_documents_list_type_filter_cannot_show_invoices(admin_client):
 
 def test_invoices_are_excluded_from_dashboard(admin_client):
     """Заявка: „и от таблото/историята на клиента“."""
+    from conftest import use_classic_theme
+    use_classic_theme(admin_client)  # класическото табло; новото — tests/test_dashboard_modern.py
     post_with_csrf(admin_client, "/invoice-br/new",
                    {"consignee_name": "Табло Клиент", "invoice_number": "ТАБЛО-1"},
                    csrf_source_url="/invoice-br/new", follow_redirects=True)

@@ -113,6 +113,8 @@ def test_filter_toggle_js_reruns_the_search():
 
 # ---------------------------------------------------------------- P9: табло
 def test_dashboard_is_colour_coded_by_document_type(admin_client):
+    from conftest import use_classic_theme
+    use_classic_theme(admin_client)  # класическото табло
     issue_cmr(admin_client, consignee_name="Табло ЕООД")
     body = admin_client.get("/").get_data(as_text=True)
     for t in ("cmr", "packing", "pallet", "waybill", "dualuse", "export_it"):

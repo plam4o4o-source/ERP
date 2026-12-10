@@ -1,0 +1,284 @@
+/* PH Logistics Modern — модулите (Автопарк, Поръчки, списъци, форми).
+   Заявка (10.12.2026, PH Logistics Modern, група MODS).
+
+   Част 1 — НОВИТЕ страници (Автопарк /fleet, Поръчки /orders): класовете
+   fleet-*, ord-*, mod-* са само в техните шаблони, затова стоят без
+   :root[data-ui="modern"] — страниците изглеждат добре и в класическите теми
+   (цветовете идват от общите променливи на темата).
+   Част 2 — полировка на СЪЩЕСТВУВАЩИТЕ модули: ВСИЧКО е под
+   :root[data-ui="modern"] — класическият вид не се променя. */
+
+/* =============================================================== 1. нови страници */
+
+.mod-page-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 14px;
+}
+.mod-page-head h1 { margin-bottom: 4px; }
+.mod-page-head .page-lead { margin: 0; max-width: 820px; }
+.mod-page-head .actions { margin: 0; }
+.mod-filter-card { margin-bottom: 16px; }
+.mod-note { color: var(--fg-soft); font-size: 12.5px; margin: 16px 2px 0; max-width: 980px; }
+
+/* Чипове със статус / брой — линкове-филтри и значки на картите. */
+.mod-status-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.mod-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--fg);
+  font-size: 13px; font-weight: 600; line-height: 1.5; white-space: nowrap; text-decoration: none;
+  transition: background-color var(--dur-2, 160ms) ease, border-color var(--dur-2, 160ms) ease;
+}
+a.mod-chip:hover { text-decoration: none; border-color: var(--accent); }
+.mod-chip b { font-weight: 750; font-variant-numeric: tabular-nums; }
+.mod-chip.is-active { background: var(--accent-soft); color: var(--accent-soft-fg); border-color: var(--accent); }
+.mod-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+/* Цвят на статуса — точка в чипа-филтър, цял чип в картата. */
+.mod-chip--on_trip .mod-dot, .mod-chip--st-packing .mod-dot { background: var(--info-fg); }
+.mod-chip--planned .mod-dot, .mod-chip--st-invoice .mod-dot { background: var(--flash-fg); }
+.mod-chip--free .mod-dot, .mod-chip--st-delivered .mod-dot { background: var(--success); }
+.mod-chip--no_trips .mod-dot { background: var(--muted); }
+.mod-chip--st-pallets .mod-dot { background: var(--c7, #6250d6); }
+.fleet-status.mod-chip--on_trip { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-border); }
+.fleet-status.mod-chip--planned { background: var(--flash-bg); color: var(--flash-fg); border-color: var(--flash-border); }
+.fleet-status.mod-chip--free { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-border); }
+.fleet-status.mod-chip--no_trips { background: var(--ro-bg); color: var(--fg-soft); }
+.fleet-status .mod-dot { background: currentColor; }
+
+/* ---- Автопарк: решетка от карти */
+.fleet-grid {
+  display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.fleet-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  padding: 16px 18px 14px; background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 14px); box-shadow: var(--shadow-sm);
+  border-top: 3px solid var(--muted);
+}
+.fleet-card--on_trip { border-top-color: var(--info-fg); }
+.fleet-card--planned { border-top-color: var(--flash-border); }
+.fleet-card--free { border-top-color: var(--success); }
+.fleet-card--no_trips { border-top-color: var(--border); }
+.fleet-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.fleet-kind-icon {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px;
+  background: var(--accent-soft); color: var(--accent-soft-fg);
+}
+.fleet-id { display: flex; flex-direction: column; min-width: 0; max-width: calc(100% - 52px); flex: 1 0 auto; }
+.fleet-plate {
+  font-weight: 800; font-size: 17px; letter-spacing: .03em; color: var(--tile-num);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
+}
+.fleet-kind { font-size: 12px; color: var(--fg-soft); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.fleet-status { flex: none; }
+.fleet-meta { margin: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.fleet-meta > div { display: grid; grid-template-columns: minmax(96px, 38%) 1fr; gap: 8px; min-width: 0; }
+.fleet-meta dt { color: var(--fg-soft); font-weight: 600; font-size: 12.5px; }
+.fleet-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--fg); }
+.fleet-meta a { color: var(--accent-text); font-weight: 600; }
+.fleet-src, .fleet-date { color: var(--fg-soft); }
+
+/* ---- Поръчки: редове-<details> (на телефон — карти) */
+.ord-list { display: flex; flex-direction: column; gap: 8px; }
+.ord-head, .ord-row > summary {
+  display: grid; align-items: center; gap: 12px;
+  grid-template-columns: minmax(170px, 1.5fr) 88px 104px minmax(150px, 1.4fr) minmax(250px, 2.2fr) 112px;
+}
+.ord-head {
+  padding: 4px 16px; color: var(--muted); font-size: 11.5px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.ord-row {
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius, 12px);
+  box-shadow: var(--shadow-sm); border-left: 3px solid var(--border);
+}
+.ord-row--pallets { border-left-color: var(--c7, #6250d6); }
+.ord-row--packing { border-left-color: var(--info-fg); }
+.ord-row--invoice { border-left-color: var(--flash-border); }
+.ord-row--delivered { border-left-color: var(--success); }
+.ord-row > summary {
+  list-style: none; cursor: pointer; padding: 10px 16px; border-radius: inherit; min-width: 0;
+}
+.ord-row > summary::-webkit-details-marker { display: none; }
+.ord-row > summary:hover { background: var(--table-hover); }
+.ord-row > summary > * { min-width: 0; }
+.ord-po { display: flex; flex-direction: column; }
+.ord-po-no { font-weight: 750; color: var(--tile-num); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ord-client { font-size: 12.5px; color: var(--fg-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ord-num { font-variant-numeric: tabular-nums; font-weight: 650; }
+.ord-docs { display: flex; flex-wrap: wrap; gap: 4px; }
+.ord-docno {
+  font-size: 12px; font-weight: 650; padding: 1px 7px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--border); background: var(--ro-bg); color: var(--fg);
+}
+.ord-docno--invoice { background: var(--flash-bg); border-color: var(--flash-border); color: var(--flash-fg); }
+.ord-docno--packing { background: var(--info-bg); border-color: var(--info-border); color: var(--info-fg); }
+.ord-none { color: var(--muted); margin: 0; }
+.ord-pipe { display: flex; flex-wrap: wrap; gap: 4px; }
+.ord-step {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 650; white-space: nowrap;
+  border: 1px dashed var(--border); color: var(--muted); background: transparent;
+}
+.ord-step.is-done { border-style: solid; background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
+.ord-step.is-current { box-shadow: 0 0 0 1px var(--ok-fg) inset; }
+.ord-step small { font-weight: 600; }
+.ord-date { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--fg-soft);
+  font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ord-chev { display: inline-flex; color: var(--muted); transition: transform var(--dur-2, 160ms) ease; }
+.ord-row[open] .ord-chev { transform: rotate(180deg); }
+.ord-row[open] > summary { border-bottom: 1px solid var(--border); border-radius: var(--radius, 12px) var(--radius, 12px) 0 0; }
+.ord-detail {
+  display: grid; gap: 12px 20px; padding: 12px 16px 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.ord-group h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; color: var(--fg-soft); }
+.ord-count { font-size: 11.5px; padding: 0 7px; border-radius: 999px; background: var(--ro-bg); color: var(--fg-soft); }
+.ord-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; max-height: 220px; overflow-y: auto; }
+.ord-group li { font-size: 13.5px; }
+.ord-group li a { font-weight: 650; color: var(--accent-text); }
+.ord-group small { color: var(--fg-soft); }
+
+@media (max-width: 1280px) {
+  .ord-head { display: none; }
+  .ord-row > summary {
+    grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas:
+      "po pal kg" "docs docs date" "pipe pipe pipe";
+    row-gap: 8px;
+  }
+  .ord-po { grid-area: po; }
+  .ord-num:nth-of-type(2) { grid-area: pal; }
+  .ord-num:nth-of-type(3) { grid-area: kg; }
+  .ord-docs { grid-area: docs; }
+  .ord-pipe { grid-area: pipe; }
+  .ord-date { grid-area: date; justify-content: flex-end; }
+  .ord-num::before { content: attr(data-label) ": "; color: var(--fg-soft); font-weight: 600; font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .ord-row > summary { grid-template-columns: 1fr auto; grid-template-areas:
+      "po date" "pal kg" "docs docs" "pipe pipe"; padding: 10px 12px; }
+  .ord-num:nth-of-type(3) { text-align: right; }
+  .fleet-meta > div { grid-template-columns: 1fr; gap: 0; }
+  .mod-chip { font-size: 12.5px; padding: 3px 10px; }
+}
+@media print { .mod-status-chips, .mod-filter-card { display: none; } .ord-row { break-inside: avoid; } }
+
+/* =============================================================== 2. модулите в Modern */
+
+/* ---- Лента с филтри: чиста лента с инструменти (под полето за търсене) */
+:root[data-ui="modern"] .searchbar-filters {
+  align-items: flex-end; gap: 12px 14px; padding-top: 12px; margin-top: 12px;
+  border-top: 1px solid var(--border);
+}
+:root[data-ui="modern"] .searchbar-filters label,
+:root[data-ui="modern"] .searchbar-filters > div > label {
+  font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
+}
+:root[data-ui="modern"] .searchbar-filters select,
+:root[data-ui="modern"] .searchbar-filters input[type="date"] { height: 38px; padding-top: 6px; padding-bottom: 6px; }
+:root[data-ui="modern"] .searchbar-actions .btn,
+:root[data-ui="modern"] .searchbar-actions button { height: 38px; display: inline-flex; align-items: center; gap: 6px; }
+:root[data-ui="modern"] .searchbar-actions label.filter-toggle { text-transform: none; letter-spacing: 0; font-size: 13.5px;
+  color: var(--fg); }
+:root[data-ui="modern"] .searchbar-summary { gap: 8px; }
+/* Телефон: полетата в двете колони не бива да излизат от картата (min-width 150px в style.css). */
+@media (max-width: 560px) {
+  :root[data-ui="modern"] .searchbar-filters { gap: 10px; }
+  :root[data-ui="modern"] .searchbar-filters select,
+  :root[data-ui="modern"] .searchbar-filters input[type="date"] { min-width: 0; width: 100%; }
+}
+:root[data-ui="modern"] .filter-chip { border-radius: 999px; box-shadow: var(--shadow-sm); }
+
+/* ---- Списъци: брояч, редове, значки на статус */
+:root[data-ui="modern"] .list-count { color: var(--fg-soft); font-size: 12.5px; font-weight: 600; }
+:root[data-ui="modern"] table.list td { border-bottom-color: color-mix(in srgb, var(--border) 75%, transparent); }
+:root[data-ui="modern"] table.list tr.list-group-row th {
+  background: var(--surface-2); color: var(--heading); text-transform: none; letter-spacing: 0; font-size: 13px;
+}
+:root[data-ui="modern"] .doc-type { font-weight: 650; }
+:root[data-ui="modern"] .ship-badge { padding: 1px 9px; font-size: 11px; letter-spacing: .01em; }
+:root[data-ui="modern"] td.row-actions .icon-btn { border-radius: 8px; }
+:root[data-ui="modern"] td.row-actions .btn-view { border-radius: 8px; }
+
+/* Лепкаво заглавие на таблицата на широк екран (под горната лента).
+   Обвивката overflow-x:auto (вграден стил) прави таблицата скрол-контейнер
+   и sticky не работи — на широк екран таблицата се побира, затова там
+   обвивката е видима. На тесен екран остава хоризонталното плъзгане. */
+@media screen and (min-width: 1200px) {
+  :root[data-ui="modern"] [data-search-results] .card > div[style*="overflow-x"]:has(> table.list) { overflow: visible !important; }
+  :root[data-ui="modern"] [data-search-results] table.list { overflow: visible; }
+  :root[data-ui="modern"] [data-search-results] table.list tr:first-child > th {
+    position: sticky; top: var(--topbar-h, 60px); z-index: 3;
+    box-shadow: 0 1px 0 var(--border);
+  }
+  :root[data-ui="modern"] [data-search-results] table.list tr:first-child > th:first-child { border-top-left-radius: var(--radius-lg); }
+  :root[data-ui="modern"] [data-search-results] table.list tr:first-child > th:last-child { border-top-right-radius: var(--radius-lg); }
+}
+
+/* ---- Страници: пагинация, празни състояния */
+:root[data-ui="modern"] .pagination .btn { border-radius: 999px; padding-left: 14px; padding-right: 14px; }
+:root[data-ui="modern"] .empty-state { padding: 40px 16px 36px; }
+:root[data-ui="modern"] .empty-state > svg {
+  opacity: 1; width: 64px; height: 64px; padding: 14px; box-sizing: border-box; border-radius: 20px;
+  background: var(--accent-soft); color: var(--accent-soft-fg);
+}
+:root[data-ui="modern"] .empty-state p { max-width: 560px; margin-left: auto; margin-right: auto; color: var(--fg-soft); }
+
+/* ---- Форми на документите: секциите (fieldset) като карти със заглавие */
+:root[data-ui="modern"] form .card:has(> fieldset) {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+}
+:root[data-theme="modern-dark"] form .card:has(> fieldset) { background: transparent; }
+:root[data-ui="modern"] form .card > fieldset,
+:root[data-ui="modern"] form .card > fieldset:first-child {
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); padding: 14px 20px 18px; margin: 0 0 14px;
+}
+:root[data-theme="modern-dark"] form .card > fieldset {
+  background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 40%), var(--card-bg);
+}
+:root[data-ui="modern"] form .card > fieldset > legend {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  color: var(--heading); font-size: 14.5px; font-weight: 700; letter-spacing: -.005em;
+  padding: 0 0 10px; margin: 0 0 10px; border-bottom: 1px solid var(--border);
+}
+:root[data-ui="modern"] form .card > fieldset > legend::before {
+  content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--accent-2); flex: none;
+}
+/* Лепкавата лента с действията — плаваща лента в края на формата. */
+:root[data-ui="modern"] form .card > .actions:last-child {
+  border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+}
+:root[data-ui="modern"] form .card:has(> fieldset) > .actions:last-child { margin: 4px 0 0; padding: 12px 18px; bottom: 12px; }
+:root[data-ui="modern"] .field-hint { color: var(--fg-soft); }
+
+/* ---- Изглед на документ: лентата с бутони под горната лента */
+@media screen and (min-width: 1100px) {
+  :root[data-ui="modern"] main.container-print > .doc-toolbar { top: var(--topbar-h, 60px); }
+}
+/* modern.css дава 26px на всеки h1 — заглавието в лентата е ред с метаданни (13px, както в Classic). */
+:root[data-ui="modern"] h1.doc-toolbar-meta {
+  margin: 0 0 0 auto; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--fg-soft);
+}
+/* Брой екземпляри — сегментиран превключвател (бутоните са слети, активният се вижда). */
+:root[data-ui="modern"] .seg-control .btn-copies { border-radius: 0; box-shadow: none; }
+:root[data-ui="modern"] .seg-control .btn-copies:first-child { border-radius: 10px 0 0 10px; }
+:root[data-ui="modern"] .seg-control .btn-copies:last-child { border-radius: 0 10px 10px 0; }
+:root[data-ui="modern"] .seg-control .btn-copies.is-active {
+  background: var(--accent-soft); color: var(--accent-soft-fg); border-color: var(--accent);
+}
+:root[data-ui="modern"] .doc-toolbar-sep { background: var(--border); }
+
+/* ---- Карти, раздели на настройките, справки */
+:root[data-ui="modern"] .card-title { display: flex; align-items: center; gap: 8px; }
+:root[data-ui="modern"] .form-section-title { color: var(--heading); }
+:root[data-ui="modern"] .settings-nav { gap: 8px; }
+:root[data-ui="modern"] .settings-nav a { padding: 6px 14px; box-shadow: var(--shadow-sm); transition: background-color var(--dur-2) ease; }
+:root[data-ui="modern"] .card[id] { scroll-margin-top: calc(var(--topbar-h, 60px) + 16px); }
+:root[data-ui="modern"] .report-period { color: var(--heading); }
+:root[data-ui="modern"] .plate {
+  border-radius: 6px; font-weight: 700; letter-spacing: .03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mod-chip, .ord-chev { transition: none; }
+}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{# Заявка (10.12.2026, PH Logistics Modern, MODS): „Автопарк“ — камионите и
+   ремаркетата от регистъра на превозвачите със статус от реалните ЧМР (fleet.py). #}
+{% import "_macros.html" as pg %}
+{% block title %}{{ _('Автопарк') }} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="mod-page-head">
+  <div>
+    <h1>{{ _('Автопарк') }}</h1>
+    <p class="page-lead">{{ _('Камионите и ремаркетата от регистъра на превозвачите — статусът идва от последното ЧМР с този регистрационен номер.') }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('carriers_list') }}">{{ icon('truck', 16) }} {{ _('Регистър на превозвачите') }}</a>
+  </div>
+</div>
+
+{% if total %}
+<div class="card mod-filter-card">
+  {% call pg.search_bar(url_for('fleet'), _('Търси по рег. №, превозвач, шофьор, маршрут или ЧМР…'), q=q, results_selector='#fleet-results', input_id='f-fleet-q') %}
+  <div class="searchbar-filters">
+    <div>
+      <label for="f-fleet-status">{{ _('Статус') }}</label>
+      <select id="f-fleet-status" name="status">
+        <option value="">{{ _('Всички') }}</option>
+        {% for key in status_order %}<option value="{{ key }}"{% if status == key %} selected{% endif %}>{{ status_labels[key] }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-fleet-carrier">{{ _('Превозвач') }}</label>
+      <select id="f-fleet-carrier" name="carrier">
+        <option value="">{{ _('Всички') }}</option>
+        {% for cid, cname in carriers_opts %}<option value="{{ cid }}"{% if carrier_id == cid %} selected{% endif %}>{{ cname }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-fleet-kind">{{ _('Вид') }}</label>
+      <select id="f-fleet-kind" name="kind">
+        <option value="">{{ _('Всички') }}</option>
+        {% for key, label in kind_labels.items() %}<option value="{{ key }}"{% if kind == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="searchbar-actions">
+      <button type="submit">{{ icon('search', 16) }} {{ _('Търси') }}</button>
+      <a class="btn btn-secondary" href="{{ url_for('fleet') }}">{{ _('Изчисти') }}</a>
+    </div>
+  </div>
+  {% endcall %}
+</div>
+{% endif %}
+
+<div id="fleet-results" data-search-results>
+{% if not total %}
+<div class="card">
+  <div class="empty-state">
+    {{ icon('truck', 44) }}
+    <p>{{ _('В регистъра на превозвачите няма камиони и ремаркета. Добавете ги в картата на превозвача — тогава тук се вижда статусът им по ЧМР.') }}</p>
+    <a class="btn" href="{{ url_for('carriers_list') }}">{{ icon('truck', 16) }} {{ _('Към превозвачите') }}</a>
+  </div>
+</div>
+{% else %}
+{% set link_args = {'q': q or none, 'carrier': carrier_id, 'kind': kind or none} %}
+<nav class="mod-status-chips" aria-label="{{ _('Брой по статус') }}">
+  <a class="mod-chip mod-chip--all{% if not status %} is-active{% endif %}" href="{{ url_for('fleet', **link_args) }}"{% if not status %} aria-current="true"{% endif %}>{{ _('Всички') }} <b>{{ base_count }}</b></a>
+  {% for key in status_order %}
+  <a class="mod-chip mod-chip--{{ key }}{% if status == key %} is-active{% endif %}" href="{{ url_for('fleet', status=key, **link_args) }}" title="{{ status_hints[key] }}"{% if status == key %} aria-current="true"{% endif %}><span class="mod-dot" aria-hidden="true"></span>{{ status_labels[key] }} <b>{{ counts[key] }}</b></a>
+  {% endfor %}
+</nav>
+
+{% if vehicles %}
+{{ icon_sprite('truck', 'layers', 'route', 'user', 'file-text') }}
+<div class="fleet-grid">
+  {% for v in vehicles %}
+  <article class="fleet-card fleet-card--{{ v.status }}" data-plate="{{ v.norm }}">
+    <header class="fleet-card-head">
+      <span class="fleet-kind-icon" aria-hidden="true">{{ icon_ref('truck' if v.kind == 'truck' else 'layers', 20) }}</span>
+      <div class="fleet-id">
+        <span class="fleet-plate">{{ v.plate }}</span>
+        <span class="fleet-kind">{{ kind_labels[v.kind] }}</span>
+      </div>
+      <span class="mod-chip mod-chip--{{ v.status }} fleet-status" title="{{ status_hints[v.status] }}"><span class="mod-dot" aria-hidden="true"></span>{{ status_labels[v.status] }}</span>
+    </header>
+    <dl class="fleet-meta">
+      <div><dt>{{ _('Превозвач') }}</dt><dd><a href="{{ url_for('carrier_edit', carrier_id=v.carrier_id) }}">{{ v.carrier_name }}</a></dd></div>
+      <div><dt>{{ _('Шофьор') }}</dt><dd>{% if v.driver %}{{ v.driver }}{% if v.driver_from_register %} <small class="fleet-src" title="{{ _('Последното ЧМР е без шофьор — единственият шофьор на превозвача в регистъра.') }}">({{ _('от регистъра') }})</small>{% endif %}{% else %}—{% endif %}</dd></div>
+      <div><dt>{{ _('Последен маршрут') }}</dt><dd>{{ v.route or '—' }}</dd></div>
+      <div><dt>{{ _('Последно ЧМР') }}</dt><dd>{% if v.cmr %}<a href="{{ url_for('view_document', doc_id=v.cmr.id) }}">{{ v.cmr.number }}</a> <span class="fleet-date">· {{ format_date(v.cmr.created_at[:10]) }}</span>{% else %}—{% endif %}</dd></div>
+      {% if v.note %}<div><dt>{{ _('Бележка') }}</dt><dd>{{ v.note }}</dd></div>{% endif %}
+    </dl>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    {{ icon('search', 44) }}
+    <p>{{ _('Няма превозни средства по тези филтри.') }}</p>
+    <a class="btn btn-secondary" href="{{ url_for('fleet') }}">{{ _('Покажи всички') }}</a>
+  </div>
+</div>
+{% endif %}
+<p class="mod-note">{{ _('Марка и модел не се водят в регистъра на превозвачите. Статусът е по етапа на пратката на последното ЧМР (лентата „Статус на пратката“ в прегледа на ЧМР).') }}
+  {% if capped %}{{ _('Прегледани са последните %(n)d ЧМР — по-стари курсове не се търсят.', n=scan_limit) }}{% endif %}</p>
+{% endif %}
+</div>
+{% endblock %}

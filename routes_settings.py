@@ -280,6 +280,7 @@ def personal_context(con):
     current_theme = db.get_user_theme(con, session["user_id"])
     current_lang = db.get_user_language(con, session["user_id"]) or _select_locale()
     return {"themes": db.THEMES, "current_theme": current_theme,
+            "modern_themes": db.MODERN_THEMES, "classic_themes": db.CLASSIC_THEMES,
             "languages": db.LANGUAGES, "current_user_lang": current_lang}
 
 

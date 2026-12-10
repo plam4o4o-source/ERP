@@ -1,0 +1,423 @@
+/* PH Logistics Modern — дизайн система на новите теми (заявка 10.12.2026,
+   „COMPLETE MODERN UI/UX REDESIGN“). Три теми: Modern Light, Dark Premium и
+   Hybrid Adaptive. ВСИЧКО тук е под :root[data-ui="modern"] — класическите
+   теми (Classic: светла, тъмна, синя, зелена, висок контраст, кафява) остават
+   точно както преди. Цветовете минават през същите CSS променливи като
+   класическия дизайн, затова всеки модул приема новата тема автоматично;
+   отделните компоненти тук само уточняват формата (радиуси, сенки, ритъм). */
+
+/* ---------------------------------------------------------------- шрифт */
+/* Inter (SIL OFL 1.1, static/fonts/inter/OFL.txt) — вграден, работи офлайн. */
+@font-face { font-family: "Inter PH"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter/inter-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter PH"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter/inter-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter PH"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter PH"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------------------------------------------------------------- общи жетони */
+:root[data-ui="modern"] {
+  --font-ui: "Inter PH", "Segoe UI", "Inter", system-ui, -apple-system, Arial, sans-serif;
+  --radius-sm: 8px; --radius: 12px; --radius-lg: 16px; --radius-xl: 20px;
+  --sidebar-w: 256px; --sidebar-w-collapsed: 76px; --topbar-h: 60px;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow: 0 1px 3px rgba(16, 24, 40, .06), 0 6px 16px rgba(16, 24, 40, .06);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, .14);
+  --shadow-hover: 0 4px 10px rgba(16, 24, 40, .08), 0 14px 32px rgba(16, 24, 40, .10);
+  /* Категорийната палитра (проверена за цветна слепота — skill dataviz). */
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100; --c5: #e87ba4; --c6: #008300; --c7: #6250d6; --c8: #e34948;
+}
+
+/* Modern Light — бяло и светлосиво, тъмносини заглавия, сини бутони, тюркоазени акценти. */
+:root[data-theme="modern-light"] {
+  color-scheme: light;
+  --bg: #f4f6fa; --fg: #172033; --fg-soft: #4a5872; --card-bg: #ffffff; --border: #e3e8f0;
+  --heading: #0f2a5c; --surface-2: #f8fafc; --accent-2: #0ea5b7; --accent-2-text: #0b7285;
+  --sidebar-bg: #ffffff; --sidebar-bg2: #ffffff; --sidebar-fg: #2b3a55; --sidebar-fg-dim: #6b7a94;
+  --sidebar-active: #e8f0fe; --sidebar-hover: #f1f5fb; --sidebar-active-fg: #1d4ed8; --sidebar-border: #e3e8f0;
+  --accent: #2563eb; --accent-fg: #fff; --accent-hover: #1d4ed8; --accent-soft: #e8f0fe; --accent-soft-fg: #1d4ed8;
+  --muted: #5b6b85; --input-bg: #fff; --input-border: #8c9ab3;
+  --accent-text: #1d4ed8; --danger-text: #b42318; --ro-bg: #f1f4f9; --sticky-bg: rgba(255,255,255,.9);
+  --table-head: #f6f8fc; --table-hover: #f3f7ff; --flash-bg: #fff8e6;
+  --flash-border: #f3d58a; --flash-fg: #6b4e0b; --tile-num: #0f2a5c;
+  --success: #12a150; --danger: #d92d20; --danger-soft: #fdecea;
+  --ok-bg: #e9f8ef; --ok-border: #a6dfbd; --ok-fg: #146c3a;
+  --err-bg: #fdeeee; --err-border: #f2b3b0; --err-fg: #8f1f1f;
+  --info-bg: #eaf2ff; --info-border: #b5cdf6; --info-fg: #1a4b91;
+}
+
+/* Hybrid Adaptive (по подразбиране) — тъмносиня странична лента, светла работна
+   област, цветни KPI карти. */
+:root[data-theme="modern-hybrid"] {
+  color-scheme: light;
+  --bg: #f3f5f9; --fg: #172033; --fg-soft: #4a5872; --card-bg: #ffffff; --border: #e2e7ef;
+  --heading: #0f2a5c; --surface-2: #f8fafc; --accent-2: #0ea5b7; --accent-2-text: #0b7285;
+  --sidebar-bg: #0c1f45; --sidebar-bg2: #081633; --sidebar-fg: #dbe6fb; --sidebar-fg-dim: #8ea6d3;
+  --sidebar-active: rgba(56, 132, 255, .22); --sidebar-hover: rgba(255,255,255,.06); --sidebar-active-fg: #ffffff;
+  --sidebar-border: rgba(255,255,255,.06);
+  --accent: #2563eb; --accent-fg: #fff; --accent-hover: #1d4ed8; --accent-soft: #e8f0fe; --accent-soft-fg: #1d4ed8;
+  --muted: #5b6b85; --input-bg: #fff; --input-border: #8c9ab3;
+  --accent-text: #1d4ed8; --danger-text: #b42318; --ro-bg: #f1f4f9; --sticky-bg: rgba(255,255,255,.9);
+  --table-head: #f6f8fc; --table-hover: #f3f7ff; --flash-bg: #fff8e6;
+  --flash-border: #f3d58a; --flash-fg: #6b4e0b; --tile-num: #0f2a5c;
+  --success: #12a150; --danger: #d92d20; --danger-soft: #fdecea;
+  --ok-bg: #e9f8ef; --ok-border: #a6dfbd; --ok-fg: #146c3a;
+  --err-bg: #fdeeee; --err-border: #f2b3b0; --err-fg: #8f1f1f;
+  --info-bg: #eaf2ff; --info-border: #b5cdf6; --info-fg: #1a4b91;
+}
+
+/* Dark Premium — тъмносин фон #0B1220, графитени панели #151F30, неоновосини и
+   тюркоазени акценти, дискретни градиенти и светлини. */
+:root[data-theme="modern-dark"] {
+  color-scheme: dark;
+  --bg: #0b1220; --fg: #e6ecf7; --fg-soft: #a3b1c9; --card-bg: #151f30; --border: #24324a;
+  --heading: #f1f5ff; --surface-2: #111a2a; --accent-2: #22d3ee; --accent-2-text: #5fe3f5;
+  --sidebar-bg: #0d1626; --sidebar-bg2: #0a111e; --sidebar-fg: #d6e0f2; --sidebar-fg-dim: #7f90ad;
+  --sidebar-active: rgba(77, 157, 255, .18); --sidebar-hover: rgba(255,255,255,.05); --sidebar-active-fg: #ffffff;
+  --sidebar-border: #1b2740;
+  /* Бутоните: бял текст върху #2563eb — 5,2:1. Неоновото (#4d9dff) е само за
+     светлини, рамки и текст върху тъмно (7,0:1 срещу #151F30). */
+  --accent: #2563eb; --accent-fg: #fff; --accent-hover: #1d4ed8; --accent-soft: #172a4a; --accent-soft-fg: #7db4ff;
+  --accent-neon: #4d9dff;
+  --muted: #8d9bb5; --input-bg: #0f1828; --input-border: #4a5d7e;
+  --accent-text: #7db4ff; --danger-text: #ff7a6e; --ro-bg: #18243a; --sticky-bg: rgba(21,31,48,.92);
+  --table-head: #18243a; --table-hover: #1a2943; --flash-bg: #3a2f0d;
+  --flash-border: #6a5418; --flash-fg: #f5d98a; --tile-num: #f1f5ff;
+  --success: #34d399; --danger: #e5484d; --danger-soft: #3b1a1c;
+  --ok-bg: #0f2e22; --ok-border: #22694b; --ok-fg: #a7f3d0;
+  --err-bg: #3a1618; --err-border: #7a2e31; --err-fg: #fca5a5;
+  --info-bg: #13284a; --info-border: #2d5a99; --info-fg: #b7d3ff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,.5);
+  --shadow-hover: 0 0 0 1px rgba(77,157,255,.25), 0 12px 32px rgba(0,0,0,.45);
+}
+
+/* ---------------------------------------------------------------- основа */
+:root[data-ui="modern"] body {
+  font-family: var(--font-ui); font-size: 14.5px; line-height: 1.5; letter-spacing: -.003em;
+  font-feature-settings: "cv11", "ss01", "tnum" 0;
+}
+:root[data-theme="modern-dark"] body {
+  background: radial-gradient(1200px 600px at 85% -10%, rgba(77,157,255,.08), transparent 60%),
+              radial-gradient(900px 500px at 10% 110%, rgba(34,211,238,.05), transparent 60%), var(--bg);
+  background-attachment: fixed;
+}
+:root[data-ui="modern"] h1 { color: var(--heading); font-size: 26px; font-weight: 750; letter-spacing: -.02em; }
+:root[data-ui="modern"] h2 { color: var(--heading); font-weight: 700; letter-spacing: -.01em; }
+:root[data-ui="modern"] .page-lead { color: var(--fg-soft); }
+:root[data-ui="modern"] .container { padding: 22px 32px 56px; max-width: 1560px; }
+@media (min-width: 2200px) { :root[data-ui="modern"] .container { max-width: 1840px; } }
+:root[data-ui="modern"] :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* Плавен преход при смяна на тема на място (виж static/modern.js). */
+:root.theme-switching, :root.theme-switching * {
+  transition: background-color var(--dur-3, 240ms) ease, color var(--dur-3, 240ms) ease,
+              border-color var(--dur-3, 240ms) ease, fill var(--dur-3, 240ms) ease !important;
+}
+
+/* ---------------------------------------------------------------- карти */
+:root[data-ui="modern"] .card {
+  border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow);
+  background: var(--card-bg);
+}
+:root[data-theme="modern-dark"] .card {
+  background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 40%), var(--card-bg);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.03);
+}
+:root[data-ui="modern"] .card-title { color: var(--heading); font-weight: 700; letter-spacing: -.01em; }
+:root[data-ui="modern"] .card-title svg { color: var(--accent-2); }
+
+/* ---------------------------------------------------------------- бутони */
+:root[data-ui="modern"] button, :root[data-ui="modern"] .btn {
+  border-radius: 10px; font-weight: 600; letter-spacing: -.005em;
+  box-shadow: 0 1px 2px rgba(16,24,40,.08), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: background-color var(--dur-2) ease, box-shadow var(--dur-2) ease, transform var(--dur-1) ease, color var(--dur-2) ease;
+}
+:root[data-ui="modern"] button:hover:not(:disabled), :root[data-ui="modern"] .btn:hover {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+:root[data-ui="modern"] .btn-secondary {
+  background: var(--card-bg); color: var(--fg); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+:root[data-ui="modern"] .btn-secondary:hover { background: var(--surface-2); color: var(--fg); box-shadow: var(--shadow-sm);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+:root[data-theme="modern-dark"] .btn-secondary:hover { background: #1b2840; }
+:root[data-ui="modern"] .btn-danger:hover { box-shadow: 0 4px 12px color-mix(in srgb, var(--danger) 30%, transparent); }
+:root[data-ui="modern"] .btn-small { border-radius: 8px; }
+
+/* ---------------------------------------------------------------- полета */
+:root[data-ui="modern"] input[type=text], :root[data-ui="modern"] input[type=password],
+:root[data-ui="modern"] input[type=number], :root[data-ui="modern"] input[type=date],
+:root[data-ui="modern"] input[type=month], :root[data-ui="modern"] input[type=email],
+:root[data-ui="modern"] input[type=search], :root[data-ui="modern"] input[type=file],
+:root[data-ui="modern"] select, :root[data-ui="modern"] textarea {
+  border-radius: 10px; border-color: var(--input-border);
+  transition: border-color var(--dur-2) ease, box-shadow var(--dur-2) ease, background-color var(--dur-2) ease;
+}
+:root[data-ui="modern"] input:focus, :root[data-ui="modern"] select:focus, :root[data-ui="modern"] textarea:focus {
+  border-color: var(--accent); box-shadow: var(--focus-ring); outline: none;
+}
+:root[data-ui="modern"] label { color: var(--fg-soft); font-weight: 600; }
+:root[data-ui="modern"] fieldset { border-radius: var(--radius-lg); }
+
+/* ---------------------------------------------------------------- таблици */
+:root[data-ui="modern"] table.list {
+  border-radius: var(--radius-lg); border-color: var(--border); box-shadow: var(--shadow-sm); overflow: hidden;
+}
+:root[data-ui="modern"] table.list th {
+  background: var(--table-head); color: var(--muted); font-size: 11.5px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+:root[data-ui="modern"] table.list tbody tr { transition: background-color var(--dur-1) ease; }
+:root[data-ui="modern"] table.list tbody tr:hover td { background: var(--table-hover); }
+
+/* ---------------------------------------------------------------- плочки и значки */
+:root[data-ui="modern"] .tile {
+  border-radius: var(--radius-lg); box-shadow: var(--shadow); transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) ease;
+}
+:root[data-ui="modern"] a.tile:hover, :root[data-ui="modern"] .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+:root[data-ui="modern"] .tile .num { color: var(--tile-num); font-weight: 750; letter-spacing: -.02em; }
+:root[data-ui="modern"] .badge { border-radius: 999px; font-weight: 600; }
+
+/* ---------------------------------------------------------------- съобщения и модали */
+:root[data-ui="modern"] .toast {
+  border-radius: 14px; box-shadow: var(--shadow-lg); backdrop-filter: saturate(140%) blur(6px);
+}
+:root[data-ui="modern"] .flash { border-radius: 12px; }
+:root[data-ui="modern"] .pl-modal { backdrop-filter: blur(3px); background: rgba(8, 14, 28, .45); }
+:root[data-ui="modern"] .pl-modal-inner, :root[data-ui="modern"] .camera-modal-inner {
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  animation: modern-modal-in var(--dur-3) var(--ease-out) both;
+}
+@keyframes modern-modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- странична лента */
+:root[data-ui="modern"] .sidebar { width: var(--sidebar-w); flex-basis: var(--sidebar-w);
+  border-right: 1px solid var(--sidebar-border); transition: width var(--dur-3) var(--ease-std), flex-basis var(--dur-3) var(--ease-std); }
+:root[data-theme="modern-light"] .sidebar { background: var(--sidebar-bg); }
+:root[data-theme="modern-hybrid"] .sidebar {
+  background: radial-gradient(420px 260px at 0% 0%, rgba(56,132,255,.22), transparent 70%),
+              linear-gradient(180deg, var(--sidebar-bg), var(--sidebar-bg2));
+}
+:root[data-theme="modern-dark"] .sidebar {
+  background: radial-gradient(420px 260px at 0% 0%, rgba(77,157,255,.12), transparent 70%),
+              linear-gradient(180deg, var(--sidebar-bg), var(--sidebar-bg2));
+}
+:root[data-ui="modern"] .sidebar-brand .name { color: var(--sidebar-fg); letter-spacing: -.01em; }
+:root[data-theme="modern-light"] .sidebar-brand .name { color: var(--heading); }
+:root[data-ui="modern"] .nav-label { color: var(--sidebar-fg-dim); font-size: 10.5px; letter-spacing: .09em; }
+:root[data-ui="modern"] .nav-item {
+  border-radius: 10px; margin: 1px 10px; color: var(--sidebar-fg); font-weight: 550; position: relative;
+  transition: background-color var(--dur-2) ease, color var(--dur-2) ease;
+}
+:root[data-ui="modern"] .nav-item.active { background: var(--sidebar-active); color: var(--sidebar-active-fg); font-weight: 650; }
+:root[data-ui="modern"] .nav-item.active::before {
+  content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--accent-2);
+}
+:root[data-theme="modern-dark"] .nav-item.active, :root[data-theme="modern-hybrid"] .nav-item.active {
+  box-shadow: inset 0 0 0 1px rgba(125,180,255,.18);
+}
+:root[data-theme="modern-light"] .sidebar-scan, :root[data-theme="modern-light"] .sidebar-camera-btn {
+  background: var(--surface-2); border-color: var(--border); color: var(--fg);
+}
+:root[data-theme="modern-light"] .sidebar-scan input { color: var(--fg); }
+:root[data-theme="modern-light"] .sidebar-user .who .n { color: var(--heading); }
+:root[data-theme="modern-light"] .sidebar-user .icon-link:hover { color: var(--heading); }
+:root[data-theme="modern-light"] .sidebar-user { border-top-color: var(--border); }
+:root[data-ui="modern"] .sidebar-user .avatar {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+}
+
+/* Свиване до икони (бутон в лентата; изборът се помни в този браузър —
+   static/modern.js; само на компютър). */
+.sidebar-collapse-btn { display: none; }
+:root[data-ui="modern"] .sidebar-collapse-btn {
+  display: inline-flex; align-items: center; justify-content: center; margin-left: auto;
+  width: 30px; height: 30px; padding: 0; border-radius: 8px; background: transparent; box-shadow: none;
+  color: var(--sidebar-fg-dim); border: 1px solid transparent;
+}
+:root[data-ui="modern"] .sidebar-collapse-btn:hover { background: var(--sidebar-hover); color: var(--sidebar-fg); box-shadow: none; }
+:root[data-ui="modern"] .sidebar-collapse-btn svg { transition: transform var(--dur-3) var(--ease-std); }
+@media screen and (min-width: 981px) {
+  :root[data-ui="modern"] .content-area { margin-left: var(--sidebar-w); transition: margin-left var(--dur-3) var(--ease-std); }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar { width: var(--sidebar-w-collapsed); flex-basis: var(--sidebar-w-collapsed); }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .content-area { margin-left: var(--sidebar-w-collapsed); }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-collapse-btn svg { transform: rotate(180deg); }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-brand { flex-direction: column; padding: 16px 8px 10px; gap: 8px; }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-brand > div,
+  :root[data-ui="modern"][data-sidebar="collapsed"] .nav-item span,
+  :root[data-ui="modern"][data-sidebar="collapsed"] .nav-label,
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-scan,
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar .sidebar-search,
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-camera-btn,
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-creator,
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-user .who { display: none; }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-collapse-btn { margin-left: 0; }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .nav-item { justify-content: center; padding: 10px 0; margin: 2px 12px; }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .nav-item.active::before { left: -12px; }
+  :root[data-ui="modern"][data-sidebar="collapsed"] .sidebar-user { flex-direction: column; gap: 6px; padding: 10px 0; }
+  :root[data-ui="modern"][data-sidebar="collapsed"] nav { padding-top: 6px; }
+}
+
+/* ---------------------------------------------------------------- горна лента */
+.topbar { display: none; }
+@media screen and (min-width: 981px) {
+  :root[data-ui="modern"] .topbar {
+    display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 25;
+    height: var(--topbar-h); padding: 0 32px; background: var(--sticky-bg);
+    backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid var(--border);
+  }
+}
+.topbar-crumbs { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; font-size: 13.5px; color: var(--muted); }
+.topbar-crumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.topbar-crumbs a:hover { color: var(--accent-text); text-decoration: none; }
+.topbar-crumbs .sep { opacity: .5; }
+.topbar-crumbs .here { color: var(--heading); font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .sidebar-search { margin: 0; width: min(420px, 34vw); flex: 0 1 420px; background: var(--surface-2);
+  border: 1px solid var(--border); color: var(--fg); border-radius: 12px; }
+.topbar .sidebar-search input { color: var(--fg); }
+.topbar .sidebar-search .gs-kbd { background: var(--card-bg); color: var(--muted); border-color: var(--border); }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.tb-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 38px; min-width: 38px; padding: 0 10px; border-radius: 10px; background: transparent; color: var(--fg-soft);
+  border: 1px solid transparent; box-shadow: none !important; font-weight: 600; font-size: 13.5px;
+}
+.tb-btn:hover { background: var(--surface-2); color: var(--heading); border-color: var(--border); }
+.tb-btn.tb-primary { background: var(--accent); color: var(--accent-fg); padding: 0 14px; }
+.tb-btn.tb-primary:hover { background: var(--accent-hover); color: var(--accent-fg); }
+.tb-count { position: absolute; top: 3px; right: 3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  background: var(--danger); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 17px; text-align: center; }
+.tb-count[hidden] { display: none; }
+.tb-avatar { width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700; font-size: 13px; }
+.tb-menu { position: relative; }
+.tb-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 260px; max-width: 360px; z-index: 40;
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg);
+  padding: 6px; animation: modern-pop-in var(--dur-2) var(--ease-out) both;
+}
+.tb-pop[hidden] { display: none; }
+@keyframes modern-pop-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.tb-pop .tb-head { padding: 8px 10px 6px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tb-pop a, .tb-pop button.tb-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 10px; color: var(--fg);
+  background: transparent; border: 0; box-shadow: none; font-weight: 550; font-size: 14px; text-align: left;
+}
+.tb-pop a:hover, .tb-pop button.tb-item:hover { background: var(--surface-2); color: var(--heading); text-decoration: none; }
+.tb-pop a svg, .tb-pop button.tb-item svg { color: var(--accent-2); flex: none; }
+.tb-pop .tb-sep { height: 1px; background: var(--border); margin: 6px 4px; }
+.tb-pop .tb-note { padding: 8px 10px; color: var(--muted); font-size: 13px; }
+.tb-pop .tb-num { margin-left: auto; font-weight: 700; color: var(--heading); font-variant-numeric: tabular-nums; }
+.tb-pop kbd { margin-left: auto; font: 600 11.5px var(--font-ui); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--fg-soft); }
+.tb-user-head { padding: 10px; display: flex; gap: 10px; align-items: center; }
+.tb-user-head .n { font-weight: 700; color: var(--heading); }
+.tb-user-head .r { font-size: 12.5px; color: var(--muted); }
+/* Търсенето (#gs-form) static/modern.js го премества в горната лента на
+   компютър и обратно в менюто на телефон — един и същ елемент. */
+.topbar-search-slot { display: contents; }
+
+/* ---------------------------------------------------------------- движение */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui="modern"] main.container > *:not(.toasts):not(#main-content):not(#live-search-announce) {
+    animation: modern-fade-up var(--dur-4) var(--ease-out) both;
+  }
+  :root[data-ui="modern"] main.container > *:nth-child(5) { animation-delay: 30ms; }
+  :root[data-ui="modern"] main.container > *:nth-child(6) { animation-delay: 60ms; }
+  :root[data-ui="modern"] main.container > *:nth-child(7) { animation-delay: 90ms; }
+  :root[data-ui="modern"] main.container > *:nth-child(n+8) { animation-delay: 120ms; }
+}
+@keyframes modern-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui="modern"] *, :root[data-ui="modern"] *::before, :root[data-ui="modern"] *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* Скелет (докато се зарежда съдържание — напр. известията в горната лента). */
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2, #eef2f6); border-radius: 8px; min-height: 12px; }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  animation: skeleton-shine 1.2s ease-in-out infinite;
+}
+:root[data-theme="modern-dark"] .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); }
+@keyframes skeleton-shine { to { transform: translateX(100%); } }
+
+/* ---------------------------------------------------------------- печат */
+@media print {
+  :root[data-ui="modern"] body { font-family: "Segoe UI", Arial, sans-serif; background: #fff; }
+  .topbar, .sidebar-collapse-btn { display: none !important; }
+  :root[data-ui="modern"] .content-area { margin-left: 0 !important; }
+  :root[data-ui="modern"] .card, :root[data-ui="modern"] table.list { box-shadow: none; }
+}
+
+/* Полето за търсене в горната лента е върху светъл фон — подсказката е в --muted. */
+.topbar .sidebar-search input[type=text]::placeholder { color: var(--muted); opacity: 1; }
+.topbar .sidebar-search svg { color: var(--muted); }
+.topbar .sidebar-search:focus-within { border-color: var(--accent); box-shadow: var(--focus-ring); background: var(--card-bg); }
+
+/* ---------------------------------------------------------------- Настройки → Външен вид */
+/* (Важи и в Classic — страницата с настройките е обща.) */
+.settings-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.settings-cats a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--fg); font-weight: 600; font-size: 13.5px; }
+.settings-cats a:hover { border-color: var(--accent); color: var(--accent-text); text-decoration: none; }
+.settings-lead { color: var(--fg-soft); font-size: 13.5px; margin: 0 0 14px; }
+.theme-group-title { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 6px 0 10px; }
+.theme-grid + .theme-group-title { margin-top: 20px; }
+.theme-grid-modern { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.theme-card-modern { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 14px; }
+.theme-card-modern .theme-card-name { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.theme-card-modern .theme-card-desc { font-size: 12.5px; color: var(--fg-soft); }
+.theme-card.selected { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.theme-saved { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700;
+  color: var(--ok-fg); background: var(--ok-bg); border: 1px solid var(--ok-border); padding: 2px 9px; border-radius: 999px; }
+.theme-saved[hidden] { display: none; }
+.theme-saved.is-pop { animation: saved-pop var(--dur-4, 420ms) var(--ease-out, ease) both; }
+@keyframes saved-pop { 0% { transform: scale(.8); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
+/* Мини-преглед на темата: странична лента + горна лента + KPI + карта. */
+.tp { display: flex; height: 112px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--tp-bg); }
+.tp-side { width: 26%; background: var(--tp-side); padding: 10px 6px; display: flex; flex-direction: column; gap: 6px;
+  border-right: 1px solid rgba(128,128,128,.18); }
+.tp-side i { display: block; height: 6px; border-radius: 4px; background: color-mix(in srgb, var(--tp-fg) 22%, transparent); }
+.tp-side i.on { background: var(--tp-accent); }
+.tp-main { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 0 0 8px; }
+.tp-top { height: 16px; background: var(--tp-top); border-bottom: 1px solid rgba(128,128,128,.18); display: flex; justify-content: flex-end; padding: 4px 8px; }
+.tp-top b { width: 22px; border-radius: 4px; background: var(--tp-accent); }
+.tp-kpis { display: flex; gap: 6px; padding: 0 8px; }
+.tp-kpis b { flex: 1; height: 24px; border-radius: 6px; background: var(--tp-card); border-left: 3px solid var(--tp-accent);
+  box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.tp-kpis b:nth-child(2) { border-left-color: var(--tp-accent2); }
+.tp-kpis b:nth-child(3) { border-left-color: #eda100; }
+.tp-card { margin: 0 8px; flex: 1; border-radius: 6px; background: var(--tp-card); padding: 6px; display: flex; flex-direction: column; gap: 5px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.tp-card s { display: block; height: 4px; border-radius: 3px; background: color-mix(in srgb, var(--tp-fg) 16%, transparent); text-decoration: none; }
+.tp-card s:first-child { width: 60%; background: color-mix(in srgb, var(--tp-fg) 30%, transparent); }
+
+/* Dark Premium — корекциите, които класическата тъмна тема има в style.css. */
+:root[data-theme="modern-dark"] .ph-chart .is-current .bar { fill: var(--accent-neon); }
+:root[data-theme="modern-dark"] .ph-chart .col.is-current.is-hot .bar { fill: var(--accent-soft-fg); }
+:root[data-theme="modern-dark"] .report-form input[type=month],
+:root[data-theme="modern-dark"] input[type=date] { color-scheme: dark; }
+:root[data-theme="modern-dark"] ::selection { background: #2563eb; color: #fff; }
+
+/* Телефон в Modern Light: менюто е бяло — горната лента на телефона също, но
+   с тъмен текст/икони и рамка (иначе бели бутони върху бял фон). */
+@media (max-width: 980px) {
+  :root[data-theme="modern-light"] .mobile-topbar { color: var(--heading); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  :root[data-theme="modern-light"] .mobile-topbar button { color: var(--heading); }
+  :root[data-ui="modern"] .mobile-topbar { backdrop-filter: saturate(160%) blur(10px); }
+}

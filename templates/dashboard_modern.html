@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+{# Заявка (10.12.2026, PH Logistics Modern, DASH): таблото за модерните теми —
+   данните идват от dashboard_modern.build (само реални данни); графиките са
+   SVG от сървъра, static/dashboard-modern.js добавя само подсказките и
+   анимацията на числата. Класическото табло (dashboard.html) е непроменено. #}
+{% block title %}{{ _('Табло') }} — {{ APP_NAME }}{% endblock %}
+
+{% macro kpi(k, prev_text) %}
+{% set tag = 'a' if k.href else 'div' %}
+<{{ tag }} class="md-kpi md-tone-{{ k.tone }}"{% if k.href %} href="{{ k.href }}"{% endif %}>
+  <span class="md-kpi-top">
+    <span class="md-kpi-ic">{{ icon(k.icon, 20) }}</span>
+    <span class="md-kpi-label">{{ k.label }}</span>
+  </span>
+  <span class="md-kpi-value"{% if k.count is not none %} data-count="{{ k.count }}" data-suffix="{{ k.suffix or '' }}"{% endif %}>{{ k.text }}</span>
+  {% if k.meter is defined %}
+  <span class="md-meter" aria-hidden="true"><span style="width:{{ [k.meter or 0, 100]|min }}%"></span></span>
+  {% endif %}
+  <span class="md-kpi-foot">
+    {% if k.delta %}
+    <span class="md-delta md-delta--{{ k.delta.tone }}">{% if k.delta.dir == 'up' %}{{ icon('trending-up', 14) }}{% elif k.delta.dir == 'down' %}{{ icon('trending-down', 14) }}{% endif %}{{ k.delta.text }}</span>
+    <span class="md-kpi-sub">{{ _('спрямо %(range)s', range=prev_text) }}</span>
+    {% elif k.no_delta %}
+    <span class="md-kpi-sub">{{ k.sub }}{% if k.sub %} · {% endif %}{{ k.no_delta }}</span>
+    {% else %}
+    <span class="md-kpi-sub">{{ k.sub }}</span>
+    {% endif %}
+  </span>
+</{{ tag }}>
+{% endmacro %}
+
+{% macro chart(c) %}
+<figure class="card md-chart" data-chart="{{ c.key }}">
+  <figcaption class="md-chart-head">
+    <span class="card-title">{{ c.title }}</span>
+    <span class="md-chart-sub">{{ c.sub }} · {{ _('последните %(n)s месеца', n=c.cols|length) }}</span>
+  </figcaption>
+  {% if not c.empty and (c.series|length > 1 or c.ref) %}
+  <ul class="md-legend">
+    {% for s in c.series %}<li><span class="md-key md-key--{{ 'line' if c.kind == 'line' else 'box' }} md-c-{{ s.cls }}"></span>{{ s.label }}</li>{% endfor %}
+    {% if c.ref %}<li><span class="md-key md-key--ref"></span>{{ c.ref.label }}</li>{% endif %}
+  </ul>
+  {% endif %}
+  {% if c.empty %}
+  <div class="md-empty">
+    {{ icon('trending-up', 28) }}
+    <p>{{ c.empty_text }}</p>
+  </div>
+  {% else %}
+  {% set cur = c.cols[-1] %}
+  <div class="md-plot">
+    <div class="md-yaxis" aria-hidden="true">{% for t in c.ticks %}<span style="top:{{ t.y }}px">{{ t.label }}</span>{% endfor %}</div>
+    <div class="md-plot-area">
+      <svg class="md-svg md-svg--{{ c.kind }}" width="100%" height="{{ c.svg_h }}" role="img" tabindex="0"
+           aria-label="{{ c.title }}: {{ cur.long }} — {% for r in cur.rows %}{{ r[0] }} {{ r[1] }}{% if not loop.last %}, {% endif %}{% endfor %}. {{ _('Стрелките наляво/надясно сменят месеца.') }}">
+        <defs><clipPath id="md-clip-{{ c.key }}"><rect x="0" y="0" width="100%" height="{{ c.baseline }}"/></clipPath></defs>
+        {% for t in c.ticks %}<line class="md-grid{% if loop.first %} md-base{% endif %}" x1="0" x2="100%" y1="{{ t.y }}" y2="{{ t.y }}"/>{% endfor %}
+        {% for ln in c.lines %}
+        <g class="md-line md-c-{{ ln.cls }}">
+          {% for s in ln.segments %}<line x1="{{ s[0] }}%" y1="{{ s[1] }}" x2="{{ s[2] }}%" y2="{{ s[3] }}"/>{% endfor %}
+          <circle class="md-end" cx="{{ ln.last[0] }}%" cy="{{ ln.last[1] }}" r="4"/>
+        </g>
+        {% endfor %}
+        {% for col in c.cols %}
+        <g class="md-col{% if col.current %} is-current{% endif %}{% if col.alt %} md-col--alt{% endif %}" data-title="{{ col.long }}" data-rows='{{ col.rows|tojson }}' data-x="{{ col.cx }}">
+          <rect class="md-hit" x="{{ col.x0 }}%" y="0" width="{{ col.w }}%" height="{{ c.svg_h }}"/>
+          {% if c.kind == 'line' %}
+          <line class="md-cross" x1="{{ col.cx }}%" x2="{{ col.cx }}%" y1="8" y2="{{ c.baseline }}"/>
+          {% for d in col.dots %}<circle class="md-dot md-c-{{ d.cls }}" cx="{{ col.cx }}%" cy="{{ d.y }}" r="4"/>{% endfor %}
+          {% endif %}
+          {% for m in col.marks %}<rect class="md-bar md-c-{{ m.cls }}" x="{{ m.x }}%" y="{{ m.y }}" width="{{ m.w }}%" height="{{ m.h }}"{% if m.round %} rx="4" clip-path="url(#md-clip-{{ c.key }})"{% endif %}/>{% endfor %}
+          {% if col.label %}<text class="md-vl" x="{{ col.cx }}%" y="{{ col.label.y }}">{{ col.label.text }}</text>{% endif %}
+          <text class="md-xl" x="{{ col.cx }}%" y="{{ c.axis_y }}">{{ col.short }}</text>
+        </g>
+        {% endfor %}
+        {% if c.ref %}<line class="md-ref" x1="0" x2="100%" y1="{{ c.ref.y }}" y2="{{ c.ref.y }}"/>{% endif %}
+      </svg>
+      <div class="md-tip" aria-hidden="true"></div>
+    </div>
+  </div>
+  <details class="md-table">
+    <summary>{{ _('Покажи като таблица') }}</summary>
+    <div class="md-table-scroll">
+      <table class="list">
+        <caption class="visually-hidden">{{ c.title }}</caption>
+        <tr>{% for h in c.table.head %}<th scope="col"{% if not loop.first %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr>
+        {% for row in c.table.rows %}<tr>{% for v in row %}{% if loop.first %}<th scope="row">{{ v }}</th>{% else %}<td class="num">{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}
+      </table>
+    </div>
+  </details>
+  {% endif %}
+</figure>
+{% endmacro %}
+
+{% block content %}
+<div class="md-dash">
+<header class="md-head">
+  <div class="md-head-text">
+    <h1>{{ _('Здравейте,') }} {{ session.full_name or session.username }}</h1>
+    <p class="page-lead">{{ _('Табло на') }} {{ APP_NAME }} · {{ format_date(today) }}</p>
+  </div>
+  <div class="md-head-actions">
+    <a class="btn" href="{{ url_for('cmr_new') }}">{{ icon('plus', 16) }} {{ _('Ново ЧМР') }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('documents') }}">{{ icon('folder', 16) }} {{ _('Всички документи') }}</a>
+  </div>
+</header>
+
+{# Предупрежденията — същите като в класическото табло. #}
+{% if clock_skew %}
+<div class="card md-alert md-alert--danger" role="alert">
+  <b>{{ icon('alert', 16) }} {{ _('Часовникът на този компютър изостава') }}</b>
+  <p>{{ _('Местното време е %(local)s, а последният документ в базата е записан в %(newest)s. Поправете датата и часа на компютъра, преди да издавате документи — иначе номерата и датите може да излязат грешни.', local=clock_skew.local, newest=clock_skew.newest) }}</p>
+</div>
+{% endif %}
+
+{% if backup_status and (backup_status.failing or not backup_status.configured) %}
+<div class="card md-alert md-alert--danger" role="alert">
+  {% if backup_status.failing %}
+  <b>{{ icon('alert', 16) }} {{ _('Последното архивиране е неуспешно') }}</b>
+  <p>{{ backup_status.last_error_at }} — {{ backup_status.last_error }}</p>
+  {% else %}
+  <b>{{ icon('alert', 16) }} {{ _('Не е зададена папка за архив') }}</b>
+  <p>{{ _('Без архив данните не могат да бъдат възстановени при повреда на диска.') }}</p>
+  {% endif %}
+  <div class="actions"><a class="btn btn-secondary" href="{{ url_for('system_settings') }}">{{ _('Към системните настройки') }}</a></div>
+</div>
+{% endif %}
+
+{% if rename and rename.can_complete %}
+<div class="card md-alert md-alert--info">
+  <b>{{ icon('refresh', 16) }} {{ _('PH Logistics: завършете преминаването към новите имена на файловете — програмата ще се рестартира (около минута). Данните остават непроменени.') }}</b>
+  {% if rename.failure %}
+  <p class="md-alert-err">{{ _('Предишният опит не успя:') }}
+    {% if rename.failure.reason == 'busy' %}{{ _('програмата не се затвори навреме.') }}
+    {% elif rename.failure.reason == 'backup' %}{{ _('не можа да се запази копие на програмата.') }}
+    {% else %}{{ _('инсталаторът не завърши успешно.') }}{% endif %}
+    {{ _('Програмата продължава да работи от старата папка.') }}</p>
+  {% endif %}
+  <div class="actions">
+    <form method="post" action="{{ url_for('update_complete_rename') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">{{ _('Завърши преминаването') }}</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+{% if update and update.available %}
+<div class="card md-alert md-alert--ok">
+  <b>{{ icon('refresh', 16) }} {{ _('Налична е нова версия') }} {{ update.latest }}</b> ({{ _('текуща:') }} {{ update.current }})
+  <div class="actions">
+    {% if session.role == 'admin' %}
+    {% if update.can_install %}
+    <form method="post" action="{{ url_for('update_install') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">{{ _('Обнови сега — програмата ще се рестартира') }}</button>
+    </form>
+    {% else %}
+    <a class="btn" href="{{ update.download }}">{{ icon('download', 16) }} {{ _('Изтегли PH Logistics v') }}{{ update.latest }}</a>
+    {% endif %}
+    {% else %}
+    <span class="md-muted">{{ _('За инсталиране се обърнете към администратор.') }}</span>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ update.url }}" target="_blank" rel="noopener">{{ _('Какво е новото') }}</a>
+  </div>
+</div>
+{% endif %}
+
+{# ---------------- сега: текущото състояние на пратките #}
+<section class="md-section" aria-labelledby="md-now-h">
+  <div class="md-section-head">
+    <h2 id="md-now-h">{{ _('Пратки сега') }}</h2>
+    <span class="md-section-note">{{ _('текущо състояние по етапите на пратките') }}</span>
+  </div>
+  {% if not dash.any_shipments %}
+  <div class="md-note">
+    {{ icon('info', 18) }}
+    <p>{{ _('Етапите на пратките още не са отбелязвани. Показателите се попълват, когато отбележите „Натоварена“ и „Доставена“ в лентата „Статус на пратката“ на ЧМР-то.') }}</p>
+  </div>
+  {% endif %}
+  <div class="md-kpis">
+    {% for k in dash.now_kpis %}{{ kpi(k, dash.prev_range_text) }}{% endfor %}
+  </div>
+</section>
+
+{# ---------------- за периода (превключвателят важи за тази секция) #}
+<section class="md-section" aria-labelledby="md-period-h">
+  <div class="md-section-head">
+    <h2 id="md-period-h">{{ _('За периода') }}</h2>
+    <span class="md-section-note">{{ dash.range_text }}</span>
+    <nav class="md-seg" aria-label="{{ _('Период на показателите') }}">
+      {% for p in dash.periods %}<a href="{{ p.url }}"{% if p.active %} class="is-active" aria-current="page"{% endif %}>{{ p.label }}</a>{% endfor %}
+    </nav>
+  </div>
+  <div class="md-kpis md-kpis--period">
+    {% for k in dash.period_kpis %}{{ kpi(k, dash.prev_range_text) }}{% endfor %}
+  </div>
+</section>
+
+{# ---------------- сканиране и бързо издаване (както в класическото табло) #}
+<div class="md-row md-row--tools">
+  <div class="card scanbox md-scan">
+    <div class="card-title">{{ icon('scan') }} {{ _('Сканиране на баркод') }}</div>
+    <p class="md-muted">{{ _('Сканирайте баркода на документ (или въведете номера му) и той ще се зареди от базата данни.') }}</p>
+    <form method="post" action="{{ url_for('scan') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="text" id="scan-input" name="code" placeholder="{{ _('напр. %(barcode)s или %(number)s', barcode='CMR-' ~ today[8:10] ~ today[5:7] ~ today[0:4] ~ '-0001', number='0001/' ~ current_year) }}" aria-label="{{ _('Сканиране на баркод') }}" autocomplete="off">
+    </form>
+  </div>
+  <div class="card md-quick">
+    <div class="card-title">{{ icon('zap') }} {{ _('Бързо издаване') }}</div>
+    <div class="md-quick-grid">
+      <a class="md-qa doc-type--cmr" href="{{ url_for('cmr_new') }}">{{ icon('truck', 18) }}<span><b>{{ _('Ново ЧМР') }}</b><small>{{ _('Товарителница БГ/EN') }}</small></span></a>
+      <a class="md-qa doc-type--packing" href="{{ url_for('packing_new') }}">{{ icon('box', 18) }}<span><b>{{ _('Опаковъчен лист') }}</b><small>{{ _('Списък на стоките') }}</small></span></a>
+      <a class="md-qa doc-type--pallet" href="{{ url_for('pallet_new') }}">{{ icon('layers', 18) }}<span><b>{{ _('Палетна карта') }}</b><small>{{ _('С баркод за палет') }}</small></span></a>
+      <a class="md-qa doc-type--waybill" href="{{ url_for('waybill_new') }}">{{ icon('route', 18) }}<span><b>{{ _('Товарителница') }}</b><small>{{ _('Вътрешен превоз, Наредба № 33') }}</small></span></a>
+      <a class="md-qa doc-type--dualuse" href="{{ url_for('dualuse_new') }}">{{ icon('shield', 18) }}<span><b>{{ _('Двойна употреба') }}</b><small>{{ _('Декларация ЕС 2021/821') }}</small></span></a>
+      <a class="md-qa doc-type--export_it" href="{{ url_for('export_it_new') }}">{{ icon('globe', 18) }}<span><b>{{ _('Износ за Италия') }}</b><small>{{ _('Общностен статут') }}</small></span></a>
+    </div>
+  </div>
+</div>
+
+{# ---------------- графики #}
+<section class="md-section" aria-labelledby="md-charts-h">
+  <div class="md-section-head">
+    <h2 id="md-charts-h">{{ _('Последните 12 месеца') }}</h2>
+  </div>
+  <div class="md-charts">
+    {% for c in dash.charts %}{{ chart(c) }}{% endfor %}
+  </div>
+</section>
+
+{# ---------------- чакат действие #}
+<div class="md-row md-row--three">
+  <div class="card md-list-card">
+    <div class="card-title">{{ icon('alert') }} {{ _('Просрочени доставки') }}</div>
+    {% if dash.overdue %}
+    <ul class="md-list">
+      {% for o in dash.overdue %}
+      <li><a href="{{ url_for('view_document', doc_id=o.id) }}">
+        <span class="md-list-main"><b>{{ o.number }}</b><small>{{ o.client or '—' }} · {{ _('срок') }} {{ format_date(o.due) }}</small></span>
+        <span class="md-pill md-pill--danger">{{ _('закъснение: %(n)s дни', n=o.days) if o.days != 1 else _('закъснение: 1 ден') }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% if dash.overdue_more %}<a class="md-more" href="{{ url_for('documents', ship='loaded') }}">{{ _('още %(n)s', n=dash.overdue_more) }} {{ icon('arrow-right', 14) }}</a>{% endif %}
+    {% else %}
+    <div class="md-empty md-empty--small">{{ icon('check', 24) }}<p>{{ _('Няма просрочени доставки.') }}</p></div>
+    {% endif %}
+  </div>
+
+  <div class="card md-list-card">
+    <div class="card-title">{{ icon('truck') }} {{ _('Пратки: чакат POD / фактура') }}</div>
+    <div class="md-wait">
+      <a class="md-wait-item" href="{{ url_for('documents', ship='wait_pod') }}">
+        <span class="md-wait-num">{{ dash.waiting.wait_pod }}</span><span>{{ _('Доставени, чакат POD') }}</span>{{ icon('arrow-right', 16) }}</a>
+      <a class="md-wait-item" href="{{ url_for('documents', ship='uninvoiced') }}">
+        <span class="md-wait-num">{{ dash.waiting.uninvoiced }}</span><span>{{ _('Доставени, но нефактурирани') }}</span>{{ icon('arrow-right', 16) }}</a>
+    </div>
+  </div>
+
+  <div class="card md-list-card">
+    <div class="card-title">{{ icon('users') }} {{ _('Най-активни клиенти за периода') }}</div>
+    {% if dash.top_clients %}
+    {% set top_n = dash.top_clients[0][1] %}
+    <ul class="md-list md-rank">
+      {% for name, cnt in dash.top_clients %}
+      <li><a href="{{ url_for('documents', q=name) }}">
+        <span class="md-list-main"><b>{{ name }}</b>
+          <span class="md-rank-bar" aria-hidden="true"><span style="width:{{ (100 * cnt / top_n)|round(1) }}%"></span></span></span>
+        <span class="md-rank-num">{{ cnt }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="md-empty md-empty--small">{{ icon('users', 24) }}<p>{{ _('Няма документи с клиент за периода.') }}</p></div>
+    {% endif %}
+  </div>
+</div>
+
+{# ---------------- документи #}
+<section class="md-section" aria-labelledby="md-docs-h">
+  <div class="md-section-head">
+    <h2 id="md-docs-h">{{ _('Издадени документи за %(year)s г.', year=current_year) }}</h2>
+  </div>
+  <div class="md-doccounts">
+    {% for t, label in [('cmr', _('ЧМР товарителници')), ('packing', _('Опаковъчни листи')), ('pallet', _('Палетни карти')), ('waybill', _('Товарителници (вътр.)')), ('dualuse', _('Декл. двойна употреба')), ('export_it', _('Декл. износ Италия'))] %}
+    <a class="md-doccount doc-type--{{ t }}" href="{{ url_for('documents', type=t) }}"><b data-count="{{ counts[t] }}">{{ counts[t] }}</b><span>{{ label }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="card md-recent">
+  <div class="card-title">{{ icon('folder') }} {{ _('Последни документи') }}</div>
+  {% if recent %}
+  <div class="md-table-scroll">
+  <table class="list list-cards">
+    <tr><th>{{ _('Тип') }}</th><th>{{ _('Номер') }}</th><th>{{ _('Баркод') }}</th><th>{{ _('Получател/Клиент') }}</th><th>{{ _('Издаден от') }}</th><th>{{ _('Дата') }}</th><th><span class="visually-hidden">{{ _('Действия') }}</span></th></tr>
+    {% set t_view = _('Преглед') %}{% set i_eye = icon('eye', 14) %}
+    {% set l_type = _('Тип') %}{% set l_number = _('Номер') %}{% set l_barcode = _('Баркод') %}{% set l_client = _('Получател/Клиент') %}{% set l_author = _('Издаден от') %}{% set l_date = _('Дата') %}
+    {% for doc in recent %}
+    <tr>
+      {% set dt = doc_types[doc.doc_type] if doc.doc_type in doc_types else none %}
+      <td data-label="{{ l_type }}"><span class="doc-type doc-type--{{ doc.doc_type }}"{% if dt and dt.short %} title="{{ _(dt.title) }}"{% endif %}>{{ (_(dt.short) if dt.short else _(dt.title)) if dt else doc.doc_type }}</span></td>
+      <td class="nowrap" data-label="{{ l_number }}">{{ doc.number }}</td>
+      <td class="nowrap" data-label="{{ l_barcode }}">{{ doc.barcode }}</td>
+      <td data-label="{{ l_client }}">{{ doc.client_name or '—' }}</td>
+      <td class="nowrap" data-label="{{ l_author }}">{{ doc.author or '—' }}</td>
+      <td class="nowrap" data-label="{{ l_date }}">{{ format_date(doc.created_at) }}</td>
+      <td class="row-actions"><a class="btn btn-small btn-outline btn-view" href="{{ url_for('view_document', doc_id=doc.id) }}">{{ i_eye }} {{ t_view }}</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+  {% else %}
+  <div class="md-empty">
+    {{ icon('folder', 36) }}
+    <p>{{ _('Все още няма издадени документи. Започнете с бутоните по-горе.') }}</p>
+  </div>
+  {% endif %}
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='dashboard-modern.js') }}"></script>{% endblock %}

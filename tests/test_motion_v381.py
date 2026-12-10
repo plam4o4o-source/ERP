@@ -197,6 +197,8 @@ def test_monthly_counts_use_covering_index(flask_app, con, monkeypatch):
 
 
 def test_dashboard_renders_accessible_svg_chart(admin_client):
+    from conftest import use_classic_theme
+    use_classic_theme(admin_client)  # графиката на класическото табло
     issue_cmr(admin_client, "Графика Клиент ЕООД")
     body = admin_client.get("/").data.decode()
     assert 'class="ph-chart-svg"' in body and 'role="img"' in body and 'height="150"' in body
@@ -212,6 +214,8 @@ def test_dashboard_renders_accessible_svg_chart(admin_client):
 
 
 def test_chart_month_names_follow_interface_language(admin_client):
+    from conftest import use_classic_theme
+    use_classic_theme(admin_client)  # графиката на класическото табло
     with admin_client.session_transaction() as s:
         s["lang"] = "en"
     body = admin_client.get("/").data.decode()

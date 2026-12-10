@@ -2627,15 +2627,32 @@ def save_unload_points(con, client_id, points):
 
 # Одит (19.08.2026, находка №13): имената на темите са интерфейсен текст
 # (виж my_settings.html) — маркирани с N_(), превеждат се с _() в шаблона.
-THEMES = {
-    "light": N_("Светла (по подразбиране)"),
+#
+# Заявка (10.12.2026, „PH Logistics Modern“): три нови теми с новото
+# оформление (горна лента, свиваемо меню, ново табло — static/modern.css,
+# ui_modern.py). Hybrid Adaptive е подразбиращата се за потребители, които
+# никога не са избирали тема; изрично избраната (включително класическите по-долу)
+# се пази както досега. Класическият дизайн (Classic) остава непроменен.
+MODERN_THEMES = {
+    "modern-hybrid": N_("Hybrid Adaptive (препоръчана)"),
+    "modern-light": N_("Modern Light"),
+    "modern-dark": N_("Dark Premium"),
+}
+CLASSIC_THEMES = {
+    "light": N_("Светла"),
     "dark": N_("Тъмна"),
     "blue": N_("Синя / корпоративна"),
     "green": N_("Зелена"),
     "contrast": N_("Висок контраст"),
     "sepia": N_("Кафява / топла"),
 }
-DEFAULT_THEME = "light"
+THEMES = dict(MODERN_THEMES, **CLASSIC_THEMES)
+DEFAULT_THEME = "modern-hybrid"
+
+
+def is_modern_theme(theme):
+    """Дали темата е от новото оформление (PH Logistics Modern)."""
+    return theme in MODERN_THEMES
 
 # Езици на интерфейса — виж appcore._select_locale() за реда, по който се
 # избира: личен избор на потребителя (тук, в user_settings) → избор от

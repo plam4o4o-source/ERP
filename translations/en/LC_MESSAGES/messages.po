@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PH Logistics VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:33+0000\n"
+"POT-Creation-Date: 2026-12-10 14:21+0000\n"
 "PO-Revision-Date: 2026-08-06 00:00+0000\n"
 "Last-Translator: PachoLogistic i18n\n"
 "Language: en\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: address_book.py:278
 msgid "Клиентът не е намерен в адресната книга."
@@ -320,7 +320,7 @@ msgstr "The request contains invalid or incomplete data. Go back and try again."
 msgid "Назад"
 msgstr "Back"
 
-#: appcore.py:2272 templates/base.html:314 templates/my_settings.html:351
+#: appcore.py:2272 templates/base.html:328 templates/my_settings.html:391
 msgid "Сесията е изтекла — презаредете страницата и влезте отново."
 msgstr "Your session has expired — reload the page and log in again."
 
@@ -754,15 +754,196 @@ msgstr "The default country of origin was not recognised (e.g. BG)."
 msgid "Митническите настройки са запазени."
 msgstr "Customs settings saved."
 
+#: dashboard_modern.py:441 routes_reports.py:504
+#: templates/customs_intrastat.html:14 templates/dashboard.html:161
+#: templates/reports.html:61
+msgid "Месец"
+msgstr "Month"
+
+#: dashboard_modern.py:470
+msgid "Пратки по месеци"
+msgstr "Shipments by month"
+
+#: dashboard_modern.py:470
+msgid "Издадени ЧМР и отбелязани като натоварени"
+msgstr "CMRs issued and marked as loaded"
+
+#: dashboard_modern.py:471
+msgid "Издадени ЧМР"
+msgstr "CMRs issued"
+
+#: dashboard_modern.py:472
+msgid "Натоварени"
+msgstr "Loaded"
+
+#: dashboard_modern.py:474
+msgid "Още няма издадени ЧМР през последните 12 месеца."
+msgstr "No CMRs issued in the last 12 months yet."
+
+#: dashboard_modern.py:480
+msgid "Приходи и разходи по месеци"
+msgstr "Revenue and costs by month"
+
+#: dashboard_modern.py:480
+msgid "EUR · приходи по фактурите, разходи по пратките"
+msgstr "EUR · revenue from invoices, costs from shipments"
+
+#: dashboard_modern.py:482
+msgid "Приходи"
+msgstr "Revenue"
+
+#: dashboard_modern.py:483
+msgid "Разходи"
+msgstr "Costs"
+
+#: dashboard_modern.py:487
+msgid "Още няма фактури или разходи по пратките през последните 12 месеца."
+msgstr "No invoices or shipment costs in the last 12 months yet."
+
+#: dashboard_modern.py:510
+msgid "Доставки по месеци"
+msgstr "Deliveries by month"
+
+#: dashboard_modern.py:510
+msgid "Спрямо договорената дата на доставка в ЧМР"
+msgstr "Against the agreed delivery date in the CMR"
+
+#: dashboard_modern.py:511
+msgid "В срок"
+msgstr "On time"
+
+#: dashboard_modern.py:512
+msgid "Със закъснение"
+msgstr "Late"
+
+#: dashboard_modern.py:513
+msgid "Без договорена дата"
+msgstr "No agreed date"
+
+#: dashboard_modern.py:516
+msgid "Още няма доставени пратки през последните 12 месеца."
+msgstr "No shipments delivered in the last 12 months yet."
+
+#: dashboard_modern.py:528
+#, python-format
+msgid "В регистъра: %(n)s"
+msgstr "In the register: %(n)s"
+
+#: dashboard_modern.py:531
+msgid "Използвани камиони по месеци"
+msgstr "Trucks used by month"
+
+#: dashboard_modern.py:531
+msgid "Различни влекачи (рег. №) в натоварените пратки"
+msgstr "Distinct tractor units (reg. no.) in loaded shipments"
+
+#: dashboard_modern.py:532
+msgid "Камиони"
+msgstr "Trucks"
+
+#: dashboard_modern.py:534
+msgid "Още няма натоварени пратки с рег. № на влекача."
+msgstr "No loaded shipments with a tractor reg. no. yet."
+
+#: dashboard_modern.py:566
+msgid "Активни пратки"
+msgstr "Active shipments"
+
+#: dashboard_modern.py:568
+msgid "натоварени, още не са доставени"
+msgstr "loaded, not yet delivered"
+
+#: dashboard_modern.py:569
+msgid "Превозни средства в движение"
+msgstr "Vehicles on the road"
+
+#: dashboard_modern.py:571
+msgid "различни влекачи в натоварените пратки"
+msgstr "distinct tractor units in loaded shipments"
+
+#: dashboard_modern.py:572
+msgid "Чакат товарене"
+msgstr "Awaiting loading"
+
+#: dashboard_modern.py:574
+#, python-format
+msgid "чернови от последните %(n)s дни"
+msgstr "drafts from the last %(n)s days"
+
+#: dashboard_modern.py:577 templates/dashboard_modern.html:236 ui_modern.py:83
+msgid "Просрочени доставки"
+msgstr "Overdue deliveries"
+
+#: dashboard_modern.py:578
+msgid "след договорената дата, още не са доставени"
+msgstr "past the agreed date, not yet delivered"
+
+#: dashboard_modern.py:580
+msgid "Натовареност на автопарка"
+msgstr "Fleet utilisation"
+
+#: dashboard_modern.py:583
+#, python-format
+msgid "%(moving)s от %(total)s камиона в регистъра"
+msgstr "%(moving)s of %(total)s trucks in the register"
+
+#: dashboard_modern.py:584
+msgid "Регистърът на превозвачите няма камиони"
+msgstr "The carrier register has no trucks"
+
+#: dashboard_modern.py:588
+msgid "Доставени пратки"
+msgstr "Delivered shipments"
+
+#: dashboard_modern.py:590 templates/documents.html:5
+msgid "Издадени документи"
+msgstr "Issued documents"
+
+#: dashboard_modern.py:603
+msgid "Приходи за периода"
+msgstr "Revenue for the period"
+
+#: dashboard_modern.py:605
+msgid "сума на фактурите, EUR"
+msgstr "invoice total, EUR"
+
+#: dashboard_modern.py:607
+msgid "Разходи за периода"
+msgstr "Costs for the period"
+
+#: dashboard_modern.py:610
+msgid "разходи по пратките, EUR"
+msgstr "shipment costs, EUR"
+
+#: dashboard_modern.py:618
+#, python-format
+msgid "няма данни за %(range)s"
+msgstr "no data for %(range)s"
+
+#: dashboard_modern.py:620 routes_reports.py:224
+msgid "Този месец"
+msgstr "This month"
+
+#: dashboard_modern.py:620 orders_overview.py:54
+msgid "Последните 30 дни"
+msgstr "Last 30 days"
+
+#: dashboard_modern.py:620 orders_overview.py:57 routes_reports.py:226
+msgid "Тази година"
+msgstr "This year"
+
 #: db.py:326
 msgid "ЧМР товарителница"
 msgstr "CMR consignment note"
 
-#: db.py:327 templates/base.html:95 templates/dashboard.html:91
+#: db.py:327 orders_overview.py:47 templates/_topbar.html:23
+#: templates/base.html:106 templates/dashboard.html:91
+#: templates/dashboard_modern.html:214 templates/orders_overview.html:52
 msgid "Опаковъчен лист"
 msgstr "Packing list"
 
-#: db.py:328 templates/base.html:96 templates/dashboard.html:93
+#: db.py:328 templates/_topbar.html:24 templates/base.html:107
+#: templates/dashboard.html:93 templates/dashboard_modern.html:215
 #: templates/pallet_bulk_review.html:162
 msgid "Палетна карта"
 msgstr "Pallet card"
@@ -779,7 +960,8 @@ msgstr "Waybill (domestic)"
 msgid "Декларация за стоки с двойна употреба"
 msgstr "Dual-use goods declaration"
 
-#: db.py:335 templates/base.html:98 templates/dashboard.html:108
+#: db.py:335 templates/base.html:109 templates/dashboard.html:108
+#: templates/dashboard_modern.html:287
 msgid "Декл. двойна употреба"
 msgstr "Dual-use declaration"
 
@@ -787,19 +969,20 @@ msgstr "Dual-use declaration"
 msgid "Декларация за износ (Италия)"
 msgstr "Export declaration (Italy)"
 
-#: db.py:337 templates/base.html:99 templates/dashboard.html:109
+#: db.py:337 templates/base.html:110 templates/dashboard.html:109
+#: templates/dashboard_modern.html:287
 msgid "Декл. износ Италия"
 msgstr "Italy export declaration"
 
-#: db.py:344 templates/base.html:109
+#: db.py:344 templates/_topbar.html:27 templates/base.html:120
 msgid "Фактура за Бразилия"
 msgstr "Invoice for Brazil"
 
-#: db.py:345 templates/base.html:110
+#: db.py:345 templates/_topbar.html:28 templates/base.html:121
 msgid "Фактура за Норвегия"
 msgstr "Invoice for Norway"
 
-#: db.py:351 templates/base.html:111
+#: db.py:351 templates/_topbar.html:29 templates/base.html:122
 msgid "Фактура за Дубай"
 msgstr "Invoice for Dubai"
 
@@ -847,37 +1030,49 @@ msgstr ""
 "We could not generate the next number — the database is busy with another"
 " simultaneous write (try again): %(reason)s"
 
-#: db.py:2631
-msgid "Светла (по подразбиране)"
-msgstr "Light (default)"
+#: db.py:2637
+msgid "Hybrid Adaptive (препоръчана)"
+msgstr "Hybrid Adaptive (recommended)"
 
-#: db.py:2632
+#: db.py:2638
+msgid "Modern Light"
+msgstr "Modern Light"
+
+#: db.py:2639
+msgid "Dark Premium"
+msgstr "Dark Premium"
+
+#: db.py:2642
+msgid "Светла"
+msgstr "Light"
+
+#: db.py:2643
 msgid "Тъмна"
 msgstr "Dark"
 
-#: db.py:2633
+#: db.py:2644
 msgid "Синя / корпоративна"
 msgstr "Blue / corporate"
 
-#: db.py:2634
+#: db.py:2645
 msgid "Зелена"
 msgstr "Green"
 
-#: db.py:2635
+#: db.py:2646
 msgid "Висок контраст"
 msgstr "High contrast"
 
-#: db.py:2636
+#: db.py:2647
 msgid "Кафява / топла"
 msgstr "Sepia / warm"
 
-#: db.py:2846
+#: db.py:2863
 msgid ""
 "Преименуването не е разрешено в момента — проверете списъка с компютрите "
 "по-долу."
 msgstr "Renaming is not allowed right now — check the list of computers below."
 
-#: db.py:2861
+#: db.py:2878
 #, python-format
 msgid ""
 "Базата е заета в момента (%(error)s) — нищо не е променено. Опитайте пак,"
@@ -886,7 +1081,7 @@ msgstr ""
 "The database is busy right now (%(error)s) — nothing was changed. Try "
 "again when nobody is saving."
 
-#: db.py:2867
+#: db.py:2884
 #, python-format
 msgid ""
 "До базата има незавършен журнал (%(name)s) — друг компютър още я ползва. "
@@ -895,7 +1090,7 @@ msgstr ""
 "There is an unfinished journal next to the database (%(name)s) — another "
 "computer is still using it. Nothing was changed."
 
-#: db.py:2874
+#: db.py:2891
 #, python-format
 msgid ""
 "Преименуването не успя (%(error)s) — нищо не е променено. Най-честата "
@@ -904,7 +1099,7 @@ msgstr ""
 "Renaming failed (%(error)s) — nothing was changed. The most common cause "
 "is that the database is open on another computer."
 
-#: db.py:2891
+#: db.py:2908
 msgid ""
 "Друг компютър започна запис по време на преименуването — нищо не е "
 "променено. Опитайте пак, когато никой не записва."
@@ -919,10 +1114,11 @@ msgstr ""
 #: templates/_macros.html:217 templates/_shipment_status_bar.html:40
 #: templates/client_form.html:121 templates/cmr_form.html:161
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 #: templates/dualuse_form.html:90 templates/export_it_form.html:63
 #: templates/invoices.html:95 templates/invoices.html:100
-#: templates/my_settings.html:285 templates/packing_form.html:86
+#: templates/my_settings.html:325 templates/packing_form.html:86
 #: templates/pallet_accounts.html:68 templates/pallet_bulk_review.html:110
 #: templates/pallet_form.html:141 templates/pallet_party.html:30
 #: templates/pallet_party.html:70 templates/scan_choose.html:11
@@ -1087,12 +1283,13 @@ msgid "Няма фактури за износ при този филтър."
 msgstr "No invoices to export for this filter."
 
 #: finance_export.py:277 global_search.py:103 routes_invoices.py:708
-#: routes_reports.py:506 templates/base.html:108
-#: templates/customs_intrastat.html:20 templates/reports.html:62
+#: routes_reports.py:506 templates/base.html:119
+#: templates/customs_intrastat.html:20 templates/orders_overview.html:53
+#: templates/reports.html:62 ui_modern.py:25
 msgid "Фактури"
 msgstr "Invoices"
 
-#: finance_export.py:284 templates/base.html:356
+#: finance_export.py:284 templates/base.html:370
 #: templates/customs_intrastat.html:24
 msgid "Редове"
 msgstr "Lines"
@@ -1108,7 +1305,8 @@ msgstr ""
 
 #: finance_export.py:353 routes_parties.py:628 templates/_parties.html:165
 #: templates/carrier_form.html:42 templates/carrier_form.html:43
-#: templates/carrier_form.html:44 templates/pallet_party.html:30
+#: templates/carrier_form.html:44 templates/fleet.html:87
+#: templates/pallet_party.html:30
 msgid "Бележка"
 msgstr "Note"
 
@@ -1319,6 +1517,46 @@ msgstr "Nothing was changed."
 msgid "Настройките за счетоводство и имейл са запазени."
 msgstr "Accounting and email settings saved."
 
+#: fleet.py:45
+msgid "На курс"
+msgstr "On a trip"
+
+#: fleet.py:46
+msgid "Предстои курс"
+msgstr "Trip pending"
+
+#: fleet.py:47
+msgid "Свободен"
+msgstr "Available"
+
+#: fleet.py:48
+msgid "Няма курсове"
+msgstr "No trips"
+
+#: fleet.py:51
+msgid "Последното ЧМР е отбелязано като натоварено — пратката е на път."
+msgstr "The latest CMR is marked as loaded — the shipment is in transit."
+
+#: fleet.py:52
+msgid "Има издадено ЧМР, но натоварването още не е отбелязано."
+msgstr "A CMR has been issued, but loading has not been marked yet."
+
+#: fleet.py:53
+msgid "Последната пратка е доставена (или с POD / фактурирана)."
+msgstr "The last shipment was delivered (or has a POD / is invoiced)."
+
+#: fleet.py:54
+msgid "Няма ЧМР с този регистрационен номер."
+msgstr "No CMR with this registration number."
+
+#: fleet.py:59
+msgid "Влекач"
+msgstr "Truck"
+
+#: fleet.py:59
+msgid "Ремарке"
+msgstr "Trailer"
+
 #: global_search.py:49
 msgid "номер"
 msgstr "number"
@@ -1496,25 +1734,25 @@ msgstr "code"
 msgid "EORI"
 msgstr "EORI"
 
-#: global_search.py:102 routes_documents.py:463 templates/base.html:93
-#: templates/documents.html:3
+#: global_search.py:102 routes_documents.py:463 templates/base.html:104
+#: templates/documents.html:3 ui_modern.py:24
 msgid "Документи"
 msgstr "Documents"
 
-#: global_search.py:104 templates/base.html:116 templates/clients.html:3
+#: global_search.py:104 templates/base.html:127 templates/clients.html:3
 #: templates/clients.html:5
 msgid "Адресна книга"
 msgstr "Address book"
 
-#: global_search.py:105 templates/base.html:113
+#: global_search.py:105 templates/base.html:124
 msgid "Адресна книга (фактури)"
 msgstr "Address book (invoices)"
 
-#: global_search.py:106 templates/base.html:120 templates/materials.html:3
+#: global_search.py:106 templates/base.html:133 templates/materials.html:3
 msgid "Материали"
 msgstr "Materials"
 
-#: global_search.py:107 templates/base.html:118 templates/carriers.html:4
+#: global_search.py:107 templates/base.html:129 templates/carriers.html:4
 msgid "Превозвачи"
 msgstr "Carriers"
 
@@ -1533,7 +1771,7 @@ msgid "Адрес за доставка"
 msgstr "Delivery address"
 
 #: invoice_clients_module.py:162 invoice_clients_module.py:165
-#: routes_clients.py:242 templates/_invoice_macros.html:27
+#: routes_clients.py:247 templates/_invoice_macros.html:27
 #: templates/_invoice_macros.html:71 templates/_invoice_macros.html:92
 #: templates/carrier_form.html:13 templates/carriers.html:30
 #: templates/carriers.html:33 templates/clients.html:42
@@ -1549,7 +1787,7 @@ msgid "Фирма"
 msgstr "Company"
 
 #: invoice_clients_module.py:163 invoice_clients_module.py:166
-#: routes_clients.py:244 templates/_invoice_macros.html:73
+#: routes_clients.py:249 templates/_invoice_macros.html:73
 #: templates/_invoice_macros.html:94 templates/_parties.html:100
 #: templates/carrier_form.html:34 templates/carrier_form.html:44
 #: templates/carriers.html:27 templates/client_form.html:72
@@ -1584,7 +1822,7 @@ msgstr ""
 "The entry was deleted by another user while you were editing. Your "
 "changes were NOT saved."
 
-#: invoice_clients_module.py:180 routes_clients.py:341 routes_documents.py:668
+#: invoice_clients_module.py:180 routes_clients.py:346 routes_documents.py:668
 #, python-format
 msgid "%(field)s: записано „%(saved)s“, ваше „%(mine)s“"
 msgstr "%(field)s: saved “%(saved)s”, yours “%(mine)s”"
@@ -1601,7 +1839,7 @@ msgstr ""
 " If you click “Save”, your version will replace the saved one in the "
 "listed fields."
 
-#: invoice_clients_module.py:187 routes_clients.py:348 routes_documents.py:689
+#: invoice_clients_module.py:187 routes_clients.py:353 routes_documents.py:689
 msgid "Записаната версия се различава от вашата в:"
 msgstr "The saved version differs from yours in:"
 
@@ -1753,6 +1991,36 @@ msgstr ""
 "Over %(m)s m of the length the free space across is more than 8 cm — "
 "there the pallets must be secured additionally (straps, blocking), not "
 "only loaded tightly (UK DVSA)."
+
+#: orders_overview.py:46 templates/dashboard.html:106
+#: templates/dashboard_modern.html:287 templates/orders_overview.html:52
+#: templates/orders_overview.html:53
+msgid "Палетни карти"
+msgstr "Pallet cards"
+
+#: orders_overview.py:48 templates/orders_overview.html:52
+msgid "Фактура"
+msgstr "Invoice"
+
+#: orders_overview.py:49 shipment_status.py:49
+msgid "Доставена"
+msgstr "Delivered"
+
+#: orders_overview.py:55
+msgid "Последните 90 дни"
+msgstr "Last 90 days"
+
+#: orders_overview.py:56 templates/dashboard_modern.html:226
+msgid "Последните 12 месеца"
+msgstr "Last 12 months"
+
+#: orders_overview.py:58 templates/admin_audit.html:14
+#: templates/documents.html:19 templates/documents.html:39
+#: templates/fleet.html:24 templates/fleet.html:31 templates/fleet.html:38
+#: templates/fleet.html:63 templates/invoices.html:23
+#: templates/orders_overview.html:28 templates/orders_overview.html:43
+msgid "Всички"
+msgstr "All"
 
 #: pallet_ledger.py:367
 msgid ""
@@ -2216,17 +2484,17 @@ msgstr "The new password must be different from the current one."
 msgid "Паролата е сменена успешно."
 msgstr "The password has been changed successfully."
 
-#: routes_clients.py:242 templates/client_form.html:37
+#: routes_clients.py:247 templates/client_form.html:37
 #: templates/clients.html:42 templates/clients.html:47
 msgid "Псевдоним"
 msgstr "Alias"
 
-#: routes_clients.py:242 templates/carrier_form.html:26
+#: routes_clients.py:247 templates/carrier_form.html:26
 #: templates/client_form.html:42 templates/settings.html:18
 msgid "Адрес (улица, №)"
 msgstr "Address (street, no.)"
 
-#: routes_clients.py:243 templates/_parties.html:104
+#: routes_clients.py:248 templates/_parties.html:104
 #: templates/carrier_form.html:30 templates/client_form.html:50
 #: templates/client_form.html:93 templates/clients.html:42
 #: templates/clients.html:47 templates/cmr_form.html:40
@@ -2236,12 +2504,12 @@ msgstr "Address (street, no.)"
 msgid "Град"
 msgstr "City"
 
-#: routes_clients.py:243 templates/carrier_form.html:29
+#: routes_clients.py:248 templates/carrier_form.html:29
 #: templates/client_form.html:46 templates/settings.html:22
 msgid "Пощенски код"
 msgstr "Postal code"
 
-#: routes_clients.py:243 templates/_parties.html:105
+#: routes_clients.py:248 templates/_parties.html:105
 #: templates/carrier_form.html:31 templates/client_form.html:54
 #: templates/client_form.html:94 templates/clients.html:42
 #: templates/clients.html:47 templates/cmr_form.html:35
@@ -2251,34 +2519,34 @@ msgstr "Postal code"
 msgid "Държава"
 msgstr "Country"
 
-#: routes_clients.py:244 templates/client_form.html:60
+#: routes_clients.py:249 templates/client_form.html:60
 #: templates/settings.html:60
 msgid "ЕИК / Булстат"
 msgstr "Company ID (EIK)"
 
-#: routes_clients.py:244 templates/_parties.html:99
+#: routes_clients.py:249 templates/_parties.html:99
 #: templates/carrier_form.html:20 templates/client_form.html:64
 #: templates/settings.html:64
 msgid "ДДС номер"
 msgstr "VAT number"
 
-#: routes_clients.py:245 templates/carrier_form.html:35
+#: routes_clients.py:250 templates/carrier_form.html:35
 #: templates/client_form.html:76 templates/packing_form.html:45
 #: templates/packing_form.html:78 templates/settings.html:74
 msgid "Имейл"
 msgstr "Email"
 
-#: routes_clients.py:245 templates/carrier_form.html:16
+#: routes_clients.py:250 templates/carrier_form.html:16
 #: templates/client_form.html:31 templates/packing_form.html:40
 #: templates/packing_form.html:74 templates/settings.html:84
 msgid "Лице за контакт"
 msgstr "Contact person"
 
-#: routes_clients.py:246 templates/client_form.html:81
+#: routes_clients.py:251 templates/client_form.html:81
 msgid "Пунктове за разтоварване"
 msgstr "Unload points"
 
-#: routes_clients.py:344
+#: routes_clients.py:349
 msgid ""
 "Клиентът е бил променен от друг потребител, докато го редактирахте. "
 "Вашите промени НЕ са записани — показани са във формата, за да не се "
@@ -2290,11 +2558,11 @@ msgstr ""
 " If you click “Save client”, your version will replace the saved one in "
 "the listed fields."
 
-#: routes_clients.py:381
+#: routes_clients.py:386
 msgid "Името на фирмата е задължително."
 msgstr "The company name is required."
 
-#: routes_clients.py:402
+#: routes_clients.py:407
 msgid ""
 "Клиентът е бил изтрит от друг потребител, докато го редактирахте. "
 "Въведеното е показано във формата — „Запази клиента“ ще го запише като "
@@ -2303,7 +2571,7 @@ msgstr ""
 "The client was deleted by another user while you were editing. Your input"
 " is shown in the form — “Save client” will save it as a new client."
 
-#: routes_clients.py:428
+#: routes_clients.py:433
 #, python-format
 msgid ""
 "Преименувахте клиента от „%(old)s“ на „%(new)s“ — %(count)s%(plus)s вече "
@@ -2316,7 +2584,7 @@ msgstr ""
 "(documents preserve the name as it was at the time of issue; they are not"
 " changed retroactively)."
 
-#: routes_clients.py:441
+#: routes_clients.py:446
 #, python-format
 msgid ""
 "В адресната книга вече има клиент „%s“ — проверете дали не е същата "
@@ -2325,21 +2593,22 @@ msgstr ""
 "The address book already has a client “%s” — check that it is not the "
 "same company entered twice."
 
-#: routes_clients.py:466
+#: routes_clients.py:471
 msgid "Клиентът е запазен в адресната книга."
 msgstr "The client has been saved to the address book."
 
-#: routes_clients.py:547
+#: routes_clients.py:552
 msgid "Клиентът е изтрит от адресната книга."
 msgstr "The client has been deleted from the address book."
 
-#: routes_dashboard.py:246
+#: routes_dashboard.py:264
 #, python-format
 msgid "Няма документ с баркод „%s“."
 msgstr "There is no document with barcode „%s“."
 
 #: routes_documents.py:457 templates/client_form.html:119
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:89 templates/documents.html:109
 #: templates/documents.html:115 templates/scan_choose.html:11
 msgid "Тип"
@@ -2360,7 +2629,8 @@ msgid "Поръчка №"
 msgstr "Order No."
 
 #: routes_documents.py:458 routes_documents.py:1092 routes_reports.py:506
-#: routes_reports.py:565 templates/packing_form.html:141
+#: routes_reports.py:565 templates/orders_overview.html:58
+#: templates/orders_overview.html:66 templates/packing_form.html:141
 #: templates/pallet_bulk_result.html:34 templates/pallet_bulk_review.html:139
 #: templates/pallet_bulk_review.html:198 templates/pallet_form.html:190
 #: templates/pallet_form.html:289 templates/reports.html:62
@@ -2692,8 +2962,8 @@ msgid "Специални споразумения"
 msgstr "Special agreements"
 
 #: routes_documents.py:1067 routes_documents.py:1098 routes_parties.py:53
-#: templates/cmr_form.html:140 templates/pallet_accounts.html:66
-#: templates/waybill_form.html:34
+#: templates/cmr_form.html:140 templates/fleet.html:29 templates/fleet.html:83
+#: templates/pallet_accounts.html:66 templates/waybill_form.html:34
 msgid "Превозвач"
 msgstr "Carrier"
 
@@ -2709,7 +2979,7 @@ msgstr "Tractor unit reg. no."
 msgid "Рег. № ремарке"
 msgstr "Trailer reg. no."
 
-#: routes_documents.py:1068 templates/cmr_form.html:149
+#: routes_documents.py:1068 templates/cmr_form.html:149 templates/fleet.html:84
 msgid "Шофьор"
 msgstr "Driver"
 
@@ -3159,8 +3429,9 @@ msgid "Файлът не може да бъде прочетен. Уверете
 msgstr "The file could not be read. Make sure it is a valid .xlsx file."
 
 #: routes_invoices.py:702 routes_parties.py:607 routes_parties.py:627
-#: templates/invoices.html:81 templates/invoices.html:94
-#: templates/invoices.html:100 templates/pallet_accounts.html:33
+#: templates/fleet.html:36 templates/invoices.html:81
+#: templates/invoices.html:94 templates/invoices.html:100
+#: templates/pallet_accounts.html:33
 msgid "Вид"
 msgstr "Type"
 
@@ -3438,7 +3709,7 @@ msgstr "These pallet cards have already been issued — showing the result."
 msgid "Възстановени са незаписаните данни от прегледа — %d палетни карти."
 msgstr "The unsaved data from the review has been restored — %d pallet cards."
 
-#: routes_pallet_extra.py:982 templates/base.html:333
+#: routes_pallet_extra.py:982 templates/base.html:347
 #, python-brace-format
 msgid "{n} от {total}"
 msgstr "{n} of {total}"
@@ -3738,8 +4009,8 @@ msgstr "Exchanged"
 msgid "Движения"
 msgstr "Movements"
 
-#: routes_parties.py:608 templates/my_settings.html:172
-#: templates/pallet_accounts.html:33
+#: routes_parties.py:608 templates/my_settings.html:212
+#: templates/orders_overview.html:59 templates/pallet_accounts.html:33
 msgid "Последно"
 msgstr "Last seen"
 
@@ -3768,17 +4039,9 @@ msgstr "Entered by"
 msgid "Ръчна корекция"
 msgstr "Manual correction"
 
-#: routes_reports.py:224
-msgid "Този месец"
-msgstr "This month"
-
 #: routes_reports.py:225
 msgid "Миналия месец"
 msgstr "Last month"
-
-#: routes_reports.py:226
-msgid "Тази година"
-msgstr "This year"
 
 #: routes_reports.py:448
 msgid ""
@@ -3826,11 +4089,6 @@ msgstr ""
 "shipment's linked invoices. CO2e, kg — as reported by the carrier, total "
 "of entered values."
 
-#: routes_reports.py:504 templates/customs_intrastat.html:14
-#: templates/dashboard.html:161 templates/reports.html:61
-msgid "Месец"
-msgstr "Month"
-
 #: routes_reports.py:505 routes_reports.py:564 templates/reports.html:61
 msgid "Пратки"
 msgstr "Shipments"
@@ -3851,7 +4109,7 @@ msgstr "Revenue, EUR"
 msgid "Марж, EUR"
 msgstr "Margin, EUR"
 
-#: routes_reports.py:514 shipment_status.py:741 templates/reports.html:64
+#: routes_reports.py:514 shipment_status.py:748 templates/reports.html:64
 msgid "CO2e, кг"
 msgstr "CO2e, kg"
 
@@ -3867,7 +4125,7 @@ msgstr "(no customer specified)"
 msgid "по опаковъчните листове"
 msgstr "from the packing lists"
 
-#: routes_reports.py:606
+#: routes_reports.py:606 templates/orders_overview.html:20
 msgid "Период"
 msgstr "Period"
 
@@ -4030,10 +4288,6 @@ msgstr "Draft"
 msgid "Натоварена"
 msgstr "Loaded"
 
-#: shipment_status.py:49
-msgid "Доставена"
-msgstr "Delivered"
-
 #: shipment_status.py:50
 msgid "POD получен"
 msgstr "POD received"
@@ -4042,24 +4296,28 @@ msgstr "POD received"
 msgid "Фактурирана"
 msgstr "Invoiced"
 
-#: shipment_status.py:57
+#: shipment_status.py:59
 msgid "Доставена, но нефактурирана"
 msgstr "Delivered, not invoiced"
 
-#: shipment_status.py:58
+#: shipment_status.py:60
 msgid "Чака POD"
 msgstr "Awaiting POD"
 
-#: shipment_status.py:668 shipment_status.py:673
+#: shipment_status.py:60
+msgid "Просрочена доставка"
+msgstr "Overdue delivery"
+
+#: shipment_status.py:675 shipment_status.py:680
 msgid "Невалидна дата — изберете дата от календара."
 msgstr "Invalid date — pick a date from the calendar."
 
-#: shipment_status.py:719
+#: shipment_status.py:726
 #, python-format
 msgid "Пратката е отбелязана: „%(step)s“ (%(date)s)."
 msgstr "Shipment marked: “%(step)s” (%(date)s)."
 
-#: shipment_status.py:722
+#: shipment_status.py:729
 msgid ""
 "POD е отбелязан без прикачен файл — прикачете сканирания подписан ЧМР/POD"
 " от лентата на пратката, когато го получите."
@@ -4067,24 +4325,24 @@ msgstr ""
 "POD marked without an attachment — attach the scanned signed CMR/POD from"
 " the shipment bar when you receive it."
 
-#: shipment_status.py:725
+#: shipment_status.py:732
 msgid "Пратката има свързана фактура — отбелязана е и като „Фактурирана“ (авто)."
 msgstr "The shipment has a linked invoice — it is also marked “Invoiced” (auto)."
 
-#: shipment_status.py:727
+#: shipment_status.py:734
 #, python-format
 msgid "Етапът „%(step)s“ е отменен."
 msgstr "Stage “%(step)s” undone."
 
-#: shipment_status.py:743 templates/_shipment_status_bar.html:88
+#: shipment_status.py:750 templates/_shipment_status_bar.html:88
 msgid "Разход за превоз, EUR"
 msgstr "Transport cost, EUR"
 
-#: shipment_status.py:744 templates/_shipment_status_bar.html:91
+#: shipment_status.py:751 templates/_shipment_status_bar.html:91
 msgid "Други разходи, EUR"
 msgstr "Other costs, EUR"
 
-#: shipment_status.py:753
+#: shipment_status.py:760
 #, python-format
 msgid ""
 "Не е записано — невалидна стойност в: %(fields)s. Въведете число ≥ 0, "
@@ -4093,27 +4351,27 @@ msgstr ""
 "Not saved — invalid value in: %(fields)s. Enter a number ≥ 0, e.g. 1 "
 "250.50."
 
-#: shipment_status.py:770
+#: shipment_status.py:777
 msgid "Данните на пратката са запазени."
 msgstr "Shipment data saved."
 
-#: shipment_status.py:787
+#: shipment_status.py:794
 msgid "Файлът е отбелязан като POD."
 msgstr "File marked as POD."
 
-#: shipment_status.py:787
+#: shipment_status.py:794
 msgid "Отметката „POD“ е махната."
 msgstr "POD mark removed."
 
-#: shipment_status.py:819 templates/_macros.html:164
+#: shipment_status.py:826 templates/_macros.html:164
 msgid "Не е избран нито един документ."
 msgstr "No document selected."
 
-#: shipment_status.py:836
+#: shipment_status.py:843
 msgid "„Повтори пратка“ е завършено."
 msgstr "“Repeat shipment” finished."
 
-#: shipment_status.py:846
+#: shipment_status.py:853
 #, python-format
 msgid ""
 "Повтори пратка — документ %(n)d от %(total)d. След издаването му "
@@ -4122,26 +4380,26 @@ msgstr ""
 "Repeat shipment — document %(n)d of %(total)d. After issuing it, continue"
 " from the new document's bar."
 
-#: shipment_status.py:848
+#: shipment_status.py:855
 #, python-format
 msgid "Повтори пратка — последен документ (%(n)d от %(total)d)."
 msgstr "Repeat shipment — last document (%(n)d of %(total)d)."
 
-#: shipment_status.py:856
+#: shipment_status.py:863
 msgid "„Повтори пратка“ е прекратено."
 msgstr "“Repeat shipment” stopped."
 
-#: shipment_status.py:914 templates/_customs.html:47
+#: shipment_status.py:921 templates/_customs.html:47
 #: templates/_shipment_status_bar.html:31
-#: templates/_shipment_status_bar.html:34 templates/base.html:315
+#: templates/_shipment_status_bar.html:34 templates/base.html:329
 msgid "авто"
 msgstr "auto"
 
-#: shipment_status.py:915
+#: shipment_status.py:922
 msgid "Предложено по последния документ за този клиент — можете да го промените."
 msgstr "Suggested from the last document for this client — you can change it."
 
-#: shipment_status.py:917
+#: shipment_status.py:924
 #, python-brace-format
 msgid ""
 "Попълнени са {count} празни полета по {source} за този клиент (означени "
@@ -4150,18 +4408,43 @@ msgstr ""
 "{count} empty fields filled from {source} for this client (marked “auto”)"
 " — please check them."
 
-#: shipment_status.py:919
+#: shipment_status.py:926
 msgid "Махни предложенията"
 msgstr "Remove suggestions"
 
-#: shipment_status.py:920
+#: shipment_status.py:927
 #, python-format
 msgid "%(title)s № %(number)s от %(date)s"
 msgstr "%(title)s No. %(number)s of %(date)s"
 
-#: shipment_status.py:934
+#: shipment_status.py:941
 msgid "Настройката за разхода и маржа на пратките е запазена."
 msgstr "Shipment cost and margin setting saved."
+
+#: templates/base.html:126 ui_modern.py:26
+msgid "Управление"
+msgstr "Management"
+
+#: templates/base.html:139 ui_modern.py:27
+msgid "Администрация"
+msgstr "Administration"
+
+#: templates/base.html:156 templates/my_settings.html:2
+#: templates/my_settings.html:8 ui_modern.py:28
+msgid "Настройки"
+msgstr "Settings"
+
+#: ui_modern.py:72
+msgid "Доставени пратки чакат POD"
+msgstr "Delivered shipments awaiting POD"
+
+#: ui_modern.py:75
+msgid "Доставени, но нефактурирани пратки"
+msgstr "Delivered but not invoiced shipments"
+
+#: ui_modern.py:96
+msgid "Непозната тема."
+msgstr "Unknown theme."
 
 #: updater.py:231
 msgid ""
@@ -4451,7 +4734,8 @@ msgid "Търси по наименование или адрес…"
 msgstr "Search by name or address…"
 
 #: templates/_book_client_links.html:37 templates/_book_entry_links.html:24
-#: templates/documents.html:58 templates/invoices.html:40
+#: templates/documents.html:58 templates/fleet.html:43
+#: templates/invoices.html:40 templates/orders_overview.html:33
 #: templates/search.html:16
 msgid "Търси"
 msgstr "Search"
@@ -4502,7 +4786,7 @@ msgstr "Company, city, UIC or VAT number…"
 msgid "Клиенти по търсенето:"
 msgstr "Clients matching the search:"
 
-#: templates/_book_entry_links.html:42 templates/base.html:339
+#: templates/_book_entry_links.html:42 templates/base.html:353
 #: templates/clients.html:76
 msgid "Няма намерени клиенти по това търсене."
 msgstr "No clients match this search."
@@ -4580,7 +4864,7 @@ msgstr "The load does not fit in one 13.6 m trailer."
 msgid "Въведете брой и размери (или вид палет), за да се изчисли."
 msgstr "Enter quantity and dimensions (or pallet type) to calculate."
 
-#: templates/_customs.html:52 templates/base.html:329
+#: templates/_customs.html:52 templates/base.html:343
 #: templates/load_plan.html:22 templates/load_plan.html:31
 msgid "Премахни реда"
 msgstr "Remove the line"
@@ -4621,11 +4905,11 @@ msgstr "Tiers"
 #: templates/admin_users.html:49 templates/carriers.html:30
 #: templates/client_form.html:123 templates/clients.html:42
 #: templates/dashboard.html:169 templates/dashboard.html:187
-#: templates/documents.html:109 templates/invoice_clients.html:44
-#: templates/invoices.html:95 templates/load_plan.html:55
-#: templates/materials.html:123 templates/my_settings.html:285
-#: templates/pallet_bulk_result.html:36 templates/pallet_party.html:32
-#: templates/scan_choose.html:11
+#: templates/dashboard_modern.html:298 templates/documents.html:109
+#: templates/invoice_clients.html:44 templates/invoices.html:95
+#: templates/load_plan.html:55 templates/materials.html:123
+#: templates/my_settings.html:325 templates/pallet_bulk_result.html:36
+#: templates/pallet_party.html:32 templates/scan_choose.html:11
 msgid "Действия"
 msgstr "Actions"
 
@@ -4732,7 +5016,7 @@ msgid "Платимо тегло"
 msgstr "Chargeable weight"
 
 #: templates/_customs.html:154 templates/_pallet_net.html:13
-#: templates/_shipment_status_bar.html:80 templates/base.html:360
+#: templates/_shipment_status_bar.html:80 templates/base.html:374
 #: templates/load_plan.html:138 templates/load_plan.html:144
 #: templates/load_plan.html:164 templates/load_plan.html:167
 #: templates/load_plan.html:175 templates/load_plan.html:183
@@ -4751,7 +5035,7 @@ msgstr "Download data (eFTI JSON)"
 msgid "Изтегли данни (eFTI XML)"
 msgstr "Download data (eFTI XML)"
 
-#: templates/_customs.html:181 templates/base.html:104
+#: templates/_customs.html:181 templates/base.html:115
 msgid "Митници и износ"
 msgstr "Customs & export"
 
@@ -4761,7 +5045,7 @@ msgid "Калкулатор LDM"
 msgstr "LDM calculator"
 
 #: templates/_customs.html:182 templates/_macros.html:107
-#: templates/base.html:106 templates/load_plan.html:2
+#: templates/_topbar.html:31 templates/base.html:117 templates/load_plan.html:2
 #: templates/load_plan.html:26
 msgid "Подредба в камиона"
 msgstr "Truck loading plan"
@@ -4962,7 +5246,7 @@ msgid "Предварителен преглед (без запис)"
 msgstr "Preview (without saving)"
 
 #: templates/_invoice_macros.html:249 templates/_macros.html:189
-#: templates/_parties.html:109 templates/base.html:237
+#: templates/_parties.html:109 templates/base.html:251
 #: templates/carrier_form.html:64 templates/change_password.html:20
 #: templates/client_delete_confirm.html:15 templates/client_form.html:107
 #: templates/cmr_form.html:176 templates/dualuse_form.html:107
@@ -5107,8 +5391,8 @@ msgstr "The search failed — check the connection and try again."
 msgid "Печат на цялата пратка"
 msgstr "Print the whole shipment"
 
-#: templates/_macros.html:170 templates/base.html:39 templates/base.html:233
-#: templates/base.html:246 templates/pallet_bulk_review.html:28
+#: templates/_macros.html:170 templates/base.html:46 templates/base.html:247
+#: templates/base.html:260 templates/pallet_bulk_review.html:28
 #: templates/pallet_form.html:19
 msgid "Затвори"
 msgstr "Close"
@@ -5365,7 +5649,7 @@ msgstr ""
 "account” section) or with a manual correction."
 
 #: templates/_parties.html:62 templates/_parties.html:121
-#: templates/base.html:119 templates/pallet_accounts.html:5
+#: templates/base.html:132 templates/pallet_accounts.html:5
 #: templates/pallet_accounts.html:7
 msgid "Палетни сметки"
 msgstr "Pallet accounts"
@@ -5503,14 +5787,17 @@ msgid "Условия в поръчката за превоз"
 msgstr "Transport order terms"
 
 #: templates/_shipment_dashboard_tile.html:5
+#: templates/dashboard_modern.html:253
 msgid "Пратки: чакат POD / фактура"
 msgstr "Shipments: awaiting POD / invoice"
 
 #: templates/_shipment_dashboard_tile.html:8
+#: templates/dashboard_modern.html:256
 msgid "Доставени, чакат POD"
 msgstr "Delivered, awaiting POD"
 
 #: templates/_shipment_dashboard_tile.html:10
+#: templates/dashboard_modern.html:258
 msgid "Доставени, но нефактурирани"
 msgstr "Delivered, not invoiced"
 
@@ -5693,6 +5980,106 @@ msgstr "New drafts of this shipment's documents — with new numbers and dates"
 msgid "Повтори пратка"
 msgstr "Repeat shipment"
 
+#: templates/_topbar.html:6
+msgid "Път"
+msgstr "Path"
+
+#: templates/_topbar.html:7 templates/base.html:102 templates/dashboard.html:2
+#: templates/dashboard_modern.html:6
+msgid "Табло"
+msgstr "Dashboard"
+
+#: templates/_topbar.html:19
+msgid "Нов"
+msgstr "New"
+
+#: templates/_topbar.html:21
+msgid "Бързи действия"
+msgstr "Quick actions"
+
+#: templates/_topbar.html:22 templates/base.html:105 templates/cmr_form.html:6
+#: templates/dashboard.html:89 templates/dashboard_modern.html:103
+#: templates/dashboard_modern.html:213
+msgid "Ново ЧМР"
+msgstr "New CMR"
+
+#: templates/_topbar.html:25 templates/base.html:108
+#: templates/dashboard.html:95 templates/dashboard_modern.html:216
+msgid "Товарителница"
+msgstr "Waybill"
+
+#: templates/_topbar.html:36 templates/_topbar.html:41
+msgid "Известия"
+msgstr "Notifications"
+
+#: templates/_topbar.html:39
+msgid "Няма нови известия — всички пратки са обработени."
+msgstr "No new notifications — all shipments are handled."
+
+#: templates/_topbar.html:40
+msgid "Известията не се заредиха — опитайте пак."
+msgstr "Notifications could not be loaded — please try again."
+
+#: templates/_topbar.html:46
+msgid "Помощ"
+msgstr "Help"
+
+#: templates/_topbar.html:48
+msgid "Клавишни комбинации"
+msgstr "Keyboard shortcuts"
+
+#: templates/_topbar.html:49 templates/base.html:89 templates/base.html:172
+#: templates/search.html:7 templates/search.html:15
+msgid "Търсене в цялата програма"
+msgstr "Search the whole program"
+
+#: templates/_topbar.html:50
+msgid "Търсене (извън поле)"
+msgstr "Search (outside a field)"
+
+#: templates/_topbar.html:51
+msgid "Затваряне на меню / диалог"
+msgstr "Close menu / dialog"
+
+#: templates/_topbar.html:53
+msgid "Разширено търсене"
+msgstr "Advanced search"
+
+#: templates/_topbar.html:54
+msgid "Версия и обновления"
+msgstr "Version and updates"
+
+#: templates/_topbar.html:61
+msgid "Профил"
+msgstr "Profile"
+
+#: templates/_topbar.html:67 templates/admin_users.html:30
+#: templates/admin_users.html:54 templates/base.html:154
+msgid "Администратор"
+msgstr "Administrator"
+
+#: templates/_topbar.html:67 templates/admin_users.html:29
+#: templates/admin_users.html:54 templates/base.html:154
+msgid "Служител"
+msgstr "Employee"
+
+#: templates/_topbar.html:70
+msgid "Моите настройки"
+msgstr "My settings"
+
+#: templates/_topbar.html:71
+msgid "Външен вид и тема"
+msgstr "Appearance and theme"
+
+#: templates/_topbar.html:72 templates/my_settings.html:17
+#: templates/my_settings.html:107
+msgid "Системни настройки"
+msgstr "System settings"
+
+#: templates/_topbar.html:76 templates/base.html:163
+msgid "Изход"
+msgstr "Log out"
+
 #: templates/admin_audit.html:3 templates/admin_audit.html:6
 #: templates/admin_users.html:7
 msgid "Одитен дневник"
@@ -5709,13 +6096,9 @@ msgstr ""
 
 #: templates/admin_audit.html:12 templates/admin_audit.html:38
 #: templates/admin_users.html:49 templates/finance_settings.html:71
+#: templates/my_settings.html:16
 msgid "Потребител"
 msgstr "User"
-
-#: templates/admin_audit.html:14 templates/documents.html:19
-#: templates/documents.html:39 templates/invoices.html:23
-msgid "Всички"
-msgstr "All"
 
 #: templates/admin_audit.html:21
 msgid "Действие (съдържа)"
@@ -5726,7 +6109,8 @@ msgid "Филтрирай"
 msgstr "Filter"
 
 #: templates/admin_audit.html:26 templates/documents.html:62
-#: templates/invoices.html:44 templates/reports.html:44
+#: templates/fleet.html:44 templates/invoices.html:44
+#: templates/orders_overview.html:34 templates/reports.html:44
 msgid "Изчисти"
 msgstr "Clear"
 
@@ -5756,7 +6140,7 @@ msgid "Няма записи."
 msgstr "No entries."
 
 #: templates/admin_users.html:2 templates/admin_users.html:4
-#: templates/base.html:127
+#: templates/base.html:140
 msgid "Админ панел"
 msgstr "Admin panel"
 
@@ -5784,16 +6168,6 @@ msgstr "Password *"
 msgid "Роля"
 msgstr "Role"
 
-#: templates/admin_users.html:29 templates/admin_users.html:54
-#: templates/base.html:141
-msgid "Служител"
-msgstr "Employee"
-
-#: templates/admin_users.html:30 templates/admin_users.html:54
-#: templates/base.html:141
-msgid "Администратор"
-msgstr "Administrator"
-
 #: templates/admin_users.html:35
 msgid "Добави служител"
 msgstr "Add employee"
@@ -5806,7 +6180,7 @@ msgstr "Employees in the system"
 msgid "Име"
 msgstr "Name"
 
-#: templates/admin_users.html:49
+#: templates/admin_users.html:49 templates/fleet.html:22
 msgid "Статус"
 msgstr "Status"
 
@@ -5849,118 +6223,101 @@ msgstr "Delete this employee?"
 msgid "Изтрий"
 msgstr "Delete"
 
-#: templates/base.html:55
+#: templates/base.html:62
 msgid "Към съдържанието"
 msgstr "Skip to content"
 
-#: templates/base.html:65
+#: templates/base.html:72
+msgid "Свий менюто"
+msgstr "Collapse the menu"
+
+#: templates/base.html:72
+msgid "Свий / разгъни менюто"
+msgstr "Collapse / expand the menu"
+
+#: templates/base.html:74
 msgid "Сканирайте баркод от всяка страница"
 msgstr "Scan the barcode from each page"
 
-#: templates/base.html:68
+#: templates/base.html:77
 msgid "Сканирай баркод…"
 msgstr "Scan barcode…"
 
-#: templates/base.html:73 templates/base.html:350 templates/search.html:23
+#: templates/base.html:83 templates/base.html:364 templates/search.html:23
 msgid "Няма намерени резултати."
 msgstr "No results found."
 
-#: templates/base.html:73 templates/base.html:78 templates/base.html:343
+#: templates/base.html:83 templates/base.html:88 templates/base.html:357
 msgid "Търсене…"
 msgstr "Searching…"
 
-#: templates/base.html:74 templates/search.html:35
+#: templates/base.html:84 templates/search.html:35
 msgid "Намерено в:"
 msgstr "Found in:"
 
-#: templates/base.html:74 templates/search.html:36
+#: templates/base.html:84 templates/search.html:36
 msgid "ред"
 msgstr "row"
 
-#: templates/base.html:75 templates/search.html:43
+#: templates/base.html:85 templates/search.html:43
 msgid "Виж всички в раздела"
 msgstr "See all in the section"
 
-#: templates/base.html:75
+#: templates/base.html:85
 #, python-brace-format
 msgid "Всички резултати за „{q}“ (Enter)"
 msgstr "All results for \"{q}\" (Enter)"
 
-#: templates/base.html:76
+#: templates/base.html:86
 msgid "Търсенето не успя — опитайте пак."
 msgstr "Search failed — please try again."
 
-#: templates/base.html:79 templates/base.html:158 templates/search.html:7
-#: templates/search.html:15
-msgid "Търсене в цялата програма"
-msgstr "Search the whole program"
-
-#: templates/base.html:83
+#: templates/base.html:94
 msgid "Сканирай с камера"
 msgstr "Scan with camera"
 
-#: templates/base.html:91 templates/dashboard.html:2
-msgid "Табло"
-msgstr "Dashboard"
-
-#: templates/base.html:94 templates/cmr_form.html:6 templates/dashboard.html:89
-msgid "Ново ЧМР"
-msgstr "New CMR"
-
-#: templates/base.html:97 templates/dashboard.html:95
-msgid "Товарителница"
-msgstr "Waybill"
-
-#: templates/base.html:100
+#: templates/base.html:111 templates/dashboard_modern.html:104
 msgid "Всички документи"
 msgstr "All documents"
 
-#: templates/base.html:102 templates/reports.html:2 templates/reports.html:6
+#: templates/base.html:113 templates/reports.html:2 templates/reports.html:6
 #: templates/reports.html:69
 msgid "Справки"
 msgstr "Reports"
 
-#: templates/base.html:112 templates/invoice_clients.html:10
+#: templates/base.html:123 templates/invoice_clients.html:10
 #: templates/invoices.html:3 templates/invoices.html:5
 msgid "Издадени фактури"
 msgstr "Issued invoices"
 
-#: templates/base.html:115
-msgid "Управление"
-msgstr "Management"
+#: templates/base.html:130 templates/fleet.html:5 templates/fleet.html:9
+msgid "Автопарк"
+msgstr "Fleet"
 
-#: templates/base.html:122 templates/settings.html:2 templates/settings.html:4
+#: templates/base.html:131 templates/orders_overview.html:7
+#: templates/orders_overview.html:11
+msgid "Поръчки"
+msgstr "Orders"
+
+#: templates/base.html:135 templates/settings.html:2 templates/settings.html:4
 msgid "Фирма изпращач"
 msgstr "Sender company"
 
-#: templates/base.html:126
-msgid "Администрация"
-msgstr "Administration"
-
-#: templates/base.html:129 templates/my_settings.html:2
+#: templates/base.html:142 templates/my_settings.html:2
 #: templates/my_settings.html:5
 msgid "Система"
 msgstr "System"
 
-#: templates/base.html:134 templates/base.html:135 templates/login.html:168
+#: templates/base.html:147 templates/base.html:148 templates/login.html:168
 #: templates/login.html:169
 msgid "Създател на програмата"
 msgstr "Program creator"
 
-#: templates/base.html:143 templates/my_settings.html:2
-#: templates/my_settings.html:8
-msgid "Настройки"
-msgstr "Settings"
-
-#: templates/base.html:150
-msgid "Изход"
-msgstr "Log out"
-
-#: templates/base.html:159
+#: templates/base.html:173
 msgid "Меню"
 msgstr "Menu"
 
-#: templates/base.html:184
+#: templates/base.html:198
 msgid ""
 "Отдалеченият достъп е ВКЛЮЧЕН — програмата в момента е достъпна от целия "
 "интернет през публичен адрес."
@@ -5968,11 +6325,11 @@ msgstr ""
 "Remote access is ON — the program is currently reachable from the entire "
 "internet through a public address."
 
-#: templates/base.html:185
+#: templates/base.html:199
 msgid "Управление в Настройки"
 msgstr "Manage in Settings"
 
-#: templates/base.html:197
+#: templates/base.html:211
 #, python-format
 msgid ""
 "Насрочено е възстановяване на базата данни от архив (заявено на "
@@ -5986,67 +6343,67 @@ msgstr ""
 "documents issued in the meantime will not remain in the database. Do not "
 "issue new documents until the restore is completed or cancelled."
 
-#: templates/base.html:198
+#: templates/base.html:212
 msgid "Управление в „Система“"
 msgstr "Manage in “System”"
 
-#: templates/base.html:232
+#: templates/base.html:246
 msgid "Потвърждение"
 msgstr "Confirmation"
 
-#: templates/base.html:238
+#: templates/base.html:252
 msgid "Потвърди"
 msgstr "Confirm"
 
-#: templates/base.html:245
+#: templates/base.html:259
 msgid "Сканиране с камера"
 msgstr "Camera scanning"
 
-#: templates/base.html:316
+#: templates/base.html:330
 msgid "Попълнено автоматично от сбора на редовете — можете да го промените."
 msgstr "Filled in automatically from the sum of the rows — you can change it."
 
-#: templates/base.html:317
+#: templates/base.html:331
 #, python-brace-format
 msgid "Приложено към всички карти ({count} полета)."
 msgstr "Applied to all cards ({count} fields)."
 
-#: templates/base.html:318
+#: templates/base.html:332
 msgid "Попълнете поне едно от полетата отляво."
 msgstr "Fill in at least one of the fields on the left."
 
-#: templates/base.html:319
+#: templates/base.html:333
 msgid "Стойността не може да е отрицателна."
 msgstr "The value cannot be negative."
 
-#: templates/base.html:320
+#: templates/base.html:334
 msgid "Изчислено от справочника материали (количество × нето тегло) — проверете."
 msgstr "Calculated from the materials list (quantity × net weight) — please check."
 
-#: templates/base.html:321
+#: templates/base.html:335
 msgid "Нето = бруто − тара на палета (Настройки) — проверете."
 msgstr "Net = gross − pallet tare (Settings) — please check."
 
-#: templates/base.html:322
+#: templates/base.html:336
 msgid "Нето теглото е от палетната карта."
 msgstr "Net weight is taken from the pallet card."
 
-#: templates/base.html:323
+#: templates/base.html:337
 #, python-brace-format
 msgid "Заредени {count} реда от палетни карти № {number}"
 msgstr "Loaded {count} rows from pallet cards No {number}"
 
-#: templates/base.html:324
+#: templates/base.html:338
 #, python-brace-format
 msgid "Добавени {count} реда от палетни карти: {list}."
 msgstr "Added {count} rows from pallet cards: {list}."
 
-#: templates/base.html:325
+#: templates/base.html:339
 #, python-brace-format
 msgid "Добавен {count} ред от палетна карта: {list}."
 msgstr "Added {count} row from pallet card: {list}."
 
-#: templates/base.html:326
+#: templates/base.html:340
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат обем — въведете "
@@ -6055,7 +6412,7 @@ msgstr ""
 "Not calculated automatically: row(s) No. {rows} have no volume — enter "
 "the dimensions (L×W×H) or the volume."
 
-#: templates/base.html:327
+#: templates/base.html:341
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат стойност в тази "
@@ -6064,39 +6421,39 @@ msgstr ""
 "Not calculated automatically: row(s) No. {rows} have no value in this "
 "column."
 
-#: templates/base.html:328
+#: templates/base.html:342
 #, python-brace-format
 msgid "Вече са в листа и са пропуснати: {list}."
 msgstr "Already in the list and skipped: {list}."
 
-#: templates/base.html:330
+#: templates/base.html:344
 #, python-brace-format
 msgid "Сбор от редовете: {sum}"
 msgstr "Sum of the lines: {sum}"
 
-#: templates/base.html:331
+#: templates/base.html:345
 msgid "Кликнете, за да попълните полето с тази стойност."
 msgstr "Click to fill the field with this value."
 
-#: templates/base.html:332
+#: templates/base.html:346
 #, python-brace-format
 msgid "Карта {n} / Card {n}"
 msgstr "Card {n}"
 
-#: templates/base.html:334 templates/cmr_form.html:75
+#: templates/base.html:348 templates/cmr_form.html:75
 msgid "— избери пункт за разтоварване (по клиента получател) —"
 msgstr "— select unloading point (based on the consignee) —"
 
-#: templates/base.html:335
+#: templates/base.html:349
 #, python-brace-format
 msgid "Централен адрес — {addr}"
 msgstr "Head office address — {addr}"
 
-#: templates/base.html:336
+#: templates/base.html:350
 msgid "Търсене на клиент (фирма, град, ЕИК)…"
 msgstr "Search for a client (company, city, company ID)…"
 
-#: templates/base.html:337
+#: templates/base.html:351
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} клиента — напишете няколко букви, "
@@ -6105,22 +6462,22 @@ msgstr ""
 "Showing the first {shown} of {total} clients — type a few letters to find"
 " the rest."
 
-#: templates/base.html:338
+#: templates/base.html:352
 #, python-brace-format
 msgid "Показани са всички {total} клиента — филтрирайте по въведеното."
 msgstr "Showing all {total} clients — filter by what you type."
 
-#: templates/base.html:340
+#: templates/base.html:354
 #, python-brace-format
 msgid "Показани са първите {count} съвпадения — уточнете търсенето."
 msgstr "Showing the first {count} matches — refine the search."
 
-#: templates/base.html:341
+#: templates/base.html:355
 #, python-brace-format
 msgid "Намерени: {count}"
 msgstr "Found: {count}"
 
-#: templates/base.html:342
+#: templates/base.html:356
 msgid ""
 "Търсенето не успя (бавна или прекъсната връзка) — опитайте пак или "
 "изберете от показаните клиенти."
@@ -6128,25 +6485,25 @@ msgstr ""
 "The search failed (slow or interrupted connection) — try again or pick "
 "one of the clients shown."
 
-#: templates/base.html:344
+#: templates/base.html:358
 msgid "Зареждане…"
 msgstr "Loading…"
 
-#: templates/base.html:345
+#: templates/base.html:359
 #, python-brace-format
 msgid "Намерени {count} резултата."
 msgstr "Found {count} results."
 
-#: templates/base.html:346
+#: templates/base.html:360
 #, python-brace-format
 msgid "Намерен {count} резултат."
 msgstr "Found {count} result."
 
-#: templates/base.html:347
+#: templates/base.html:361
 msgid "Търсене в адресната книга за фактури…"
 msgstr "Search the invoice address book…"
 
-#: templates/base.html:348
+#: templates/base.html:362
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} записа — напишете няколко букви, "
@@ -6155,28 +6512,28 @@ msgstr ""
 "Showing the first {shown} of {total} entries — type a few letters to find"
 " the rest."
 
-#: templates/base.html:349 templates/invoice_clients.html:74
+#: templates/base.html:363 templates/invoice_clients.html:74
 msgid "Няма намерени записи по това търсене."
 msgstr "No entries found for this search."
 
-#: templates/base.html:351
+#: templates/base.html:365
 msgid "Резултатите са обновени."
 msgstr "Results updated."
 
-#: templates/base.html:352
+#: templates/base.html:366
 #, python-brace-format
 msgid "Добавен ред от палетна карта № {number}."
 msgstr "A line from pallet card No. {number} has been added."
 
-#: templates/base.html:353
+#: templates/base.html:367
 msgid "Грешка."
 msgstr "Error."
 
-#: templates/base.html:354
+#: templates/base.html:368
 msgid "Грешка при заявката."
 msgstr "Request error."
 
-#: templates/base.html:355
+#: templates/base.html:369
 msgid ""
 "Проверката в справочника материали не бе успешна (мрежова грешка или "
 "изтекла сесия) — попълнете стойността ръчно."
@@ -6184,23 +6541,23 @@ msgstr ""
 "The lookup in the material catalogue failed (network error or expired "
 "session) — enter the value manually."
 
-#: templates/base.html:357
+#: templates/base.html:371
 msgid "Общо количество"
 msgstr "Total quantity"
 
-#: templates/base.html:358
+#: templates/base.html:372
 msgid "Обща стойност"
 msgstr "Total value"
 
-#: templates/base.html:359
+#: templates/base.html:373
 msgid "Общо нето тегло"
 msgstr "Total net weight"
 
-#: templates/base.html:361
+#: templates/base.html:375
 msgid "(редове без поръчка №)"
 msgstr "(lines without an order No.)"
 
-#: templates/base.html:362
+#: templates/base.html:376
 #, python-brace-format
 msgid ""
 "Източникът съдържа {count} различни поръчки — една фактура се издава за "
@@ -6211,21 +6568,21 @@ msgstr ""
 "ONE order. Choose which one to load here; issue separate invoices for the"
 " rest:"
 
-#: templates/base.html:363
+#: templates/base.html:377
 #, python-brace-format
 msgid "{count} реда"
 msgstr "{count} lines"
 
-#: templates/base.html:364
+#: templates/base.html:378
 #, python-brace-format
 msgid "{count} ред"
 msgstr "{count} row"
 
-#: templates/base.html:365
+#: templates/base.html:379
 msgid "Зареди тази поръчка"
 msgstr "Load this order"
 
-#: templates/base.html:366
+#: templates/base.html:380
 #, python-brace-format
 msgid ""
 "Тегло/описание от справочника е намерено за {matched} от тях — останалите"
@@ -6234,41 +6591,41 @@ msgstr ""
 "A weight/description from the catalogue was found for {matched} of them —"
 " enter the rest manually."
 
-#: templates/base.html:367
+#: templates/base.html:381
 #, python-brace-format
 msgid "ОСТАВАТ ЗА ОТДЕЛНИ ФАКТУРИ: {list}."
 msgstr "REMAINING FOR SEPARATE INVOICES: {list}."
 
-#: templates/base.html:368
+#: templates/base.html:382
 #, python-brace-format
 msgid "Заредени {count} реда от палетна карта № {number}"
 msgstr "{count} lines were loaded from pallet card No. {number}"
 
-#: templates/base.html:369
+#: templates/base.html:383
 #, python-brace-format
 msgid "Зареден {count} ред от палетна карта № {number}"
 msgstr "Loaded {count} row from pallet card No. {number}"
 
-#: templates/base.html:370
+#: templates/base.html:384
 #, python-brace-format
 msgid "за поръчка {po}"
 msgstr "for order {po}"
 
-#: templates/base.html:371
+#: templates/base.html:385
 #, python-brace-format
 msgid "Заредени {count} реда от „{filename}“"
 msgstr "{count} lines were loaded from „{filename}“"
 
-#: templates/base.html:372
+#: templates/base.html:386
 #, python-brace-format
 msgid "Зареден {count} ред от „{filename}“"
 msgstr "Loaded {count} row from “{filename}”"
 
-#: templates/base.html:373
+#: templates/base.html:387
 msgid "Първо изберете .xlsx файл."
 msgstr "Select an .xlsx file first."
 
-#: templates/base.html:374
+#: templates/base.html:388
 #, python-brace-format
 msgid ""
 "Програмата ще се рестартира автоматично след {seconds} сек. поради "
@@ -6277,7 +6634,7 @@ msgstr ""
 "The program will restart automatically in {seconds} sec. because of an "
 "update — save your current work."
 
-#: templates/base.html:375
+#: templates/base.html:389
 msgid ""
 "Камерата изисква сигурна връзка (https://). Ако сканирате от телефон "
 "извън офиса, използвайте отдалечения адрес от „⚙ Настройки“ (само за "
@@ -6287,11 +6644,11 @@ msgstr ""
 "from a phone outside the office, use the remote address from „⚙ Settings“"
 " (administrators only)."
 
-#: templates/base.html:376
+#: templates/base.html:390
 msgid "Този браузър не поддържа достъп до камера."
 msgstr "This browser does not support camera access."
 
-#: templates/base.html:377
+#: templates/base.html:391
 msgid ""
 "Този браузър не поддържа вградено разпознаване на баркод (напр. Safari на"
 " по-стар iPhone). Използвайте физически скенер или полето за въвеждане."
@@ -6299,12 +6656,12 @@ msgstr ""
 "This browser does not support built-in barcode detection (e.g. Safari on "
 "an older iPhone). Use a physical scanner or the input field."
 
-#: templates/base.html:378
+#: templates/base.html:392
 #, python-brace-format
 msgid "Достъпът до камерата е отказан или неуспешен: {error}"
 msgstr "Camera access was denied or failed: {error}"
 
-#: templates/base.html:379
+#: templates/base.html:393
 msgid ""
 "Още не откривам код — доближете телефона на 10–20 см от кода, задръжте "
 "неподвижно и се уверете, че е добре осветен."
@@ -6312,16 +6669,16 @@ msgstr ""
 "Still no code detected — hold the phone 10–20 cm from the code, keep it "
 "steady and make sure it is well lit."
 
-#: templates/base.html:380
+#: templates/base.html:394
 msgid "Сканираният код не е баркод на документ от тази програма."
 msgstr "The scanned code is not a document barcode from this program."
 
-#: templates/base.html:381
+#: templates/base.html:395
 #, python-brace-format
 msgid "Издай {n} палетни карти (запазват се автоматично)"
 msgstr "Issue {n} pallet cards (saved automatically)"
 
-#: templates/base.html:382
+#: templates/base.html:396
 #, python-brace-format
 msgid ""
 "Палетна карта № {number} вече е добавена в този лист — не е добавена "
@@ -6330,7 +6687,7 @@ msgstr ""
 "Pallet card No. {number} is already added to this list — it was not added"
 " a second time."
 
-#: templates/base.html:383
+#: templates/base.html:397
 msgid "Добави въпреки това"
 msgstr "Add anyway"
 
@@ -6375,7 +6732,7 @@ msgstr "ID card / driving licence"
 msgid "Запази превозвача"
 msgstr "Save carrier"
 
-#: templates/carriers.html:6
+#: templates/carriers.html:6 templates/fleet.html:13
 msgid "Регистър на превозвачите"
 msgstr "Carrier register"
 
@@ -6422,8 +6779,8 @@ msgstr ""
 "Delete carrier “%(name)s” from the register? Issued CMRs and the pallet "
 "account are not changed."
 
-#: templates/carriers.html:58 templates/clients.html:77
-#: templates/invoice_clients.html:75
+#: templates/carriers.html:58 templates/clients.html:77 templates/fleet.html:97
+#: templates/invoice_clients.html:75 templates/orders_overview.html:100
 msgid "Покажи всички"
 msgstr "Show all"
 
@@ -6436,7 +6793,7 @@ msgstr ""
 "the CMR form with “New carrier”."
 
 #: templates/change_password.html:2 templates/change_password.html:5
-#: templates/my_settings.html:60
+#: templates/my_settings.html:100
 msgid "Смяна на парола"
 msgstr "Change password"
 
@@ -6544,7 +6901,8 @@ msgid "Последни документи на този клиент"
 msgstr "Latest documents for this customer"
 
 #: templates/client_form.html:120 templates/dashboard.html:187
-#: templates/dashboard.html:191 templates/documents.html:109
+#: templates/dashboard.html:191 templates/dashboard_modern.html:298
+#: templates/dashboard_modern.html:300 templates/documents.html:109
 #: templates/documents.html:115 templates/scan_choose.html:11
 #: templates/scan_choose.html:15
 msgid "Номер"
@@ -6798,7 +7156,7 @@ msgstr ""
 msgid "Източници"
 msgstr "Sources"
 
-#: templates/customs_intrastat.html:19
+#: templates/customs_intrastat.html:19 templates/orders_overview.html:53
 msgid "Опаковъчни листове"
 msgstr "Packing lists"
 
@@ -6926,11 +7284,11 @@ msgstr "Used when the document has no \"Country of origin\"."
 msgid "Запази настройките"
 msgstr "Save settings"
 
-#: templates/dashboard.html:4
+#: templates/dashboard.html:4 templates/dashboard_modern.html:99
 msgid "Здравейте,"
 msgstr "Hello,"
 
-#: templates/dashboard.html:5
+#: templates/dashboard.html:5 templates/dashboard_modern.html:100
 msgid "Табло на"
 msgstr "Dashboard for"
 
@@ -6939,11 +7297,11 @@ msgstr "Dashboard for"
 msgid "%(year)s г."
 msgstr "%(year)s"
 
-#: templates/dashboard.html:9
+#: templates/dashboard.html:9 templates/dashboard_modern.html:111
 msgid "Часовникът на този компютър изостава"
 msgstr "This computer's clock is behind"
 
-#: templates/dashboard.html:10
+#: templates/dashboard.html:10 templates/dashboard_modern.html:112
 #, python-format
 msgid ""
 "Местното време е %(local)s, а последният документ в базата е записан в "
@@ -6954,23 +7312,23 @@ msgstr ""
 "saved at %(newest)s. Fix this computer's date and time before issuing "
 "documents — otherwise numbers and dates may come out wrong."
 
-#: templates/dashboard.html:17
+#: templates/dashboard.html:17 templates/dashboard_modern.html:119
 msgid "Последното архивиране е неуспешно"
 msgstr "The last backup failed"
 
-#: templates/dashboard.html:20
+#: templates/dashboard.html:20 templates/dashboard_modern.html:122
 msgid "Не е зададена папка за архив"
 msgstr "No backup folder is set"
 
-#: templates/dashboard.html:21
+#: templates/dashboard.html:21 templates/dashboard_modern.html:123
 msgid "Без архив данните не могат да бъдат възстановени при повреда на диска."
 msgstr "Without a backup the data cannot be recovered if the disk fails."
 
-#: templates/dashboard.html:23
+#: templates/dashboard.html:23 templates/dashboard_modern.html:125
 msgid "Към системните настройки"
 msgstr "Go to system settings"
 
-#: templates/dashboard.html:32
+#: templates/dashboard.html:32 templates/dashboard_modern.html:131
 msgid ""
 "PH Logistics: завършете преминаването към новите имена на файловете — "
 "програмата ще се рестартира (около минута). Данните остават непроменени."
@@ -6978,59 +7336,60 @@ msgstr ""
 "PH Logistics: complete the switch to the new file names — the program "
 "will restart (about a minute). Your data stays unchanged."
 
-#: templates/dashboard.html:34
+#: templates/dashboard.html:34 templates/dashboard_modern.html:133
 msgid "Предишният опит не успя:"
 msgstr "The previous attempt failed:"
 
-#: templates/dashboard.html:35
+#: templates/dashboard.html:35 templates/dashboard_modern.html:134
 msgid "програмата не се затвори навреме."
 msgstr "the program did not close in time."
 
-#: templates/dashboard.html:36
+#: templates/dashboard.html:36 templates/dashboard_modern.html:135
 msgid "не можа да се запази копие на програмата."
 msgstr "a copy of the program could not be kept."
 
-#: templates/dashboard.html:37
+#: templates/dashboard.html:37 templates/dashboard_modern.html:136
 msgid "инсталаторът не завърши успешно."
 msgstr "the installer did not finish successfully."
 
-#: templates/dashboard.html:38
+#: templates/dashboard.html:38 templates/dashboard_modern.html:137
 msgid "Програмата продължава да работи от старата папка."
 msgstr "The program keeps running from the old folder."
 
-#: templates/dashboard.html:43
+#: templates/dashboard.html:43 templates/dashboard_modern.html:142
 msgid "Завърши преминаването"
 msgstr "Complete the switch"
 
-#: templates/dashboard.html:51
+#: templates/dashboard.html:51 templates/dashboard_modern.html:150
 msgid "Налична е нова версия"
 msgstr "A new version is available"
 
-#: templates/dashboard.html:51
+#: templates/dashboard.html:51 templates/dashboard_modern.html:150
 msgid "текуща:"
 msgstr "current:"
 
-#: templates/dashboard.html:57
+#: templates/dashboard.html:57 templates/dashboard_modern.html:156
 msgid "Обнови сега — програмата ще се рестартира"
 msgstr "Update now — the program will restart"
 
-#: templates/dashboard.html:60
+#: templates/dashboard.html:60 templates/dashboard_modern.html:159
 msgid "Изтегли PH Logistics v"
 msgstr "Download PH Logistics v"
 
-#: templates/dashboard.html:66
+#: templates/dashboard.html:66 templates/dashboard_modern.html:162
 msgid "За инсталиране се обърнете към администратор."
 msgstr "Contact an administrator to install it."
 
-#: templates/dashboard.html:68
+#: templates/dashboard.html:68 templates/dashboard_modern.html:164
 msgid "Какво е новото"
 msgstr "What's new"
 
 #: templates/dashboard.html:74 templates/dashboard.html:79
+#: templates/dashboard_modern.html:203 templates/dashboard_modern.html:207
 msgid "Сканиране на баркод"
 msgstr "Barcode scanning"
 
-#: templates/dashboard.html:75
+#: templates/dashboard.html:75 templates/dashboard_modern.html:204
 msgid ""
 "Сканирайте баркода на документ (или въведете номера му) и той ще се "
 "зареди от базата данни."
@@ -7038,65 +7397,61 @@ msgstr ""
 "Scan the barcode of a document (or enter its number) and it will be "
 "loaded from the database."
 
-#: templates/dashboard.html:79
+#: templates/dashboard.html:79 templates/dashboard_modern.html:207
 #, python-format
 msgid "напр. %(barcode)s или %(number)s"
 msgstr "e.g. %(barcode)s or %(number)s"
 
-#: templates/dashboard.html:86
+#: templates/dashboard.html:86 templates/dashboard_modern.html:211
 msgid "Бързо издаване"
 msgstr "Quick issue"
 
-#: templates/dashboard.html:89
+#: templates/dashboard.html:89 templates/dashboard_modern.html:213
 msgid "Товарителница БГ/EN"
 msgstr "Waybill BG/EN"
 
-#: templates/dashboard.html:91
+#: templates/dashboard.html:91 templates/dashboard_modern.html:214
 msgid "Списък на стоките"
 msgstr "List of goods"
 
-#: templates/dashboard.html:93
+#: templates/dashboard.html:93 templates/dashboard_modern.html:215
 msgid "С баркод за палет"
 msgstr "With pallet barcode"
 
-#: templates/dashboard.html:95
+#: templates/dashboard.html:95 templates/dashboard_modern.html:216
 msgid "Вътрешен превоз, Наредба № 33"
 msgstr "Domestic transport, Ordinance No. 33"
 
-#: templates/dashboard.html:97
+#: templates/dashboard.html:97 templates/dashboard_modern.html:217
 msgid "Двойна употреба"
 msgstr "Dual use"
 
-#: templates/dashboard.html:97
+#: templates/dashboard.html:97 templates/dashboard_modern.html:217
 msgid "Декларация ЕС 2021/821"
 msgstr "EU Declaration 2021/821"
 
-#: templates/dashboard.html:99
+#: templates/dashboard.html:99 templates/dashboard_modern.html:218
 msgid "Износ за Италия"
 msgstr "Export to Italy"
 
-#: templates/dashboard.html:99
+#: templates/dashboard.html:99 templates/dashboard_modern.html:218
 msgid "Общностен статут"
 msgstr "Community status"
 
-#: templates/dashboard.html:102
+#: templates/dashboard.html:102 templates/dashboard_modern.html:284
 #, python-format
 msgid "Издадени документи за %(year)s г."
 msgstr "Documents issued in %(year)s"
 
-#: templates/dashboard.html:104
+#: templates/dashboard.html:104 templates/dashboard_modern.html:287
 msgid "ЧМР товарителници"
 msgstr "CMR waybills"
 
-#: templates/dashboard.html:105
+#: templates/dashboard.html:105 templates/dashboard_modern.html:287
 msgid "Опаковъчни листи"
 msgstr "Packing lists"
 
-#: templates/dashboard.html:106
-msgid "Палетни карти"
-msgstr "Pallet cards"
-
-#: templates/dashboard.html:107
+#: templates/dashboard.html:107 templates/dashboard_modern.html:287
 msgid "Товарителници (вътр.)"
 msgstr "Waybills (domestic)"
 
@@ -7146,11 +7501,12 @@ msgstr "Most active customers this month"
 msgid "Виж"
 msgstr "View"
 
-#: templates/dashboard.html:183
+#: templates/dashboard.html:183 templates/dashboard_modern.html:294
 msgid "Последни документи"
 msgstr "Recent documents"
 
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 #: templates/pdf_export.html:55 templates/scan_choose.html:11
 #: templates/scan_choose.html:16
@@ -7158,24 +7514,100 @@ msgid "Баркод"
 msgstr "Barcode"
 
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 #: templates/scan_choose.html:11 templates/scan_choose.html:17
 msgid "Получател/Клиент"
 msgstr "Recipient/Customer"
 
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 msgid "Издаден от"
 msgstr "Issued by"
 
-#: templates/dashboard.html:190 templates/documents.html:114
-#: templates/invoices.html:99 templates/scan_choose.html:19
+#: templates/dashboard.html:190 templates/dashboard_modern.html:299
+#: templates/documents.html:114 templates/invoices.html:99
+#: templates/scan_choose.html:19
 msgid "Преглед"
 msgstr "View"
 
-#: templates/dashboard.html:210
+#: templates/dashboard.html:210 templates/dashboard_modern.html:318
 msgid "Все още няма издадени документи. Започнете с бутоните по-горе."
 msgstr "No documents have been issued yet. Start with the buttons above."
+
+#: templates/dashboard_modern.html:22
+#, python-format
+msgid "спрямо %(range)s"
+msgstr "vs %(range)s"
+
+#: templates/dashboard_modern.html:36
+#, python-format
+msgid "последните %(n)s месеца"
+msgstr "last %(n)s months"
+
+#: templates/dashboard_modern.html:55
+msgid "Стрелките наляво/надясно сменят месеца."
+msgstr "Left/right arrows change the month."
+
+#: templates/dashboard_modern.html:82
+msgid "Покажи като таблица"
+msgstr "Show as table"
+
+#: templates/dashboard_modern.html:172
+msgid "Пратки сега"
+msgstr "Shipments now"
+
+#: templates/dashboard_modern.html:173
+msgid "текущо състояние по етапите на пратките"
+msgstr "current state by shipment stage"
+
+#: templates/dashboard_modern.html:178
+msgid ""
+"Етапите на пратките още не са отбелязвани. Показателите се попълват, "
+"когато отбележите „Натоварена“ и „Доставена“ в лентата „Статус на "
+"пратката“ на ЧМР-то."
+msgstr ""
+"Shipment stages have not been marked yet. The indicators fill in when you"
+" mark “Loaded” and “Delivered” in the CMR's “Shipment status” bar."
+
+#: templates/dashboard_modern.html:189
+msgid "За периода"
+msgstr "For the period"
+
+#: templates/dashboard_modern.html:191
+msgid "Период на показателите"
+msgstr "Indicator period"
+
+#: templates/dashboard_modern.html:241
+msgid "срок"
+msgstr "due"
+
+#: templates/dashboard_modern.html:242
+#, python-format
+msgid "закъснение: %(n)s дни"
+msgstr "%(n)s days late"
+
+#: templates/dashboard_modern.html:242
+msgid "закъснение: 1 ден"
+msgstr "1 day late"
+
+#: templates/dashboard_modern.html:246
+#, python-format
+msgid "още %(n)s"
+msgstr "%(n)s more"
+
+#: templates/dashboard_modern.html:248
+msgid "Няма просрочени доставки."
+msgstr "No overdue deliveries."
+
+#: templates/dashboard_modern.html:263
+msgid "Най-активни клиенти за периода"
+msgstr "Most active clients for the period"
+
+#: templates/dashboard_modern.html:276
+msgid "Няма документи с клиент за периода."
+msgstr "No documents with a client for the period."
 
 #: templates/db_path_repair.html:12 templates/db_path_repair.html:34
 msgid "Поправка на пътя до базата данни"
@@ -7193,7 +7625,7 @@ msgstr "Leave the field empty to use the database next to the program."
 msgid "напр."
 msgstr "e.g."
 
-#: templates/db_path_repair.html:48 templates/my_settings.html:123
+#: templates/db_path_repair.html:48 templates/my_settings.html:163
 msgid "Да, създай нова празна база на този път (ако файлът още не съществува)"
 msgstr ""
 "Yes, create a new empty database at this path (if the file does not exist"
@@ -7230,10 +7662,6 @@ msgstr "Your input is kept on this page — “Try again” sends it again."
 #: templates/db_unavailable.html:56
 msgid "Поправи пътя до базата"
 msgstr "Fix the database path"
-
-#: templates/documents.html:5
-msgid "Издадени документи"
-msgstr "Issued documents"
 
 #: templates/documents.html:6
 msgid "Търсене и преглед на всички издадени документи."
@@ -7323,7 +7751,8 @@ msgstr ""
 "Based on the template used by the company — a declaration that the goods "
 "on invoice"
 
-#: templates/dualuse_form.html:7 templates/my_settings.html:291
+#: templates/dualuse_form.html:7 templates/my_settings.html:331
+#: templates/orders_overview.html:74
 msgid "не"
 msgstr "not"
 
@@ -7638,7 +8067,7 @@ msgstr ""
 msgid "Сървър"
 msgstr "Server"
 
-#: templates/finance_settings.html:61 templates/my_settings.html:113
+#: templates/finance_settings.html:61 templates/my_settings.html:153
 msgid "Порт"
 msgstr "Port"
 
@@ -7657,6 +8086,73 @@ msgstr "Sender (email)"
 #: templates/finance_settings.html:75
 msgid "Таймаут, секунди"
 msgstr "Timeout, seconds"
+
+#: templates/fleet.html:10
+msgid ""
+"Камионите и ремаркетата от регистъра на превозвачите — статусът идва от "
+"последното ЧМР с този регистрационен номер."
+msgstr ""
+"Trucks and trailers from the carrier register — the status comes from the"
+" latest CMR with that registration number."
+
+#: templates/fleet.html:19
+msgid "Търси по рег. №, превозвач, шофьор, маршрут или ЧМР…"
+msgstr "Search by reg. no., carrier, driver, route or CMR…"
+
+#: templates/fleet.html:56
+msgid ""
+"В регистъра на превозвачите няма камиони и ремаркета. Добавете ги в "
+"картата на превозвача — тогава тук се вижда статусът им по ЧМР."
+msgstr ""
+"The carrier register has no trucks or trailers. Add them on the carrier's"
+" card — their CMR status will then appear here."
+
+#: templates/fleet.html:57 templates/transport_order_settings.html:16
+msgid "Към превозвачите"
+msgstr "To carriers"
+
+#: templates/fleet.html:62
+msgid "Брой по статус"
+msgstr "Count by status"
+
+#: templates/fleet.html:84
+msgid ""
+"Последното ЧМР е без шофьор — единственият шофьор на превозвача в "
+"регистъра."
+msgstr ""
+"The latest CMR has no driver — this is the carrier's only driver in the "
+"register."
+
+#: templates/fleet.html:84
+msgid "от регистъра"
+msgstr "from the register"
+
+#: templates/fleet.html:85
+msgid "Последен маршрут"
+msgstr "Last route"
+
+#: templates/fleet.html:86
+msgid "Последно ЧМР"
+msgstr "Last CMR"
+
+#: templates/fleet.html:96
+msgid "Няма превозни средства по тези филтри."
+msgstr "No vehicles match these filters."
+
+#: templates/fleet.html:101
+msgid ""
+"Марка и модел не се водят в регистъра на превозвачите. Статусът е по "
+"етапа на пратката на последното ЧМР (лентата „Статус на пратката“ в "
+"прегледа на ЧМР)."
+msgstr ""
+"Make and model are not kept in the carrier register. The status follows "
+"the shipment stage of the latest CMR (the “Shipment status” bar on the "
+"CMR view)."
+
+#: templates/fleet.html:102
+#, python-format
+msgid "Прегледани са последните %(n)d ЧМР — по-стари курсове не се търсят."
+msgstr "Only the latest %(n)d CMRs were checked — older trips are not searched."
 
 #: templates/http_error.html:12
 #, python-format
@@ -7879,7 +8375,7 @@ msgid "Издай първата фактура"
 msgstr "Issue the first invoice"
 
 #: templates/load_plan.html:10 templates/load_plan.html:52
-#: templates/my_settings.html:285
+#: templates/my_settings.html:325
 msgid "Размер"
 msgstr "Size"
 
@@ -8119,7 +8615,7 @@ msgstr ""
 msgid "Потребителско име"
 msgstr "Username"
 
-#: templates/login.html:161 templates/my_settings.html:58
+#: templates/login.html:161 templates/my_settings.html:98
 msgid "Парола"
 msgstr "Password"
 
@@ -8308,18 +8804,54 @@ msgid "Личните настройки важат само за вашия а�
 msgstr "Personal settings apply only to your account"
 
 #: templates/my_settings.html:13
-msgid "Тема на оформлението"
-msgstr "Layout theme"
+msgid "Категории на настройките"
+msgstr "Settings categories"
 
-#: templates/my_settings.html:34
+#: templates/my_settings.html:14 templates/my_settings.html:25
+msgid "Външен вид"
+msgstr "Appearance"
+
+#: templates/my_settings.html:15 templates/my_settings.html:84
+msgid "Език"
+msgstr "Language"
+
+#: templates/my_settings.html:26
+msgid "Запазено"
+msgstr "Saved"
+
+#: templates/my_settings.html:27
+msgid ""
+"Изберете тема с едно щракване — изборът се пази за вашия акаунт и след "
+"рестарт на програмата. Данните и документите не се променят."
+msgstr ""
+"Choose a theme with one click — the choice is kept for your account, also"
+" after the program restarts. Data and documents are not changed."
+
+#: templates/my_settings.html:37
+msgid "Тъмносиня странична лента и светла работна област — препоръчана."
+msgstr "Dark blue sidebar and a light work area — recommended."
+
+#: templates/my_settings.html:38
+msgid "Изцяло светла, бяло и светлосиво, сини бутони."
+msgstr "Fully light, white and light grey, blue buttons."
+
+#: templates/my_settings.html:39
+msgid "Тъмносин фон, графитени панели, неоновосини акценти."
+msgstr "Dark blue background, graphite panels, neon blue accents."
+
+#: templates/my_settings.html:55
+msgid "Classic — досегашният дизайн"
+msgstr "Classic — the previous design"
+
+#: templates/my_settings.html:74
 msgid "Запази темата"
 msgstr "Save theme"
 
-#: templates/my_settings.html:39
+#: templates/my_settings.html:79
 msgid "Език на интерфейса"
 msgstr "Interface language"
 
-#: templates/my_settings.html:40
+#: templates/my_settings.html:80
 msgid ""
 "Важи само за вашия акаунт — пази се при следващ вход от всяко устройство."
 " Печатните документи (ЧМР, опаковъчен лист и др.) не се засягат — те "
@@ -8329,59 +8861,51 @@ msgstr ""
 "device. Printed documents (CMR, packing list, etc.) are not affected — "
 "they remain bilingual BG/EN as before."
 
-#: templates/my_settings.html:44
-msgid "Език"
-msgstr "Language"
-
-#: templates/my_settings.html:52
+#: templates/my_settings.html:92
 msgid "Запази езика"
 msgstr "Save language"
 
-#: templates/my_settings.html:59
+#: templates/my_settings.html:99
 msgid "Смяна на паролата за вашия акаунт."
 msgstr "Change the password for your account."
 
-#: templates/my_settings.html:67
-msgid "Системни настройки"
-msgstr "System settings"
-
-#: templates/my_settings.html:68
+#: templates/my_settings.html:108
 msgid "само за администратори"
 msgstr "administrators only"
 
-#: templates/my_settings.html:69
+#: templates/my_settings.html:109
 msgid "Промените в мрежовите настройки изискват рестарт на програмата."
 msgstr "Changes to network settings require restarting the program."
 
-#: templates/my_settings.html:73
+#: templates/my_settings.html:113
 msgid "Раздели на системните настройки"
 msgstr "System settings sections"
 
-#: templates/my_settings.html:74
+#: templates/my_settings.html:114
 msgid "Мрежа"
 msgstr "Network"
 
-#: templates/my_settings.html:75
+#: templates/my_settings.html:115
 msgid "Входен екран"
 msgstr "Login screen"
 
-#: templates/my_settings.html:76
+#: templates/my_settings.html:116
 msgid "Архив"
 msgstr "Backup"
 
-#: templates/my_settings.html:77
+#: templates/my_settings.html:117
 msgid "Клиентски папки"
 msgstr "Client folders"
 
-#: templates/my_settings.html:78
+#: templates/my_settings.html:118
 msgid "Отдалечен достъп"
 msgstr "Remote access"
 
-#: templates/my_settings.html:91
+#: templates/my_settings.html:131
 msgid "Защитата срещу повтарящи се номера на документи е ИЗКЛЮЧЕНА"
 msgstr "Protection against duplicate document numbers is DISABLED"
 
-#: templates/my_settings.html:92
+#: templates/my_settings.html:132
 msgid ""
 "В базата има документи с еднакви (вид, година, номер), затова уникалният "
 "индекс не може да бъде създаден. Докато това е така, двама служители "
@@ -8391,7 +8915,7 @@ msgstr ""
 "the unique index cannot be created. While this is the case, two employees"
 " can simultaneously issue two documents with the same number."
 
-#: templates/my_settings.html:93
+#: templates/my_settings.html:133
 msgid ""
 "Какво да направите: отворете „Документи“, намерете изброените по-долу "
 "номера и коригирайте (или изтрийте) дублиращите се документи. Индексът се"
@@ -8402,15 +8926,15 @@ msgstr ""
 "(or delete) the duplicated documents. The index is created automatically "
 "the next time this page is opened or the next time the program starts."
 
-#: templates/my_settings.html:96
+#: templates/my_settings.html:136
 msgid "брой документи с този номер:"
 msgstr "documents with this number:"
 
-#: templates/my_settings.html:103
+#: templates/my_settings.html:143
 msgid "Централен сървър в локалната мрежа"
 msgstr "Central server on the local network"
 
-#: templates/my_settings.html:104
+#: templates/my_settings.html:144
 msgid ""
 "Препоръчителен начин за споделяне на една обща база данни между\n"
 "    няколко компютъра: пуснете програмата на един компютър в офиса, а "
@@ -8422,23 +8946,23 @@ msgstr ""
 " the other employees simply open a\n"
 "    browser to"
 
-#: templates/my_settings.html:106
+#: templates/my_settings.html:146
 msgid "IP-адрес-на-сървъра"
 msgstr "server-IP-address"
 
-#: templates/my_settings.html:106
+#: templates/my_settings.html:146
 msgid "— без да инсталират нищо."
 msgstr "— without installing anything."
 
-#: templates/my_settings.html:111
+#: templates/my_settings.html:151
 msgid "Разреши достъп от други компютри в мрежата (сървърен режим)"
 msgstr "Allow access from other computers on the network (server mode)"
 
-#: templates/my_settings.html:115
+#: templates/my_settings.html:155
 msgid "Път до базата данни (по избор — локален или мрежов диск)"
 msgstr "Path to the database (optional — local or network drive)"
 
-#: templates/my_settings.html:117
+#: templates/my_settings.html:157
 msgid ""
 "напр. \\\\SERVER\\share\\ph_logistics.db или Z:\\PH "
 "Logistics\\ph_logistics.db"
@@ -8446,7 +8970,7 @@ msgstr ""
 "e.g. \\\\SERVER\\share\\ph_logistics.db or Z:\\PH "
 "Logistics\\ph_logistics.db"
 
-#: templates/my_settings.html:127
+#: templates/my_settings.html:167
 msgid ""
 "SQLite базата данни не е предназначена за едновременен запис от\n"
 "      няколко компютъра през мрежов диск — риск от повредена база данни. "
@@ -8458,11 +8982,11 @@ msgstr ""
 "corruption. If several employees will be working\n"
 "      at the same time, use \"server mode\" above instead of this field."
 
-#: templates/my_settings.html:130
+#: templates/my_settings.html:170
 msgid "Текущ действителен път:"
 msgstr "Current actual path:"
 
-#: templates/my_settings.html:138
+#: templates/my_settings.html:178
 #, python-format
 msgid ""
 "Файловете с данни тук запазват старите си имена (pacho_…), защото "
@@ -8471,13 +8995,13 @@ msgstr ""
 "The data files here keep their old names (pacho_…) because %(reason)s — "
 "the program works with them normally."
 
-#: templates/my_settings.html:139
+#: templates/my_settings.html:179
 msgid ""
 "Преименуването ще бъде опитано отново при следващото стартиране на "
 "програмата."
 msgstr "Renaming will be retried the next time the program starts."
 
-#: templates/my_settings.html:140
+#: templates/my_settings.html:180
 msgid ""
 "Файловете с данни тук запазват старите си имена (pacho_…) — програмата "
 "работи с тях нормално."
@@ -8485,13 +9009,13 @@ msgstr ""
 "The data files here keep their old names (pacho_…) — the program works "
 "with them normally."
 
-#: templates/my_settings.html:141
+#: templates/my_settings.html:181
 msgid ""
 "Споделената база може да бъде преименувана от раздела „Компютри и версии“"
 " по-долу."
 msgstr "The shared database can be renamed in “Computers and versions” below."
 
-#: templates/my_settings.html:146
+#: templates/my_settings.html:186
 #, python-format
 msgid ""
 "Програмният файл още се казва %(old)s. Може да го преименувате ръчно на "
@@ -8501,15 +9025,15 @@ msgstr ""
 "The program file is still called %(old)s. You may rename it to %(new)s "
 "manually while the program is closed — then update its shortcut."
 
-#: templates/my_settings.html:148
+#: templates/my_settings.html:188
 msgid "Запази (нужен е рестарт)"
 msgstr "Save (restart required)"
 
-#: templates/my_settings.html:155
+#: templates/my_settings.html:195
 msgid "Компютри и версии"
 msgstr "Computers and versions"
 
-#: templates/my_settings.html:157
+#: templates/my_settings.html:197
 msgid ""
 "Всяко копие на програмата (версия 3.80 или по-нова) отбелязва тук своя "
 "компютър и версия. По-старите версии не се отбелязват — компютър, на "
@@ -8520,7 +9044,7 @@ msgstr ""
 "and version here. Older versions do not — a computer that has not run "
 "3.80 or newer is NOT listed."
 
-#: templates/my_settings.html:162
+#: templates/my_settings.html:202
 #, python-format
 msgid ""
 "Компютри с версия под 3.79 през последните 30 дни: %(n)s — те още търсят "
@@ -8529,38 +9053,38 @@ msgstr ""
 "Computers below version 3.79 in the last 30 days: %(n)s — they still look"
 " for the old file names (PachoLogistic.exe) in the releases."
 
-#: templates/my_settings.html:163
+#: templates/my_settings.html:203
 msgid "Няма компютър с версия под 3.79 през последните 30 дни."
 msgstr "No computer below version 3.79 in the last 30 days."
 
-#: templates/my_settings.html:166
+#: templates/my_settings.html:206
 #, python-format
 msgid "Компютри с версия под 3.80 през последните 30 дни: %(n)s."
 msgstr "Computers below version 3.80 in the last 30 days: %(n)s."
 
-#: templates/my_settings.html:167
+#: templates/my_settings.html:207
 msgid ""
 "Всички отбелязани компютри през последните 30 дни са с версия 3.80 или "
 "по-нова."
 msgstr "All computers recorded in the last 30 days run version 3.80 or newer."
 
-#: templates/my_settings.html:172
+#: templates/my_settings.html:212
 msgid "Компютър"
 msgstr "Computer"
 
-#: templates/my_settings.html:172
+#: templates/my_settings.html:212
 msgid "Версия"
 msgstr "Version"
 
-#: templates/my_settings.html:172
+#: templates/my_settings.html:212
 msgid "Програмен файл"
 msgstr "Program file"
 
-#: templates/my_settings.html:186 templates/my_settings.html:202
+#: templates/my_settings.html:226 templates/my_settings.html:242
 msgid "Преименувай споделената база на новото име"
 msgstr "Rename the shared database to the new name"
 
-#: templates/my_settings.html:187
+#: templates/my_settings.html:227
 #, python-format
 msgid ""
 "Базата %(old)s ще стане %(new)s в същата папка. Компютрите с версия 3.80 "
@@ -8572,7 +9096,7 @@ msgstr ""
 "version would create a NEW EMPTY database under the old name. Backups are"
 " not renamed."
 
-#: templates/my_settings.html:189
+#: templates/my_settings.html:229
 msgid ""
 "В папката вече има файл с новото име — преименуването не е възможно. "
 "Проверете кой файл е истинската база."
@@ -8580,16 +9104,16 @@ msgstr ""
 "A file with the new name already exists in the folder — renaming is not "
 "possible. Check which file is the real database."
 
-#: templates/my_settings.html:191
+#: templates/my_settings.html:231
 #, python-format
 msgid "Първо обновете тези компютри до 3.80 или по-нова: %(names)s."
 msgstr "First update these computers to 3.80 or newer: %(names)s."
 
-#: templates/my_settings.html:193
+#: templates/my_settings.html:233
 msgid "Няма отбелязани компютри — изчакайте всички да стартират новата версия."
 msgstr "No computers recorded yet — wait until all of them start the new version."
 
-#: templates/my_settings.html:196
+#: templates/my_settings.html:236
 msgid ""
 "Преименуване на споделената база? Затворете програмата на другите "
 "компютри, ако е възможно."
@@ -8597,7 +9121,7 @@ msgstr ""
 "Rename the shared database? Close the program on the other computers if "
 "possible."
 
-#: templates/my_settings.html:200
+#: templates/my_settings.html:240
 msgid ""
 "Потвърждавам, че ВСИЧКИ компютри, които ползват тази база, са с версия "
 "3.80 или по-нова (по-старите не се виждат в списъка)."
@@ -8605,11 +9129,11 @@ msgstr ""
 "I confirm that ALL computers using this database run version 3.80 or "
 "newer (older ones are not shown in the list)."
 
-#: templates/my_settings.html:208
+#: templates/my_settings.html:248
 msgid "Входен екран — анимирана сцена"
 msgstr "Login screen — animated scene"
 
-#: templates/my_settings.html:209
+#: templates/my_settings.html:249
 msgid ""
 "Изгледът на анимирания фон на екрана за вход (камион, самолет и кораб) — "
 "общ за всички, които отварят програмата."
@@ -8617,7 +9141,7 @@ msgstr ""
 "The look of the animated background on the login screen (truck, aeroplane"
 " and ship) — shared by everyone who opens the program."
 
-#: templates/my_settings.html:217
+#: templates/my_settings.html:257
 msgid ""
 "Реалистична (подразбиране) — здрачно небе със звезди и облаци, море с "
 "вълни, самолет със следа, кораб с пушек, камион с въртящи се колела по "
@@ -8627,35 +9151,35 @@ msgstr ""
 "aeroplane with a contrail, ship with smoke, truck with spinning wheels on"
 " an asphalt road"
 
-#: templates/my_settings.html:222
+#: templates/my_settings.html:262
 msgid "Класическа — дискретни бели силуети върху синия градиент"
 msgstr "Classic — discreet white silhouettes on the blue gradient"
 
-#: templates/my_settings.html:225
+#: templates/my_settings.html:265
 msgid "Запази изгледа"
 msgstr "Save the appearance"
 
-#: templates/my_settings.html:226
+#: templates/my_settings.html:266
 msgid "Виж входния екран"
 msgstr "View the login screen"
 
-#: templates/my_settings.html:232
+#: templates/my_settings.html:272
 msgid "Резервно копие — локална/мрежова папка"
 msgstr "Backup — local/network folder"
 
-#: templates/my_settings.html:237
+#: templates/my_settings.html:277
 msgid "Последен успешен архив:"
 msgstr "Last successful backup:"
 
-#: templates/my_settings.html:238
+#: templates/my_settings.html:278
 msgid "няма"
 msgstr "none"
 
-#: templates/my_settings.html:242
+#: templates/my_settings.html:282
 msgid "Последна грешка при архивиране"
 msgstr "Last backup error"
 
-#: templates/my_settings.html:247
+#: templates/my_settings.html:287
 #, python-format
 msgid ""
 "Малко свободно място на диска с базата данни: %(free)s MB свободни "
@@ -8666,31 +9190,31 @@ msgstr ""
 "%(needed)s MB recommended — twice the database size). When the disk is "
 "full the program stops working — free up space."
 
-#: templates/my_settings.html:253
+#: templates/my_settings.html:293
 msgid "Папка за архив (локална или мрежов диск)"
 msgstr "Backup folder (local or network drive)"
 
-#: templates/my_settings.html:255
+#: templates/my_settings.html:295
 msgid "напр. \\\\SERVER\\archive\\ или D:\\Архиви\\"
 msgstr "e.g. \\\\SERVER\\archive\\ or D:\\Archives\\"
 
-#: templates/my_settings.html:257
+#: templates/my_settings.html:297
 msgid "Автоматично архивиране на всеки час, докато програмата работи"
 msgstr "Automatic backup every hour while the program is running"
 
-#: templates/my_settings.html:262 templates/my_settings.html:321
+#: templates/my_settings.html:302 templates/my_settings.html:361
 msgid "Запази настройката"
 msgstr "Save the setting"
 
-#: templates/my_settings.html:263
+#: templates/my_settings.html:303
 msgid "Първо запазете папка за архив."
 msgstr "Save a backup folder first."
 
-#: templates/my_settings.html:263
+#: templates/my_settings.html:303
 msgid "Архивирай сега"
 msgstr "Back up now"
 
-#: templates/my_settings.html:275
+#: templates/my_settings.html:315
 #, python-format
 msgid ""
 "Насрочено е възстановяване от архива %(name)s. Затворете програмата на "
@@ -8700,23 +9224,23 @@ msgstr ""
 "A restore from the backup %(name)s is scheduled. Close the program on ALL"
 " computers and start it again — the backup will be restored at startup."
 
-#: templates/my_settings.html:278
+#: templates/my_settings.html:318
 msgid "Отмени възстановяването"
 msgstr "Cancel the restore"
 
-#: templates/my_settings.html:283
+#: templates/my_settings.html:323
 msgid "Налични архиви (най-новите 20)"
 msgstr "Available backups (newest 20)"
 
-#: templates/my_settings.html:285
+#: templates/my_settings.html:325
 msgid "Прикачени файлове"
 msgstr "Attachments"
 
-#: templates/my_settings.html:291
+#: templates/my_settings.html:331 templates/orders_overview.html:74
 msgid "да"
 msgstr "yes"
 
-#: templates/my_settings.html:294
+#: templates/my_settings.html:334
 #, python-format
 msgid ""
 "Възстановяване на базата от архива от %(date)s? Всички промени след този "
@@ -8729,15 +9253,15 @@ msgstr ""
 "aside). After confirming, close the program on all computers and start it"
 " again."
 
-#: templates/my_settings.html:297
+#: templates/my_settings.html:337
 msgid "Възстанови"
 msgstr "Restore"
 
-#: templates/my_settings.html:310
+#: templates/my_settings.html:350
 msgid "Клиентски папки — автоматичен запис на износи"
 msgstr "Customer folders — automatic saving of exports"
 
-#: templates/my_settings.html:311
+#: templates/my_settings.html:351
 msgid ""
 "При включено: всеки износ на документ (Excel, скоро и PDF) СЪЩО се "
 "записва автоматично в отделна папка с името на клиента, под базовата "
@@ -8749,23 +9273,23 @@ msgstr ""
 "base folder below — in addition to the download through the browser. The "
 "folder for each customer is created automatically on the first export."
 
-#: templates/my_settings.html:315
+#: templates/my_settings.html:355
 msgid "Базова папка (локална или мрежов диск)"
 msgstr "Base folder (local or network drive)"
 
-#: templates/my_settings.html:317
+#: templates/my_settings.html:357
 msgid "напр. \\\\SERVER\\clients\\ или D:\\Клиенти\\"
 msgstr "e.g. \\\\SERVER\\clients\\ or D:\\Customers\\"
 
-#: templates/my_settings.html:319
+#: templates/my_settings.html:359
 msgid "Автоматично записване на износите в клиентската папка"
 msgstr "Save exports automatically in the customer folder"
 
-#: templates/my_settings.html:333
+#: templates/my_settings.html:373
 msgid "Отдалечен достъп — сканиране с телефон от всяка мрежа"
 msgstr "Remote access — scanning with phone from any network"
 
-#: templates/my_settings.html:334
+#: templates/my_settings.html:374
 msgid ""
 "Сканирането с телефонна камера изисква сигурна връзка (https://),\n"
 "    която браузърите не позволяват на обикновен мрежов адрес. Бутонът "
@@ -8775,11 +9299,11 @@ msgstr ""
 "    which browsers do not allow on a plain network address. The button "
 "below opens"
 
-#: templates/my_settings.html:335
+#: templates/my_settings.html:375
 msgid "временен"
 msgstr "temporary"
 
-#: templates/my_settings.html:335
+#: templates/my_settings.html:375
 msgid ""
 "публичен\n"
 "    адрес (истински, доверен сертификат — без предупреждения) към тази "
@@ -8791,11 +9315,11 @@ msgstr ""
 "so that the phone can\n"
 "    scan"
 
-#: templates/my_settings.html:337
+#: templates/my_settings.html:377
 msgid "от всяка мрежа"
 msgstr "from any network"
 
-#: templates/my_settings.html:337
+#: templates/my_settings.html:377
 msgid ""
 "включително мобилни данни извън офиса, не само локалния Wi-Fi. Не е нужна"
 "\n"
@@ -8804,7 +9328,7 @@ msgstr ""
 "including mobile data outside the office, not just the local Wi-Fi. No\n"
 "    router or domain setup is needed."
 
-#: templates/my_settings.html:339
+#: templates/my_settings.html:379
 msgid ""
 "Докато е активен, адресът е достъпен за всеки, който го знае\n"
 "    (защитен допълнително с обичайния вход с потребителско име/парола на "
@@ -8816,41 +9340,129 @@ msgstr ""
 "login). Share it only with people\n"
 "    from the team and turn it off when you no longer need it."
 
-#: templates/my_settings.html:347
+#: templates/my_settings.html:387
 msgid "Активен —"
 msgstr "Active —"
 
-#: templates/my_settings.html:347
+#: templates/my_settings.html:387
 msgid "Копирай"
 msgstr "Copy"
 
-#: templates/my_settings.html:348
+#: templates/my_settings.html:388
 msgid "Стартира се… (обикновено отнема няколко секунди)"
 msgstr "Starting… (usually takes a few seconds)"
 
-#: templates/my_settings.html:349
+#: templates/my_settings.html:389
 msgid "Грешка:"
 msgstr "Error:"
 
-#: templates/my_settings.html:349
+#: templates/my_settings.html:389
 msgid "неизвестна грешка"
 msgstr "unknown error"
 
-#: templates/my_settings.html:350
+#: templates/my_settings.html:390
 msgid "Отдалеченият достъп не е активен"
 msgstr "Remote access is not active"
 
-#: templates/my_settings.html:352
+#: templates/my_settings.html:392
 msgid "Зареждане на статуса…"
 msgstr "Loading status…"
 
-#: templates/my_settings.html:358
+#: templates/my_settings.html:398
 msgid "Стартирай отдалечен достъп"
 msgstr "Start remote access"
 
-#: templates/my_settings.html:362
+#: templates/my_settings.html:402
 msgid "Спри отдалечения достъп"
 msgstr "Stop remote access"
+
+#: templates/orders_overview.html:12
+msgid ""
+"Преглед по номер на поръчка (P.O NO / Order No) — палетни карти, "
+"опаковъчни листове, фактури и доставка."
+msgstr ""
+"Overview by purchase order number (P.O NO / Order No) — pallet cards, "
+"packing lists, invoices and delivery."
+
+#: templates/orders_overview.html:17
+msgid "Търси по номер на поръчка, клиент или номер на документ…"
+msgstr "Search by order number, client or document number…"
+
+#: templates/orders_overview.html:26
+msgid "Етап"
+msgstr "Stage"
+
+#: templates/orders_overview.html:42
+msgid "Брой по етап"
+msgstr "Count by stage"
+
+#: templates/orders_overview.html:53
+msgid "ЧМР (по пратката)"
+msgstr "CMR (via the shipment)"
+
+#: templates/orders_overview.html:55
+msgid "Поръчки:"
+msgstr "Orders:"
+
+#: templates/orders_overview.html:58
+msgid "Поръчка / клиент"
+msgstr "Order / client"
+
+#: templates/orders_overview.html:59
+msgid "Опаковъчен лист / фактура"
+msgstr "Packing list / invoice"
+
+#: templates/orders_overview.html:59
+msgid "Етапи"
+msgstr "Stages"
+
+#: templates/orders_overview.html:66
+msgid "От опаковъчния лист — няма палетни карти в периода"
+msgstr "From the packing list — no pallet cards in the period"
+
+#: templates/orders_overview.html:74
+msgid "на път"
+msgstr "in transit"
+
+#: templates/orders_overview.html:87
+msgid "Няма в периода."
+msgstr "None in the period."
+
+#: templates/orders_overview.html:99
+msgid "Няма поръчки по тези филтри."
+msgstr "No orders match these filters."
+
+#: templates/orders_overview.html:107
+msgid ""
+"Няма документи с номер на поръчка в избрания период. Номерът се попълва в"
+" палетната карта (Order No), опаковъчния лист (Поръчка №) или на редовете"
+" на фактурата (P.O NO)."
+msgstr ""
+"No documents with an order number in the selected period. The number is "
+"entered on the pallet card (Order No), the packing list (Order No) or the"
+" invoice lines (P.O NO)."
+
+#: templates/orders_overview.html:108 templates/pallet_form.html:3
+msgid "Нова палетна карта"
+msgstr "New pallet card"
+
+#: templates/orders_overview.html:112
+msgid ""
+"Етапът „Доставена“ идва от статуса на пратката (ЧМР), в която са "
+"документите на поръчката. Търсят се документите от избрания период."
+msgstr ""
+"The “Delivered” stage comes from the status of the shipment (CMR) that "
+"contains the order's documents. Documents from the selected period are "
+"searched."
+
+#: templates/orders_overview.html:113
+#, python-format
+msgid ""
+"Обработени са най-новите %(n)d документа — стеснете периода за пълен "
+"преглед."
+msgstr ""
+"Only the newest %(n)d documents were processed — narrow the period for a "
+"full overview."
 
 #: templates/packing_form.html:4
 msgid "Нов опаковъчен лист"
@@ -9188,10 +9800,6 @@ msgstr "+ Add row"
 #: templates/pallet_bulk_review.html:237
 msgid "Издай всички палетни карти"
 msgstr "Issue all pallet cards"
-
-#: templates/pallet_form.html:3
-msgid "Нова палетна карта"
-msgstr "New pallet card"
 
 #: templates/pallet_form.html:38
 msgid "Редакция на палетна карта №"
@@ -9669,10 +10277,6 @@ msgstr "Used when the “Payment terms” field in the CMR is empty."
 #: templates/transport_order_settings.html:12
 msgid "Условия на поръчката"
 msgstr "Order terms"
-
-#: templates/transport_order_settings.html:16
-msgid "Към превозвачите"
-msgstr "To carriers"
 
 #: templates/updating.html:2
 msgid "Обновяване"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PH Logistics VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 17:33+0000\n"
+"POT-Creation-Date: 2026-12-10 14:21+0000\n"
 "PO-Revision-Date: 2026-08-06 00:00+0000\n"
 "Last-Translator: PachoLogistic i18n\n"
 "Language: tr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: address_book.py:278
 msgid "Клиентът не е намерен в адресната книга."
@@ -319,7 +319,7 @@ msgstr "İstek geçersiz veya eksik veri içeriyor. Geri dönüp tekrar deneyin.
 msgid "Назад"
 msgstr "Geri"
 
-#: appcore.py:2272 templates/base.html:314 templates/my_settings.html:351
+#: appcore.py:2272 templates/base.html:328 templates/my_settings.html:391
 msgid "Сесията е изтекла — презаредете страницата и влезте отново."
 msgstr "Oturumunuzun süresi doldu — sayfayı yenileyip tekrar giriş yapın."
 
@@ -753,15 +753,196 @@ msgstr "Varsayılan menşe ülkesi tanınmadı (örn. BG)."
 msgid "Митническите настройки са запазени."
 msgstr "Gümrük ayarları kaydedildi."
 
+#: dashboard_modern.py:441 routes_reports.py:504
+#: templates/customs_intrastat.html:14 templates/dashboard.html:161
+#: templates/reports.html:61
+msgid "Месец"
+msgstr "Ay"
+
+#: dashboard_modern.py:470
+msgid "Пратки по месеци"
+msgstr "Aylara göre sevkiyatlar"
+
+#: dashboard_modern.py:470
+msgid "Издадени ЧМР и отбелязани като натоварени"
+msgstr "Düzenlenen ve yüklendi olarak işaretlenen CMR'ler"
+
+#: dashboard_modern.py:471
+msgid "Издадени ЧМР"
+msgstr "Düzenlenen CMR'ler"
+
+#: dashboard_modern.py:472
+msgid "Натоварени"
+msgstr "Yüklendi"
+
+#: dashboard_modern.py:474
+msgid "Още няма издадени ЧМР през последните 12 месеца."
+msgstr "Son 12 ayda henüz düzenlenmiş CMR yok."
+
+#: dashboard_modern.py:480
+msgid "Приходи и разходи по месеци"
+msgstr "Aylara göre gelir ve giderler"
+
+#: dashboard_modern.py:480
+msgid "EUR · приходи по фактурите, разходи по пратките"
+msgstr "EUR · faturalardan gelir, sevkiyatlardan gider"
+
+#: dashboard_modern.py:482
+msgid "Приходи"
+msgstr "Gelir"
+
+#: dashboard_modern.py:483
+msgid "Разходи"
+msgstr "Giderler"
+
+#: dashboard_modern.py:487
+msgid "Още няма фактури или разходи по пратките през последните 12 месеца."
+msgstr "Son 12 ayda henüz fatura veya sevkiyat gideri yok."
+
+#: dashboard_modern.py:510
+msgid "Доставки по месеци"
+msgstr "Aylara göre teslimatlar"
+
+#: dashboard_modern.py:510
+msgid "Спрямо договорената дата на доставка в ЧМР"
+msgstr "CMR'deki kararlaştırılan teslim tarihine göre"
+
+#: dashboard_modern.py:511
+msgid "В срок"
+msgstr "Zamanında"
+
+#: dashboard_modern.py:512
+msgid "Със закъснение"
+msgstr "Gecikmeli"
+
+#: dashboard_modern.py:513
+msgid "Без договорена дата"
+msgstr "Kararlaştırılmış tarih yok"
+
+#: dashboard_modern.py:516
+msgid "Още няма доставени пратки през последните 12 месеца."
+msgstr "Son 12 ayda henüz teslim edilmiş sevkiyat yok."
+
+#: dashboard_modern.py:528
+#, python-format
+msgid "В регистъра: %(n)s"
+msgstr "Kayıtta: %(n)s"
+
+#: dashboard_modern.py:531
+msgid "Използвани камиони по месеци"
+msgstr "Aylara göre kullanılan kamyonlar"
+
+#: dashboard_modern.py:531
+msgid "Различни влекачи (рег. №) в натоварените пратки"
+msgstr "Yüklü sevkiyatlardaki farklı çekiciler (plaka)"
+
+#: dashboard_modern.py:532
+msgid "Камиони"
+msgstr "Kamyonlar"
+
+#: dashboard_modern.py:534
+msgid "Още няма натоварени пратки с рег. № на влекача."
+msgstr "Henüz çekici plakası olan yüklü sevkiyat yok."
+
+#: dashboard_modern.py:566
+msgid "Активни пратки"
+msgstr "Aktif sevkiyatlar"
+
+#: dashboard_modern.py:568
+msgid "натоварени, още не са доставени"
+msgstr "yüklendi, henüz teslim edilmedi"
+
+#: dashboard_modern.py:569
+msgid "Превозни средства в движение"
+msgstr "Yoldaki araçlar"
+
+#: dashboard_modern.py:571
+msgid "различни влекачи в натоварените пратки"
+msgstr "yüklü sevkiyatlardaki farklı çekiciler"
+
+#: dashboard_modern.py:572
+msgid "Чакат товарене"
+msgstr "Yükleme bekliyor"
+
+#: dashboard_modern.py:574
+#, python-format
+msgid "чернови от последните %(n)s дни"
+msgstr "son %(n)s günün taslakları"
+
+#: dashboard_modern.py:577 templates/dashboard_modern.html:236 ui_modern.py:83
+msgid "Просрочени доставки"
+msgstr "Geciken teslimatlar"
+
+#: dashboard_modern.py:578
+msgid "след договорената дата, още не са доставени"
+msgstr "kararlaştırılan tarih geçti, henüz teslim edilmedi"
+
+#: dashboard_modern.py:580
+msgid "Натовареност на автопарка"
+msgstr "Filo kullanım oranı"
+
+#: dashboard_modern.py:583
+#, python-format
+msgid "%(moving)s от %(total)s камиона в регистъра"
+msgstr "Kayıttaki %(total)s kamyondan %(moving)s"
+
+#: dashboard_modern.py:584
+msgid "Регистърът на превозвачите няма камиони"
+msgstr "Taşıyıcı kaydında kamyon yok"
+
+#: dashboard_modern.py:588
+msgid "Доставени пратки"
+msgstr "Teslim edilen sevkiyatlar"
+
+#: dashboard_modern.py:590 templates/documents.html:5
+msgid "Издадени документи"
+msgstr "Düzenlenen belgeler"
+
+#: dashboard_modern.py:603
+msgid "Приходи за периода"
+msgstr "Dönem geliri"
+
+#: dashboard_modern.py:605
+msgid "сума на фактурите, EUR"
+msgstr "fatura toplamı, EUR"
+
+#: dashboard_modern.py:607
+msgid "Разходи за периода"
+msgstr "Dönem giderleri"
+
+#: dashboard_modern.py:610
+msgid "разходи по пратките, EUR"
+msgstr "sevkiyat giderleri, EUR"
+
+#: dashboard_modern.py:618
+#, python-format
+msgid "няма данни за %(range)s"
+msgstr "%(range)s için veri yok"
+
+#: dashboard_modern.py:620 routes_reports.py:224
+msgid "Този месец"
+msgstr "Bu ay"
+
+#: dashboard_modern.py:620 orders_overview.py:54
+msgid "Последните 30 дни"
+msgstr "Son 30 gün"
+
+#: dashboard_modern.py:620 orders_overview.py:57 routes_reports.py:226
+msgid "Тази година"
+msgstr "Bu yıl"
+
 #: db.py:326
 msgid "ЧМР товарителница"
 msgstr "CMR taşıma senedi"
 
-#: db.py:327 templates/base.html:95 templates/dashboard.html:91
+#: db.py:327 orders_overview.py:47 templates/_topbar.html:23
+#: templates/base.html:106 templates/dashboard.html:91
+#: templates/dashboard_modern.html:214 templates/orders_overview.html:52
 msgid "Опаковъчен лист"
 msgstr "Paketleme listesi"
 
-#: db.py:328 templates/base.html:96 templates/dashboard.html:93
+#: db.py:328 templates/_topbar.html:24 templates/base.html:107
+#: templates/dashboard.html:93 templates/dashboard_modern.html:215
 #: templates/pallet_bulk_review.html:162
 msgid "Палетна карта"
 msgstr "Palet kartı"
@@ -778,7 +959,8 @@ msgstr "Sevk irsaliyesi (yurt içi)"
 msgid "Декларация за стоки с двойна употреба"
 msgstr "Çift kullanımlı ürün beyanı"
 
-#: db.py:335 templates/base.html:98 templates/dashboard.html:108
+#: db.py:335 templates/base.html:109 templates/dashboard.html:108
+#: templates/dashboard_modern.html:287
 msgid "Декл. двойна употреба"
 msgstr "Çift kullanım beyanı"
 
@@ -786,19 +968,20 @@ msgstr "Çift kullanım beyanı"
 msgid "Декларация за износ (Италия)"
 msgstr "İhracat beyanı (İtalya)"
 
-#: db.py:337 templates/base.html:99 templates/dashboard.html:109
+#: db.py:337 templates/base.html:110 templates/dashboard.html:109
+#: templates/dashboard_modern.html:287
 msgid "Декл. износ Италия"
 msgstr "İtalya ihracat beyanı"
 
-#: db.py:344 templates/base.html:109
+#: db.py:344 templates/_topbar.html:27 templates/base.html:120
 msgid "Фактура за Бразилия"
 msgstr "Brezilya faturası"
 
-#: db.py:345 templates/base.html:110
+#: db.py:345 templates/_topbar.html:28 templates/base.html:121
 msgid "Фактура за Норвегия"
 msgstr "Norveç faturası"
 
-#: db.py:351 templates/base.html:111
+#: db.py:351 templates/_topbar.html:29 templates/base.html:122
 msgid "Фактура за Дубай"
 msgstr "Dubai faturası"
 
@@ -846,31 +1029,43 @@ msgstr ""
 "Sonraki numara oluşturulamadı — veritabanı aynı anda yapılan başka bir "
 "yazma işlemiyle meşgul (tekrar deneyin): %(reason)s"
 
-#: db.py:2631
-msgid "Светла (по подразбиране)"
-msgstr "Açık (varsayılan)"
+#: db.py:2637
+msgid "Hybrid Adaptive (препоръчана)"
+msgstr "Hybrid Adaptive (önerilen)"
 
-#: db.py:2632
+#: db.py:2638
+msgid "Modern Light"
+msgstr "Modern Light"
+
+#: db.py:2639
+msgid "Dark Premium"
+msgstr "Dark Premium"
+
+#: db.py:2642
+msgid "Светла"
+msgstr "Açık"
+
+#: db.py:2643
 msgid "Тъмна"
 msgstr "Koyu"
 
-#: db.py:2633
+#: db.py:2644
 msgid "Синя / корпоративна"
 msgstr "Mavi / kurumsal"
 
-#: db.py:2634
+#: db.py:2645
 msgid "Зелена"
 msgstr "Yeşil"
 
-#: db.py:2635
+#: db.py:2646
 msgid "Висок контраст"
 msgstr "Yüksek kontrast"
 
-#: db.py:2636
+#: db.py:2647
 msgid "Кафява / топла"
 msgstr "Sepya / sıcak"
 
-#: db.py:2846
+#: db.py:2863
 msgid ""
 "Преименуването не е разрешено в момента — проверете списъка с компютрите "
 "по-долу."
@@ -878,7 +1073,7 @@ msgstr ""
 "Yeniden adlandırmaya şu anda izin verilmiyor — aşağıdaki bilgisayar "
 "listesini kontrol edin."
 
-#: db.py:2861
+#: db.py:2878
 #, python-format
 msgid ""
 "Базата е заета в момента (%(error)s) — нищо не е променено. Опитайте пак,"
@@ -887,7 +1082,7 @@ msgstr ""
 "Veritabanı şu anda meşgul (%(error)s) — hiçbir şey değişmedi. Kimse "
 "kaydetmiyorken tekrar deneyin."
 
-#: db.py:2867
+#: db.py:2884
 #, python-format
 msgid ""
 "До базата има незавършен журнал (%(name)s) — друг компютър още я ползва. "
@@ -896,7 +1091,7 @@ msgstr ""
 "Veritabanının yanında tamamlanmamış bir günlük var (%(name)s) — başka bir"
 " bilgisayar hâlâ kullanıyor. Hiçbir şey değişmedi."
 
-#: db.py:2874
+#: db.py:2891
 #, python-format
 msgid ""
 "Преименуването не успя (%(error)s) — нищо не е променено. Най-честата "
@@ -905,7 +1100,7 @@ msgstr ""
 "Yeniden adlandırma başarısız oldu (%(error)s) — hiçbir şey değişmedi. En "
 "yaygın neden veritabanının başka bir bilgisayarda açık olmasıdır."
 
-#: db.py:2891
+#: db.py:2908
 msgid ""
 "Друг компютър започна запис по време на преименуването — нищо не е "
 "променено. Опитайте пак, когато никой не записва."
@@ -920,10 +1115,11 @@ msgstr ""
 #: templates/_macros.html:217 templates/_shipment_status_bar.html:40
 #: templates/client_form.html:121 templates/cmr_form.html:161
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 #: templates/dualuse_form.html:90 templates/export_it_form.html:63
 #: templates/invoices.html:95 templates/invoices.html:100
-#: templates/my_settings.html:285 templates/packing_form.html:86
+#: templates/my_settings.html:325 templates/packing_form.html:86
 #: templates/pallet_accounts.html:68 templates/pallet_bulk_review.html:110
 #: templates/pallet_form.html:141 templates/pallet_party.html:30
 #: templates/pallet_party.html:70 templates/scan_choose.html:11
@@ -1088,12 +1284,13 @@ msgid "Няма фактури за износ при този филтър."
 msgstr "Bu filtre için dışa aktarılacak fatura yok."
 
 #: finance_export.py:277 global_search.py:103 routes_invoices.py:708
-#: routes_reports.py:506 templates/base.html:108
-#: templates/customs_intrastat.html:20 templates/reports.html:62
+#: routes_reports.py:506 templates/base.html:119
+#: templates/customs_intrastat.html:20 templates/orders_overview.html:53
+#: templates/reports.html:62 ui_modern.py:25
 msgid "Фактури"
 msgstr "Faturalar"
 
-#: finance_export.py:284 templates/base.html:356
+#: finance_export.py:284 templates/base.html:370
 #: templates/customs_intrastat.html:24
 msgid "Редове"
 msgstr "Satırlar"
@@ -1109,7 +1306,8 @@ msgstr ""
 
 #: finance_export.py:353 routes_parties.py:628 templates/_parties.html:165
 #: templates/carrier_form.html:42 templates/carrier_form.html:43
-#: templates/carrier_form.html:44 templates/pallet_party.html:30
+#: templates/carrier_form.html:44 templates/fleet.html:87
+#: templates/pallet_party.html:30
 msgid "Бележка"
 msgstr "Not"
 
@@ -1322,6 +1520,46 @@ msgstr "Değiştirilen veri yok."
 msgid "Настройките за счетоводство и имейл са запазени."
 msgstr "Muhasebe ve e-posta ayarları kaydedildi."
 
+#: fleet.py:45
+msgid "На курс"
+msgstr "Seferde"
+
+#: fleet.py:46
+msgid "Предстои курс"
+msgstr "Sefer bekliyor"
+
+#: fleet.py:47
+msgid "Свободен"
+msgstr "Müsait"
+
+#: fleet.py:48
+msgid "Няма курсове"
+msgstr "Sefer yok"
+
+#: fleet.py:51
+msgid "Последното ЧМР е отбелязано като натоварено — пратката е на път."
+msgstr "Son CMR yüklendi olarak işaretlendi — sevkiyat yolda."
+
+#: fleet.py:52
+msgid "Има издадено ЧМР, но натоварването още не е отбелязано."
+msgstr "CMR düzenlendi, ancak yükleme henüz işaretlenmedi."
+
+#: fleet.py:53
+msgid "Последната пратка е доставена (или с POD / фактурирана)."
+msgstr "Son sevkiyat teslim edildi (veya POD alındı / faturalandı)."
+
+#: fleet.py:54
+msgid "Няма ЧМР с този регистрационен номер."
+msgstr "Bu plakaya sahip CMR yok."
+
+#: fleet.py:59
+msgid "Влекач"
+msgstr "Çekici"
+
+#: fleet.py:59
+msgid "Ремарке"
+msgstr "Dorse"
+
 #: global_search.py:49
 msgid "номер"
 msgstr "numara"
@@ -1499,25 +1737,25 @@ msgstr "kod"
 msgid "EORI"
 msgstr "EORI"
 
-#: global_search.py:102 routes_documents.py:463 templates/base.html:93
-#: templates/documents.html:3
+#: global_search.py:102 routes_documents.py:463 templates/base.html:104
+#: templates/documents.html:3 ui_modern.py:24
 msgid "Документи"
 msgstr "Belgeler"
 
-#: global_search.py:104 templates/base.html:116 templates/clients.html:3
+#: global_search.py:104 templates/base.html:127 templates/clients.html:3
 #: templates/clients.html:5
 msgid "Адресна книга"
 msgstr "Adres defteri"
 
-#: global_search.py:105 templates/base.html:113
+#: global_search.py:105 templates/base.html:124
 msgid "Адресна книга (фактури)"
 msgstr "Adres defteri (faturalar)"
 
-#: global_search.py:106 templates/base.html:120 templates/materials.html:3
+#: global_search.py:106 templates/base.html:133 templates/materials.html:3
 msgid "Материали"
 msgstr "Malzemeler"
 
-#: global_search.py:107 templates/base.html:118 templates/carriers.html:4
+#: global_search.py:107 templates/base.html:129 templates/carriers.html:4
 msgid "Превозвачи"
 msgstr "Taşıyıcılar"
 
@@ -1536,7 +1774,7 @@ msgid "Адрес за доставка"
 msgstr "Teslimat adresi"
 
 #: invoice_clients_module.py:162 invoice_clients_module.py:165
-#: routes_clients.py:242 templates/_invoice_macros.html:27
+#: routes_clients.py:247 templates/_invoice_macros.html:27
 #: templates/_invoice_macros.html:71 templates/_invoice_macros.html:92
 #: templates/carrier_form.html:13 templates/carriers.html:30
 #: templates/carriers.html:33 templates/clients.html:42
@@ -1552,7 +1790,7 @@ msgid "Фирма"
 msgstr "Firma"
 
 #: invoice_clients_module.py:163 invoice_clients_module.py:166
-#: routes_clients.py:244 templates/_invoice_macros.html:73
+#: routes_clients.py:249 templates/_invoice_macros.html:73
 #: templates/_invoice_macros.html:94 templates/_parties.html:100
 #: templates/carrier_form.html:34 templates/carrier_form.html:44
 #: templates/carriers.html:27 templates/client_form.html:72
@@ -1587,7 +1825,7 @@ msgstr ""
 "Siz düzenlerken kayıt başka bir kullanıcı tarafından silindi. "
 "Değişiklikleriniz KAYDEDİLMEDİ."
 
-#: invoice_clients_module.py:180 routes_clients.py:341 routes_documents.py:668
+#: invoice_clients_module.py:180 routes_clients.py:346 routes_documents.py:668
 #, python-format
 msgid "%(field)s: записано „%(saved)s“, ваше „%(mine)s“"
 msgstr "%(field)s: kayıtlı “%(saved)s”, sizinki “%(mine)s”"
@@ -1604,7 +1842,7 @@ msgstr ""
 "“Kaydet”e basarsanız, belirtilen alanlarda sizin sürümünüz kayıtlı olanın"
 " yerini alır."
 
-#: invoice_clients_module.py:187 routes_clients.py:348 routes_documents.py:689
+#: invoice_clients_module.py:187 routes_clients.py:353 routes_documents.py:689
 msgid "Записаната версия се различава от вашата в:"
 msgstr "Kayıtlı sürüm sizinkinden şu noktalarda farklı:"
 
@@ -1753,6 +1991,36 @@ msgstr ""
 "Uzunluğun %(m)s m'sinde enine boşluk 8 cm'den fazla — orada paletler "
 "yalnızca sıkı dizilmekle kalmamalı, ek olarak emniyete alınmalıdır "
 "(kayış, takoz) (UK DVSA)."
+
+#: orders_overview.py:46 templates/dashboard.html:106
+#: templates/dashboard_modern.html:287 templates/orders_overview.html:52
+#: templates/orders_overview.html:53
+msgid "Палетни карти"
+msgstr "Palet kartları"
+
+#: orders_overview.py:48 templates/orders_overview.html:52
+msgid "Фактура"
+msgstr "Fatura"
+
+#: orders_overview.py:49 shipment_status.py:49
+msgid "Доставена"
+msgstr "Teslim edildi"
+
+#: orders_overview.py:55
+msgid "Последните 90 дни"
+msgstr "Son 90 gün"
+
+#: orders_overview.py:56 templates/dashboard_modern.html:226
+msgid "Последните 12 месеца"
+msgstr "Son 12 ay"
+
+#: orders_overview.py:58 templates/admin_audit.html:14
+#: templates/documents.html:19 templates/documents.html:39
+#: templates/fleet.html:24 templates/fleet.html:31 templates/fleet.html:38
+#: templates/fleet.html:63 templates/invoices.html:23
+#: templates/orders_overview.html:28 templates/orders_overview.html:43
+msgid "Всички"
+msgstr "Tümü"
 
 #: pallet_ledger.py:367
 msgid ""
@@ -2209,17 +2477,17 @@ msgstr "Yeni şifre mevcut şifreden farklı olmalıdır."
 msgid "Паролата е сменена успешно."
 msgstr "Şifre başarıyla değiştirildi."
 
-#: routes_clients.py:242 templates/client_form.html:37
+#: routes_clients.py:247 templates/client_form.html:37
 #: templates/clients.html:42 templates/clients.html:47
 msgid "Псевдоним"
 msgstr "Takma ad"
 
-#: routes_clients.py:242 templates/carrier_form.html:26
+#: routes_clients.py:247 templates/carrier_form.html:26
 #: templates/client_form.html:42 templates/settings.html:18
 msgid "Адрес (улица, №)"
 msgstr "Adres (cadde, no)"
 
-#: routes_clients.py:243 templates/_parties.html:104
+#: routes_clients.py:248 templates/_parties.html:104
 #: templates/carrier_form.html:30 templates/client_form.html:50
 #: templates/client_form.html:93 templates/clients.html:42
 #: templates/clients.html:47 templates/cmr_form.html:40
@@ -2229,12 +2497,12 @@ msgstr "Adres (cadde, no)"
 msgid "Град"
 msgstr "Şehir"
 
-#: routes_clients.py:243 templates/carrier_form.html:29
+#: routes_clients.py:248 templates/carrier_form.html:29
 #: templates/client_form.html:46 templates/settings.html:22
 msgid "Пощенски код"
 msgstr "Posta kodu"
 
-#: routes_clients.py:243 templates/_parties.html:105
+#: routes_clients.py:248 templates/_parties.html:105
 #: templates/carrier_form.html:31 templates/client_form.html:54
 #: templates/client_form.html:94 templates/clients.html:42
 #: templates/clients.html:47 templates/cmr_form.html:35
@@ -2244,34 +2512,34 @@ msgstr "Posta kodu"
 msgid "Държава"
 msgstr "Ülke"
 
-#: routes_clients.py:244 templates/client_form.html:60
+#: routes_clients.py:249 templates/client_form.html:60
 #: templates/settings.html:60
 msgid "ЕИК / Булстат"
 msgstr "Şirket Kimlik No (EIK)"
 
-#: routes_clients.py:244 templates/_parties.html:99
+#: routes_clients.py:249 templates/_parties.html:99
 #: templates/carrier_form.html:20 templates/client_form.html:64
 #: templates/settings.html:64
 msgid "ДДС номер"
 msgstr "KDV numarası"
 
-#: routes_clients.py:245 templates/carrier_form.html:35
+#: routes_clients.py:250 templates/carrier_form.html:35
 #: templates/client_form.html:76 templates/packing_form.html:45
 #: templates/packing_form.html:78 templates/settings.html:74
 msgid "Имейл"
 msgstr "E-posta"
 
-#: routes_clients.py:245 templates/carrier_form.html:16
+#: routes_clients.py:250 templates/carrier_form.html:16
 #: templates/client_form.html:31 templates/packing_form.html:40
 #: templates/packing_form.html:74 templates/settings.html:84
 msgid "Лице за контакт"
 msgstr "İletişim kişisi"
 
-#: routes_clients.py:246 templates/client_form.html:81
+#: routes_clients.py:251 templates/client_form.html:81
 msgid "Пунктове за разтоварване"
 msgstr "Boşaltma noktaları"
 
-#: routes_clients.py:344
+#: routes_clients.py:349
 msgid ""
 "Клиентът е бил променен от друг потребител, докато го редактирахте. "
 "Вашите промени НЕ са записани — показани са във формата, за да не се "
@@ -2283,11 +2551,11 @@ msgstr ""
 "“Müşteriyi kaydet”e basarsanız, belirtilen alanlarda sizin sürümünüz "
 "kayıtlı olanın yerini alır."
 
-#: routes_clients.py:381
+#: routes_clients.py:386
 msgid "Името на фирмата е задължително."
 msgstr "Firma adı zorunludur."
 
-#: routes_clients.py:402
+#: routes_clients.py:407
 msgid ""
 "Клиентът е бил изтрит от друг потребител, докато го редактирахте. "
 "Въведеното е показано във формата — „Запази клиента“ ще го запише като "
@@ -2297,7 +2565,7 @@ msgstr ""
 "Girdiğiniz bilgiler formda gösteriliyor — “Müşteriyi kaydet” bunu yeni "
 "müşteri olarak kaydeder."
 
-#: routes_clients.py:428
+#: routes_clients.py:433
 #, python-format
 msgid ""
 "Преименувахте клиента от „%(old)s“ на „%(new)s“ — %(count)s%(plus)s вече "
@@ -2310,7 +2578,7 @@ msgstr ""
 "edecek (belgeler, düzenlendikleri andaki adı saklar; geriye dönük olarak "
 "değişmezler)."
 
-#: routes_clients.py:441
+#: routes_clients.py:446
 #, python-format
 msgid ""
 "В адресната книга вече има клиент „%s“ — проверете дали не е същата "
@@ -2319,21 +2587,22 @@ msgstr ""
 "Adres defterinde zaten “%s” adlı bir müşteri var — aynı firmanın iki kez "
 "kaydedilmediğini kontrol edin."
 
-#: routes_clients.py:466
+#: routes_clients.py:471
 msgid "Клиентът е запазен в адресната книга."
 msgstr "Müşteri adres defterine kaydedildi."
 
-#: routes_clients.py:547
+#: routes_clients.py:552
 msgid "Клиентът е изтрит от адресната книга."
 msgstr "Müşteri adres defterinden silindi."
 
-#: routes_dashboard.py:246
+#: routes_dashboard.py:264
 #, python-format
 msgid "Няма документ с баркод „%s“."
 msgstr "„%s“ barkoduna sahip belge yok."
 
 #: routes_documents.py:457 templates/client_form.html:119
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:89 templates/documents.html:109
 #: templates/documents.html:115 templates/scan_choose.html:11
 msgid "Тип"
@@ -2354,7 +2623,8 @@ msgid "Поръчка №"
 msgstr "Sipariş No."
 
 #: routes_documents.py:458 routes_documents.py:1092 routes_reports.py:506
-#: routes_reports.py:565 templates/packing_form.html:141
+#: routes_reports.py:565 templates/orders_overview.html:58
+#: templates/orders_overview.html:66 templates/packing_form.html:141
 #: templates/pallet_bulk_result.html:34 templates/pallet_bulk_review.html:139
 #: templates/pallet_bulk_review.html:198 templates/pallet_form.html:190
 #: templates/pallet_form.html:289 templates/reports.html:62
@@ -2685,8 +2955,8 @@ msgid "Специални споразумения"
 msgstr "Özel anlaşmalar"
 
 #: routes_documents.py:1067 routes_documents.py:1098 routes_parties.py:53
-#: templates/cmr_form.html:140 templates/pallet_accounts.html:66
-#: templates/waybill_form.html:34
+#: templates/cmr_form.html:140 templates/fleet.html:29 templates/fleet.html:83
+#: templates/pallet_accounts.html:66 templates/waybill_form.html:34
 msgid "Превозвач"
 msgstr "Taşıyıcı"
 
@@ -2702,7 +2972,7 @@ msgstr "Çekici plaka no."
 msgid "Рег. № ремарке"
 msgstr "Römork plaka no."
 
-#: routes_documents.py:1068 templates/cmr_form.html:149
+#: routes_documents.py:1068 templates/cmr_form.html:149 templates/fleet.html:84
 msgid "Шофьор"
 msgstr "Şoför"
 
@@ -3151,8 +3421,9 @@ msgid "Файлът не може да бъде прочетен. Уверете
 msgstr "Dosya okunamadı. Geçerli bir .xlsx dosyası olduğundan emin olun."
 
 #: routes_invoices.py:702 routes_parties.py:607 routes_parties.py:627
-#: templates/invoices.html:81 templates/invoices.html:94
-#: templates/invoices.html:100 templates/pallet_accounts.html:33
+#: templates/fleet.html:36 templates/invoices.html:81
+#: templates/invoices.html:94 templates/invoices.html:100
+#: templates/pallet_accounts.html:33
 msgid "Вид"
 msgstr "Tür"
 
@@ -3433,7 +3704,7 @@ msgstr "Bu palet kartları zaten düzenlendi — sonuç gösteriliyor."
 msgid "Възстановени са незаписаните данни от прегледа — %d палетни карти."
 msgstr "İncelemedeki kaydedilmemiş veriler geri yüklendi — %d palet kartı."
 
-#: routes_pallet_extra.py:982 templates/base.html:333
+#: routes_pallet_extra.py:982 templates/base.html:347
 #, python-brace-format
 msgid "{n} от {total}"
 msgstr "{n} / {total}"
@@ -3728,8 +3999,8 @@ msgstr "Değiştirilen"
 msgid "Движения"
 msgstr "Hareketler"
 
-#: routes_parties.py:608 templates/my_settings.html:172
-#: templates/pallet_accounts.html:33
+#: routes_parties.py:608 templates/my_settings.html:212
+#: templates/orders_overview.html:59 templates/pallet_accounts.html:33
 msgid "Последно"
 msgstr "Son görülme"
 
@@ -3758,17 +4029,9 @@ msgstr "Giren"
 msgid "Ръчна корекция"
 msgstr "Elle düzeltme"
 
-#: routes_reports.py:224
-msgid "Този месец"
-msgstr "Bu ay"
-
 #: routes_reports.py:225
 msgid "Миналия месец"
 msgstr "Geçen ay"
-
-#: routes_reports.py:226
-msgid "Тази година"
-msgstr "Bu yıl"
 
 #: routes_reports.py:448
 msgid ""
@@ -3816,11 +4079,6 @@ msgstr ""
 "faturaların toplamıdır. CO2e, kg — taşıyıcı verilerine göre, girilen "
 "değerlerin toplamı."
 
-#: routes_reports.py:504 templates/customs_intrastat.html:14
-#: templates/dashboard.html:161 templates/reports.html:61
-msgid "Месец"
-msgstr "Ay"
-
 #: routes_reports.py:505 routes_reports.py:564 templates/reports.html:61
 msgid "Пратки"
 msgstr "Sevkiyatlar"
@@ -3841,7 +4099,7 @@ msgstr "Gelir, EUR"
 msgid "Марж, EUR"
 msgstr "Marj, EUR"
 
-#: routes_reports.py:514 shipment_status.py:741 templates/reports.html:64
+#: routes_reports.py:514 shipment_status.py:748 templates/reports.html:64
 msgid "CO2e, кг"
 msgstr "CO2e, kg"
 
@@ -3857,7 +4115,7 @@ msgstr "(müşteri belirtilmemiş)"
 msgid "по опаковъчните листове"
 msgstr "çeki listelerine göre"
 
-#: routes_reports.py:606
+#: routes_reports.py:606 templates/orders_overview.html:20
 msgid "Период"
 msgstr "Dönem"
 
@@ -4020,10 +4278,6 @@ msgstr "Taslak"
 msgid "Натоварена"
 msgstr "Yüklendi"
 
-#: shipment_status.py:49
-msgid "Доставена"
-msgstr "Teslim edildi"
-
 #: shipment_status.py:50
 msgid "POD получен"
 msgstr "POD alındı"
@@ -4032,24 +4286,28 @@ msgstr "POD alındı"
 msgid "Фактурирана"
 msgstr "Faturalandı"
 
-#: shipment_status.py:57
+#: shipment_status.py:59
 msgid "Доставена, но нефактурирана"
 msgstr "Teslim edildi, faturalanmadı"
 
-#: shipment_status.py:58
+#: shipment_status.py:60
 msgid "Чака POD"
 msgstr "POD bekleniyor"
 
-#: shipment_status.py:668 shipment_status.py:673
+#: shipment_status.py:60
+msgid "Просрочена доставка"
+msgstr "Geciken teslimat"
+
+#: shipment_status.py:675 shipment_status.py:680
 msgid "Невалидна дата — изберете дата от календара."
 msgstr "Geçersiz tarih — takvimden bir tarih seçin."
 
-#: shipment_status.py:719
+#: shipment_status.py:726
 #, python-format
 msgid "Пратката е отбелязана: „%(step)s“ (%(date)s)."
 msgstr "Sevkiyat işaretlendi: “%(step)s” (%(date)s)."
 
-#: shipment_status.py:722
+#: shipment_status.py:729
 msgid ""
 "POD е отбелязан без прикачен файл — прикачете сканирания подписан ЧМР/POD"
 " от лентата на пратката, когато го получите."
@@ -4057,24 +4315,24 @@ msgstr ""
 "POD ek dosya olmadan işaretlendi — taranmış imzalı CMR/POD'u aldığınızda "
 "sevkiyat çubuğundan ekleyin."
 
-#: shipment_status.py:725
+#: shipment_status.py:732
 msgid "Пратката има свързана фактура — отбелязана е и като „Фактурирана“ (авто)."
 msgstr "Sevkiyatın bağlı faturası var — “Faturalandı” olarak da işaretlendi (oto)."
 
-#: shipment_status.py:727
+#: shipment_status.py:734
 #, python-format
 msgid "Етапът „%(step)s“ е отменен."
 msgstr "“%(step)s” aşaması geri alındı."
 
-#: shipment_status.py:743 templates/_shipment_status_bar.html:88
+#: shipment_status.py:750 templates/_shipment_status_bar.html:88
 msgid "Разход за превоз, EUR"
 msgstr "Taşıma maliyeti, EUR"
 
-#: shipment_status.py:744 templates/_shipment_status_bar.html:91
+#: shipment_status.py:751 templates/_shipment_status_bar.html:91
 msgid "Други разходи, EUR"
 msgstr "Diğer maliyetler, EUR"
 
-#: shipment_status.py:753
+#: shipment_status.py:760
 #, python-format
 msgid ""
 "Не е записано — невалидна стойност в: %(fields)s. Въведете число ≥ 0, "
@@ -4083,27 +4341,27 @@ msgstr ""
 "Kaydedilmedi — geçersiz değer: %(fields)s. ≥ 0 bir sayı girin, örn. 1 "
 "250,50."
 
-#: shipment_status.py:770
+#: shipment_status.py:777
 msgid "Данните на пратката са запазени."
 msgstr "Sevkiyat verileri kaydedildi."
 
-#: shipment_status.py:787
+#: shipment_status.py:794
 msgid "Файлът е отбелязан като POD."
 msgstr "Dosya POD olarak işaretlendi."
 
-#: shipment_status.py:787
+#: shipment_status.py:794
 msgid "Отметката „POD“ е махната."
 msgstr "POD işareti kaldırıldı."
 
-#: shipment_status.py:819 templates/_macros.html:164
+#: shipment_status.py:826 templates/_macros.html:164
 msgid "Не е избран нито един документ."
 msgstr "Hiçbir belge seçilmedi."
 
-#: shipment_status.py:836
+#: shipment_status.py:843
 msgid "„Повтори пратка“ е завършено."
 msgstr "“Sevkiyatı tekrarla” tamamlandı."
 
-#: shipment_status.py:846
+#: shipment_status.py:853
 #, python-format
 msgid ""
 "Повтори пратка — документ %(n)d от %(total)d. След издаването му "
@@ -4112,26 +4370,26 @@ msgstr ""
 "Sevkiyatı tekrarla — belge %(n)d / %(total)d. Düzenledikten sonra yeni "
 "belgenin çubuğundan devam edin."
 
-#: shipment_status.py:848
+#: shipment_status.py:855
 #, python-format
 msgid "Повтори пратка — последен документ (%(n)d от %(total)d)."
 msgstr "Sevkiyatı tekrarla — son belge (%(n)d / %(total)d)."
 
-#: shipment_status.py:856
+#: shipment_status.py:863
 msgid "„Повтори пратка“ е прекратено."
 msgstr "“Sevkiyatı tekrarla” durduruldu."
 
-#: shipment_status.py:914 templates/_customs.html:47
+#: shipment_status.py:921 templates/_customs.html:47
 #: templates/_shipment_status_bar.html:31
-#: templates/_shipment_status_bar.html:34 templates/base.html:315
+#: templates/_shipment_status_bar.html:34 templates/base.html:329
 msgid "авто"
 msgstr "otomatik"
 
-#: shipment_status.py:915
+#: shipment_status.py:922
 msgid "Предложено по последния документ за този клиент — можете да го промените."
 msgstr "Bu müşterinin son belgesinden önerildi — değiştirebilirsiniz."
 
-#: shipment_status.py:917
+#: shipment_status.py:924
 #, python-brace-format
 msgid ""
 "Попълнени са {count} празни полета по {source} за този клиент (означени "
@@ -4140,18 +4398,43 @@ msgstr ""
 "Bu müşteri için {source} belgesinden {count} boş alan dolduruldu (“oto” "
 "işaretli) — kontrol edin."
 
-#: shipment_status.py:919
+#: shipment_status.py:926
 msgid "Махни предложенията"
 msgstr "Önerileri kaldır"
 
-#: shipment_status.py:920
+#: shipment_status.py:927
 #, python-format
 msgid "%(title)s № %(number)s от %(date)s"
 msgstr "%(title)s No. %(number)s, %(date)s"
 
-#: shipment_status.py:934
+#: shipment_status.py:941
 msgid "Настройката за разхода и маржа на пратките е запазена."
 msgstr "Sevkiyat maliyeti ve marjı ayarı kaydedildi."
+
+#: templates/base.html:126 ui_modern.py:26
+msgid "Управление"
+msgstr "Yönetim"
+
+#: templates/base.html:139 ui_modern.py:27
+msgid "Администрация"
+msgstr "Yönetim (Admin)"
+
+#: templates/base.html:156 templates/my_settings.html:2
+#: templates/my_settings.html:8 ui_modern.py:28
+msgid "Настройки"
+msgstr "Ayarlar"
+
+#: ui_modern.py:72
+msgid "Доставени пратки чакат POD"
+msgstr "POD bekleyen teslim edilmiş sevkiyatlar"
+
+#: ui_modern.py:75
+msgid "Доставени, но нефактурирани пратки"
+msgstr "Teslim edilmiş ancak faturalanmamış sevkiyatlar"
+
+#: ui_modern.py:96
+msgid "Непозната тема."
+msgstr "Bilinmeyen tema."
 
 #: updater.py:231
 msgid ""
@@ -4435,7 +4718,8 @@ msgid "Търси по наименование или адрес…"
 msgstr "Ada veya adrese göre ara…"
 
 #: templates/_book_client_links.html:37 templates/_book_entry_links.html:24
-#: templates/documents.html:58 templates/invoices.html:40
+#: templates/documents.html:58 templates/fleet.html:43
+#: templates/invoices.html:40 templates/orders_overview.html:33
 #: templates/search.html:16
 msgid "Търси"
 msgstr "Ara"
@@ -4486,7 +4770,7 @@ msgstr "Firma, şehir, sicil veya KDV numarası…"
 msgid "Клиенти по търсенето:"
 msgstr "Aramaya uyan müşteriler:"
 
-#: templates/_book_entry_links.html:42 templates/base.html:339
+#: templates/_book_entry_links.html:42 templates/base.html:353
 #: templates/clients.html:76
 msgid "Няма намерени клиенти по това търсене."
 msgstr "Bu aramayla eşleşen müşteri yok."
@@ -4564,7 +4848,7 @@ msgstr "Yük tek bir 13,6 m dorseye sığmıyor."
 msgid "Въведете брой и размери (или вид палет), за да се изчисли."
 msgstr "Hesaplamak için adet ve ölçüleri (veya palet tipini) girin."
 
-#: templates/_customs.html:52 templates/base.html:329
+#: templates/_customs.html:52 templates/base.html:343
 #: templates/load_plan.html:22 templates/load_plan.html:31
 msgid "Премахни реда"
 msgstr "Satırı kaldır"
@@ -4605,11 +4889,11 @@ msgstr "Kat"
 #: templates/admin_users.html:49 templates/carriers.html:30
 #: templates/client_form.html:123 templates/clients.html:42
 #: templates/dashboard.html:169 templates/dashboard.html:187
-#: templates/documents.html:109 templates/invoice_clients.html:44
-#: templates/invoices.html:95 templates/load_plan.html:55
-#: templates/materials.html:123 templates/my_settings.html:285
-#: templates/pallet_bulk_result.html:36 templates/pallet_party.html:32
-#: templates/scan_choose.html:11
+#: templates/dashboard_modern.html:298 templates/documents.html:109
+#: templates/invoice_clients.html:44 templates/invoices.html:95
+#: templates/load_plan.html:55 templates/materials.html:123
+#: templates/my_settings.html:325 templates/pallet_bulk_result.html:36
+#: templates/pallet_party.html:32 templates/scan_choose.html:11
 msgid "Действия"
 msgstr "İşlemler"
 
@@ -4716,7 +5000,7 @@ msgid "Платимо тегло"
 msgstr "Ücretlendirilebilir ağırlık"
 
 #: templates/_customs.html:154 templates/_pallet_net.html:13
-#: templates/_shipment_status_bar.html:80 templates/base.html:360
+#: templates/_shipment_status_bar.html:80 templates/base.html:374
 #: templates/load_plan.html:138 templates/load_plan.html:144
 #: templates/load_plan.html:164 templates/load_plan.html:167
 #: templates/load_plan.html:175 templates/load_plan.html:183
@@ -4735,7 +5019,7 @@ msgstr "Verileri indir (eFTI JSON)"
 msgid "Изтегли данни (eFTI XML)"
 msgstr "Verileri indir (eFTI XML)"
 
-#: templates/_customs.html:181 templates/base.html:104
+#: templates/_customs.html:181 templates/base.html:115
 msgid "Митници и износ"
 msgstr "Gümrük ve ihracat"
 
@@ -4745,7 +5029,7 @@ msgid "Калкулатор LDM"
 msgstr "LDM hesaplayıcı"
 
 #: templates/_customs.html:182 templates/_macros.html:107
-#: templates/base.html:106 templates/load_plan.html:2
+#: templates/_topbar.html:31 templates/base.html:117 templates/load_plan.html:2
 #: templates/load_plan.html:26
 msgid "Подредба в камиона"
 msgstr "Kamyon yükleme planı"
@@ -4946,7 +5230,7 @@ msgid "Предварителен преглед (без запис)"
 msgstr "Önizleme (kaydetmeden)"
 
 #: templates/_invoice_macros.html:249 templates/_macros.html:189
-#: templates/_parties.html:109 templates/base.html:237
+#: templates/_parties.html:109 templates/base.html:251
 #: templates/carrier_form.html:64 templates/change_password.html:20
 #: templates/client_delete_confirm.html:15 templates/client_form.html:107
 #: templates/cmr_form.html:176 templates/dualuse_form.html:107
@@ -5091,8 +5375,8 @@ msgstr "Arama başarısız oldu — bağlantıyı kontrol edip tekrar deneyin."
 msgid "Печат на цялата пратка"
 msgstr "Tüm sevkiyatı yazdır"
 
-#: templates/_macros.html:170 templates/base.html:39 templates/base.html:233
-#: templates/base.html:246 templates/pallet_bulk_review.html:28
+#: templates/_macros.html:170 templates/base.html:46 templates/base.html:247
+#: templates/base.html:260 templates/pallet_bulk_review.html:28
 #: templates/pallet_form.html:19
 msgid "Затвори"
 msgstr "Kapat"
@@ -5349,7 +5633,7 @@ msgstr ""
 "elle düzeltmeyle kaydedilir."
 
 #: templates/_parties.html:62 templates/_parties.html:121
-#: templates/base.html:119 templates/pallet_accounts.html:5
+#: templates/base.html:132 templates/pallet_accounts.html:5
 #: templates/pallet_accounts.html:7
 msgid "Палетни сметки"
 msgstr "Palet hesapları"
@@ -5485,14 +5769,17 @@ msgid "Условия в поръчката за превоз"
 msgstr "Taşıma siparişi koşulları"
 
 #: templates/_shipment_dashboard_tile.html:5
+#: templates/dashboard_modern.html:253
 msgid "Пратки: чакат POD / фактура"
 msgstr "Sevkiyatlar: POD / fatura bekleniyor"
 
 #: templates/_shipment_dashboard_tile.html:8
+#: templates/dashboard_modern.html:256
 msgid "Доставени, чакат POD"
 msgstr "Teslim edildi, POD bekleniyor"
 
 #: templates/_shipment_dashboard_tile.html:10
+#: templates/dashboard_modern.html:258
 msgid "Доставени, но нефактурирани"
 msgstr "Teslim edildi, faturalanmadı"
 
@@ -5675,6 +5962,106 @@ msgstr "Bu sevkiyatın belgelerinin yeni taslakları — yeni numara ve tarihler
 msgid "Повтори пратка"
 msgstr "Sevkiyatı tekrarla"
 
+#: templates/_topbar.html:6
+msgid "Път"
+msgstr "Yol"
+
+#: templates/_topbar.html:7 templates/base.html:102 templates/dashboard.html:2
+#: templates/dashboard_modern.html:6
+msgid "Табло"
+msgstr "Panel"
+
+#: templates/_topbar.html:19
+msgid "Нов"
+msgstr "Yeni"
+
+#: templates/_topbar.html:21
+msgid "Бързи действия"
+msgstr "Hızlı işlemler"
+
+#: templates/_topbar.html:22 templates/base.html:105 templates/cmr_form.html:6
+#: templates/dashboard.html:89 templates/dashboard_modern.html:103
+#: templates/dashboard_modern.html:213
+msgid "Ново ЧМР"
+msgstr "Yeni CMR"
+
+#: templates/_topbar.html:25 templates/base.html:108
+#: templates/dashboard.html:95 templates/dashboard_modern.html:216
+msgid "Товарителница"
+msgstr "Taşıma Senedi"
+
+#: templates/_topbar.html:36 templates/_topbar.html:41
+msgid "Известия"
+msgstr "Bildirimler"
+
+#: templates/_topbar.html:39
+msgid "Няма нови известия — всички пратки са обработени."
+msgstr "Yeni bildirim yok — tüm sevkiyatlar işlendi."
+
+#: templates/_topbar.html:40
+msgid "Известията не се заредиха — опитайте пак."
+msgstr "Bildirimler yüklenemedi — lütfen tekrar deneyin."
+
+#: templates/_topbar.html:46
+msgid "Помощ"
+msgstr "Yardım"
+
+#: templates/_topbar.html:48
+msgid "Клавишни комбинации"
+msgstr "Klavye kısayolları"
+
+#: templates/_topbar.html:49 templates/base.html:89 templates/base.html:172
+#: templates/search.html:7 templates/search.html:15
+msgid "Търсене в цялата програма"
+msgstr "Tüm programda ara"
+
+#: templates/_topbar.html:50
+msgid "Търсене (извън поле)"
+msgstr "Arama (alan dışında)"
+
+#: templates/_topbar.html:51
+msgid "Затваряне на меню / диалог"
+msgstr "Menüyü / iletişim kutusunu kapat"
+
+#: templates/_topbar.html:53
+msgid "Разширено търсене"
+msgstr "Gelişmiş arama"
+
+#: templates/_topbar.html:54
+msgid "Версия и обновления"
+msgstr "Sürüm ve güncellemeler"
+
+#: templates/_topbar.html:61
+msgid "Профил"
+msgstr "Profil"
+
+#: templates/_topbar.html:67 templates/admin_users.html:30
+#: templates/admin_users.html:54 templates/base.html:154
+msgid "Администратор"
+msgstr "Yönetici"
+
+#: templates/_topbar.html:67 templates/admin_users.html:29
+#: templates/admin_users.html:54 templates/base.html:154
+msgid "Служител"
+msgstr "Çalışan"
+
+#: templates/_topbar.html:70
+msgid "Моите настройки"
+msgstr "Ayarlarım"
+
+#: templates/_topbar.html:71
+msgid "Външен вид и тема"
+msgstr "Görünüm ve tema"
+
+#: templates/_topbar.html:72 templates/my_settings.html:17
+#: templates/my_settings.html:107
+msgid "Системни настройки"
+msgstr "Sistem ayarları"
+
+#: templates/_topbar.html:76 templates/base.html:163
+msgid "Изход"
+msgstr "Çıkış"
+
 #: templates/admin_audit.html:3 templates/admin_audit.html:6
 #: templates/admin_users.html:7
 msgid "Одитен дневник"
@@ -5691,13 +6078,9 @@ msgstr ""
 
 #: templates/admin_audit.html:12 templates/admin_audit.html:38
 #: templates/admin_users.html:49 templates/finance_settings.html:71
+#: templates/my_settings.html:16
 msgid "Потребител"
 msgstr "Kullanıcı"
-
-#: templates/admin_audit.html:14 templates/documents.html:19
-#: templates/documents.html:39 templates/invoices.html:23
-msgid "Всички"
-msgstr "Tümü"
 
 #: templates/admin_audit.html:21
 msgid "Действие (съдържа)"
@@ -5708,7 +6091,8 @@ msgid "Филтрирай"
 msgstr "Filtrele"
 
 #: templates/admin_audit.html:26 templates/documents.html:62
-#: templates/invoices.html:44 templates/reports.html:44
+#: templates/fleet.html:44 templates/invoices.html:44
+#: templates/orders_overview.html:34 templates/reports.html:44
 msgid "Изчисти"
 msgstr "Temizle"
 
@@ -5738,7 +6122,7 @@ msgid "Няма записи."
 msgstr "Kayıt yok."
 
 #: templates/admin_users.html:2 templates/admin_users.html:4
-#: templates/base.html:127
+#: templates/base.html:140
 msgid "Админ панел"
 msgstr "Yönetici paneli"
 
@@ -5768,16 +6152,6 @@ msgstr "Parola *"
 msgid "Роля"
 msgstr "Rol"
 
-#: templates/admin_users.html:29 templates/admin_users.html:54
-#: templates/base.html:141
-msgid "Служител"
-msgstr "Çalışan"
-
-#: templates/admin_users.html:30 templates/admin_users.html:54
-#: templates/base.html:141
-msgid "Администратор"
-msgstr "Yönetici"
-
 #: templates/admin_users.html:35
 msgid "Добави служител"
 msgstr "Çalışan ekle"
@@ -5790,7 +6164,7 @@ msgstr "Sistemdeki çalışanlar"
 msgid "Име"
 msgstr "Ad"
 
-#: templates/admin_users.html:49
+#: templates/admin_users.html:49 templates/fleet.html:22
 msgid "Статус"
 msgstr "Durum"
 
@@ -5833,118 +6207,101 @@ msgstr "Bu çalışan silinsin mi?"
 msgid "Изтрий"
 msgstr "Sil"
 
-#: templates/base.html:55
+#: templates/base.html:62
 msgid "Към съдържанието"
 msgstr "İçeriğe geç"
 
-#: templates/base.html:65
+#: templates/base.html:72
+msgid "Свий менюто"
+msgstr "Menüyü daralt"
+
+#: templates/base.html:72
+msgid "Свий / разгъни менюто"
+msgstr "Menüyü daralt / genişlet"
+
+#: templates/base.html:74
 msgid "Сканирайте баркод от всяка страница"
 msgstr "Her sayfadaki barkodu tarayın"
 
-#: templates/base.html:68
+#: templates/base.html:77
 msgid "Сканирай баркод…"
 msgstr "Barkod tara…"
 
-#: templates/base.html:73 templates/base.html:350 templates/search.html:23
+#: templates/base.html:83 templates/base.html:364 templates/search.html:23
 msgid "Няма намерени резултати."
 msgstr "Sonuç bulunamadı."
 
-#: templates/base.html:73 templates/base.html:78 templates/base.html:343
+#: templates/base.html:83 templates/base.html:88 templates/base.html:357
 msgid "Търсене…"
 msgstr "Aranıyor…"
 
-#: templates/base.html:74 templates/search.html:35
+#: templates/base.html:84 templates/search.html:35
 msgid "Намерено в:"
 msgstr "Bulunduğu yer:"
 
-#: templates/base.html:74 templates/search.html:36
+#: templates/base.html:84 templates/search.html:36
 msgid "ред"
 msgstr "satır"
 
-#: templates/base.html:75 templates/search.html:43
+#: templates/base.html:85 templates/search.html:43
 msgid "Виж всички в раздела"
 msgstr "Bölümde tümünü gör"
 
-#: templates/base.html:75
+#: templates/base.html:85
 #, python-brace-format
 msgid "Всички резултати за „{q}“ (Enter)"
 msgstr "\"{q}\" için tüm sonuçlar (Enter)"
 
-#: templates/base.html:76
+#: templates/base.html:86
 msgid "Търсенето не успя — опитайте пак."
 msgstr "Arama başarısız — tekrar deneyin."
 
-#: templates/base.html:79 templates/base.html:158 templates/search.html:7
-#: templates/search.html:15
-msgid "Търсене в цялата програма"
-msgstr "Tüm programda ara"
-
-#: templates/base.html:83
+#: templates/base.html:94
 msgid "Сканирай с камера"
 msgstr "Kamera ile tara"
 
-#: templates/base.html:91 templates/dashboard.html:2
-msgid "Табло"
-msgstr "Panel"
-
-#: templates/base.html:94 templates/cmr_form.html:6 templates/dashboard.html:89
-msgid "Ново ЧМР"
-msgstr "Yeni CMR"
-
-#: templates/base.html:97 templates/dashboard.html:95
-msgid "Товарителница"
-msgstr "Taşıma Senedi"
-
-#: templates/base.html:100
+#: templates/base.html:111 templates/dashboard_modern.html:104
 msgid "Всички документи"
 msgstr "Tüm belgeler"
 
-#: templates/base.html:102 templates/reports.html:2 templates/reports.html:6
+#: templates/base.html:113 templates/reports.html:2 templates/reports.html:6
 #: templates/reports.html:69
 msgid "Справки"
 msgstr "Raporlar"
 
-#: templates/base.html:112 templates/invoice_clients.html:10
+#: templates/base.html:123 templates/invoice_clients.html:10
 #: templates/invoices.html:3 templates/invoices.html:5
 msgid "Издадени фактури"
 msgstr "Düzenlenen faturalar"
 
-#: templates/base.html:115
-msgid "Управление"
-msgstr "Yönetim"
+#: templates/base.html:130 templates/fleet.html:5 templates/fleet.html:9
+msgid "Автопарк"
+msgstr "Filo"
 
-#: templates/base.html:122 templates/settings.html:2 templates/settings.html:4
+#: templates/base.html:131 templates/orders_overview.html:7
+#: templates/orders_overview.html:11
+msgid "Поръчки"
+msgstr "Siparişler"
+
+#: templates/base.html:135 templates/settings.html:2 templates/settings.html:4
 msgid "Фирма изпращач"
 msgstr "Gönderici firma"
 
-#: templates/base.html:126
-msgid "Администрация"
-msgstr "Yönetim (Admin)"
-
-#: templates/base.html:129 templates/my_settings.html:2
+#: templates/base.html:142 templates/my_settings.html:2
 #: templates/my_settings.html:5
 msgid "Система"
 msgstr "Sistem"
 
-#: templates/base.html:134 templates/base.html:135 templates/login.html:168
+#: templates/base.html:147 templates/base.html:148 templates/login.html:168
 #: templates/login.html:169
 msgid "Създател на програмата"
 msgstr "Programın yaratıcısı"
 
-#: templates/base.html:143 templates/my_settings.html:2
-#: templates/my_settings.html:8
-msgid "Настройки"
-msgstr "Ayarlar"
-
-#: templates/base.html:150
-msgid "Изход"
-msgstr "Çıkış"
-
-#: templates/base.html:159
+#: templates/base.html:173
 msgid "Меню"
 msgstr "Menü"
 
-#: templates/base.html:184
+#: templates/base.html:198
 msgid ""
 "Отдалеченият достъп е ВКЛЮЧЕН — програмата в момента е достъпна от целия "
 "интернет през публичен адрес."
@@ -5952,11 +6309,11 @@ msgstr ""
 "Uzaktan erişim AÇIK — program şu anda genel bir adres üzerinden tüm "
 "internetten erişilebilir durumda."
 
-#: templates/base.html:185
+#: templates/base.html:199
 msgid "Управление в Настройки"
 msgstr "Ayarlar'dan yönetin"
 
-#: templates/base.html:197
+#: templates/base.html:211
 #, python-format
 msgid ""
 "Насрочено е възстановяване на базата данни от архив (заявено на "
@@ -5971,69 +6328,69 @@ msgstr ""
 "Geri yükleme tamamlanana veya iptal edilene kadar yeni belge "
 "düzenlemeyin."
 
-#: templates/base.html:198
+#: templates/base.html:212
 msgid "Управление в „Система“"
 msgstr "“Sistem” bölümünden yönet"
 
-#: templates/base.html:232
+#: templates/base.html:246
 msgid "Потвърждение"
 msgstr "Onay"
 
-#: templates/base.html:238
+#: templates/base.html:252
 msgid "Потвърди"
 msgstr "Onayla"
 
-#: templates/base.html:245
+#: templates/base.html:259
 msgid "Сканиране с камера"
 msgstr "Kamera ile tarama"
 
-#: templates/base.html:316
+#: templates/base.html:330
 msgid "Попълнено автоматично от сбора на редовете — можете да го промените."
 msgstr "Satırların toplamından otomatik dolduruldu — değiştirebilirsiniz."
 
-#: templates/base.html:317
+#: templates/base.html:331
 #, python-brace-format
 msgid "Приложено към всички карти ({count} полета)."
 msgstr "Tüm kartlara uygulandı ({count} alan)."
 
-#: templates/base.html:318
+#: templates/base.html:332
 msgid "Попълнете поне едно от полетата отляво."
 msgstr "Soldaki alanlardan en az birini doldurun."
 
-#: templates/base.html:319
+#: templates/base.html:333
 msgid "Стойността не може да е отрицателна."
 msgstr "Değer negatif olamaz."
 
-#: templates/base.html:320
+#: templates/base.html:334
 msgid "Изчислено от справочника материали (количество × нето тегло) — проверете."
 msgstr ""
 "Malzeme listesinden hesaplandı (miktar × net ağırlık) — lütfen kontrol "
 "edin."
 
-#: templates/base.html:321
+#: templates/base.html:335
 msgid "Нето = бруто − тара на палета (Настройки) — проверете."
 msgstr "Net = brüt − palet darası (Ayarlar) — kontrol edin."
 
-#: templates/base.html:322
+#: templates/base.html:336
 msgid "Нето теглото е от палетната карта."
 msgstr "Net ağırlık palet kartından alındı."
 
-#: templates/base.html:323
+#: templates/base.html:337
 #, python-brace-format
 msgid "Заредени {count} реда от палетни карти № {number}"
 msgstr "{number} numaralı palet kartlarından {count} satır yüklendi"
 
-#: templates/base.html:324
+#: templates/base.html:338
 #, python-brace-format
 msgid "Добавени {count} реда от палетни карти: {list}."
 msgstr "Palet kartlarından {count} satır eklendi: {list}."
 
-#: templates/base.html:325
+#: templates/base.html:339
 #, python-brace-format
 msgid "Добавен {count} ред от палетна карта: {list}."
 msgstr "Palet kartından {count} satır eklendi: {list}."
 
-#: templates/base.html:326
+#: templates/base.html:340
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат обем — въведете "
@@ -6042,46 +6399,46 @@ msgstr ""
 "Otomatik hesaplanmadı: {rows} numaralı satır(lar)ın hacmi yok — boyutları"
 " (U×G×Y) veya hacmi girin."
 
-#: templates/base.html:327
+#: templates/base.html:341
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат стойност в тази "
 "колона."
 msgstr "Otomatik hesaplanmadı: {rows} numaralı satır(lar)da bu sütunda değer yok."
 
-#: templates/base.html:328
+#: templates/base.html:342
 #, python-brace-format
 msgid "Вече са в листа и са пропуснати: {list}."
 msgstr "Zaten listede, atlandı: {list}."
 
-#: templates/base.html:330
+#: templates/base.html:344
 #, python-brace-format
 msgid "Сбор от редовете: {sum}"
 msgstr "Satırların toplamı: {sum}"
 
-#: templates/base.html:331
+#: templates/base.html:345
 msgid "Кликнете, за да попълните полето с тази стойност."
 msgstr "Bu değerle alanı doldurmak için tıklayın."
 
-#: templates/base.html:332
+#: templates/base.html:346
 #, python-brace-format
 msgid "Карта {n} / Card {n}"
 msgstr "Kart {n}"
 
-#: templates/base.html:334 templates/cmr_form.html:75
+#: templates/base.html:348 templates/cmr_form.html:75
 msgid "— избери пункт за разтоварване (по клиента получател) —"
 msgstr "— boşaltma noktası seç (alıcı müşteriye göre) —"
 
-#: templates/base.html:335
+#: templates/base.html:349
 #, python-brace-format
 msgid "Централен адрес — {addr}"
 msgstr "Merkez adresi — {addr}"
 
-#: templates/base.html:336
+#: templates/base.html:350
 msgid "Търсене на клиент (фирма, град, ЕИК)…"
 msgstr "Müşteri ara (firma, şehir, vergi/sicil no)…"
 
-#: templates/base.html:337
+#: templates/base.html:351
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} клиента — напишете няколко букви, "
@@ -6090,22 +6447,22 @@ msgstr ""
 "Toplam {total} müşteriden ilk {shown} tanesi gösteriliyor — geri "
 "kalanları bulmak için birkaç harf yazın."
 
-#: templates/base.html:338
+#: templates/base.html:352
 #, python-brace-format
 msgid "Показани са всички {total} клиента — филтрирайте по въведеното."
 msgstr "Tüm {total} müşteri gösteriliyor — yazdığınıza göre filtreleyin."
 
-#: templates/base.html:340
+#: templates/base.html:354
 #, python-brace-format
 msgid "Показани са първите {count} съвпадения — уточнете търсенето."
 msgstr "İlk {count} eşleşme gösteriliyor — aramayı daraltın."
 
-#: templates/base.html:341
+#: templates/base.html:355
 #, python-brace-format
 msgid "Намерени: {count}"
 msgstr "Bulunan: {count}"
 
-#: templates/base.html:342
+#: templates/base.html:356
 msgid ""
 "Търсенето не успя (бавна или прекъсната връзка) — опитайте пак или "
 "изберете от показаните клиенти."
@@ -6113,25 +6470,25 @@ msgstr ""
 "Arama başarısız oldu (yavaş veya kesilen bağlantı) — tekrar deneyin ya da"
 " gösterilen müşterilerden birini seçin."
 
-#: templates/base.html:344
+#: templates/base.html:358
 msgid "Зареждане…"
 msgstr "Yükleniyor…"
 
-#: templates/base.html:345
+#: templates/base.html:359
 #, python-brace-format
 msgid "Намерени {count} резултата."
 msgstr "{count} sonuç bulundu."
 
-#: templates/base.html:346
+#: templates/base.html:360
 #, python-brace-format
 msgid "Намерен {count} резултат."
 msgstr "{count} sonuç bulundu."
 
-#: templates/base.html:347
+#: templates/base.html:361
 msgid "Търсене в адресната книга за фактури…"
 msgstr "Fatura adres defterinde ara…"
 
-#: templates/base.html:348
+#: templates/base.html:362
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} записа — напишете няколко букви, "
@@ -6140,28 +6497,28 @@ msgstr ""
 "{total} kayıttan ilk {shown} tanesi gösteriliyor — geri kalanları bulmak "
 "için birkaç harf yazın."
 
-#: templates/base.html:349 templates/invoice_clients.html:74
+#: templates/base.html:363 templates/invoice_clients.html:74
 msgid "Няма намерени записи по това търсене."
 msgstr "Bu aramaya uygun kayıt bulunamadı."
 
-#: templates/base.html:351
+#: templates/base.html:365
 msgid "Резултатите са обновени."
 msgstr "Sonuçlar güncellendi."
 
-#: templates/base.html:352
+#: templates/base.html:366
 #, python-brace-format
 msgid "Добавен ред от палетна карта № {number}."
 msgstr "{number} numaralı palet kartından bir satır eklendi."
 
-#: templates/base.html:353
+#: templates/base.html:367
 msgid "Грешка."
 msgstr "Hata."
 
-#: templates/base.html:354
+#: templates/base.html:368
 msgid "Грешка при заявката."
 msgstr "İstek hatası."
 
-#: templates/base.html:355
+#: templates/base.html:369
 msgid ""
 "Проверката в справочника материали не бе успешна (мрежова грешка или "
 "изтекла сесия) — попълнете стойността ръчно."
@@ -6169,23 +6526,23 @@ msgstr ""
 "Malzeme kataloğunda sorgulama başarısız oldu (ağ hatası veya süresi "
 "dolmuş oturum) — değeri elle girin."
 
-#: templates/base.html:357
+#: templates/base.html:371
 msgid "Общо количество"
 msgstr "Toplam miktar"
 
-#: templates/base.html:358
+#: templates/base.html:372
 msgid "Обща стойност"
 msgstr "Toplam tutar"
 
-#: templates/base.html:359
+#: templates/base.html:373
 msgid "Общо нето тегло"
 msgstr "Toplam net ağırlık"
 
-#: templates/base.html:361
+#: templates/base.html:375
 msgid "(редове без поръчка №)"
 msgstr "(sipariş No. olmayan satırlar)"
 
-#: templates/base.html:362
+#: templates/base.html:376
 #, python-brace-format
 msgid ""
 "Източникът съдържа {count} различни поръчки — една фактура се издава за "
@@ -6196,21 +6553,21 @@ msgstr ""
 "düzenlenir. Buraya hangisinin yükleneceğini seçin; diğerleri için ayrı "
 "faturalar düzenleyin:"
 
-#: templates/base.html:363
+#: templates/base.html:377
 #, python-brace-format
 msgid "{count} реда"
 msgstr "{count} satır"
 
-#: templates/base.html:364
+#: templates/base.html:378
 #, python-brace-format
 msgid "{count} ред"
 msgstr "{count} satır"
 
-#: templates/base.html:365
+#: templates/base.html:379
 msgid "Зареди тази поръчка"
 msgstr "Bu siparişi yükle"
 
-#: templates/base.html:366
+#: templates/base.html:380
 #, python-brace-format
 msgid ""
 "Тегло/описание от справочника е намерено за {matched} от тях — останалите"
@@ -6219,41 +6576,41 @@ msgstr ""
 "Bunlardan {matched} tanesi için katalogda ağırlık/açıklama bulundu — geri"
 " kalanları elle girin."
 
-#: templates/base.html:367
+#: templates/base.html:381
 #, python-brace-format
 msgid "ОСТАВАТ ЗА ОТДЕЛНИ ФАКТУРИ: {list}."
 msgstr "AYRI FATURALAR İÇİN KALANLAR: {list}."
 
-#: templates/base.html:368
+#: templates/base.html:382
 #, python-brace-format
 msgid "Заредени {count} реда от палетна карта № {number}"
 msgstr "{number} numaralı palet kartından {count} satır yüklendi"
 
-#: templates/base.html:369
+#: templates/base.html:383
 #, python-brace-format
 msgid "Зареден {count} ред от палетна карта № {number}"
 msgstr "{number} numaralı palet kartından {count} satır yüklendi"
 
-#: templates/base.html:370
+#: templates/base.html:384
 #, python-brace-format
 msgid "за поръчка {po}"
 msgstr "{po} siparişi için"
 
-#: templates/base.html:371
+#: templates/base.html:385
 #, python-brace-format
 msgid "Заредени {count} реда от „{filename}“"
 msgstr "„{filename}“ dosyasından {count} satır yüklendi"
 
-#: templates/base.html:372
+#: templates/base.html:386
 #, python-brace-format
 msgid "Зареден {count} ред от „{filename}“"
 msgstr "“{filename}” dosyasından {count} satır yüklendi"
 
-#: templates/base.html:373
+#: templates/base.html:387
 msgid "Първо изберете .xlsx файл."
 msgstr "Önce bir .xlsx dosyası seçin."
 
-#: templates/base.html:374
+#: templates/base.html:388
 #, python-brace-format
 msgid ""
 "Програмата ще се рестартира автоматично след {seconds} сек. поради "
@@ -6262,7 +6619,7 @@ msgstr ""
 "Program bir güncelleme nedeniyle {seconds} sn. içinde otomatik olarak "
 "yeniden başlatılacak — mevcut çalışmanızı kaydedin."
 
-#: templates/base.html:375
+#: templates/base.html:389
 msgid ""
 "Камерата изисква сигурна връзка (https://). Ако сканирате от телефон "
 "извън офиса, използвайте отдалечения адрес от „⚙ Настройки“ (само за "
@@ -6272,11 +6629,11 @@ msgstr ""
 "telefondan tarama yapıyorsanız „⚙ Ayarlar“ bölümündeki uzak adresi "
 "kullanın (yalnızca yöneticiler)."
 
-#: templates/base.html:376
+#: templates/base.html:390
 msgid "Този браузър не поддържа достъп до камера."
 msgstr "Bu tarayıcı kamera erişimini desteklemiyor."
 
-#: templates/base.html:377
+#: templates/base.html:391
 msgid ""
 "Този браузър не поддържа вградено разпознаване на баркод (напр. Safari на"
 " по-стар iPhone). Използвайте физически скенер или полето за въвеждане."
@@ -6284,12 +6641,12 @@ msgstr ""
 "Bu tarayıcı yerleşik barkod tanımayı desteklemiyor (ör. eski bir "
 "iPhone'daki Safari). Fiziksel bir tarayıcı veya giriş alanını kullanın."
 
-#: templates/base.html:378
+#: templates/base.html:392
 #, python-brace-format
 msgid "Достъпът до камерата е отказан или неуспешен: {error}"
 msgstr "Kamera erişimi reddedildi veya başarısız oldu: {error}"
 
-#: templates/base.html:379
+#: templates/base.html:393
 msgid ""
 "Още не откривам код — доближете телефона на 10–20 см от кода, задръжте "
 "неподвижно и се уверете, че е добре осветен."
@@ -6297,16 +6654,16 @@ msgstr ""
 "Kod hâlâ algılanmıyor — telefonu koda 10–20 cm yaklaştırın, sabit tutun "
 "ve iyi aydınlatıldığından emin olun."
 
-#: templates/base.html:380
+#: templates/base.html:394
 msgid "Сканираният код не е баркод на документ от тази програма."
 msgstr "Taranan kod bu programa ait bir belge barkodu değil."
 
-#: templates/base.html:381
+#: templates/base.html:395
 #, python-brace-format
 msgid "Издай {n} палетни карти (запазват се автоматично)"
 msgstr "{n} palet kartı düzenle (otomatik kaydedilir)"
 
-#: templates/base.html:382
+#: templates/base.html:396
 #, python-brace-format
 msgid ""
 "Палетна карта № {number} вече е добавена в този лист — не е добавена "
@@ -6315,7 +6672,7 @@ msgstr ""
 "{number} No.'lu palet kartı bu listeye zaten eklendi — ikinci kez "
 "eklenmedi."
 
-#: templates/base.html:383
+#: templates/base.html:397
 msgid "Добави въпреки това"
 msgstr "Yine de ekle"
 
@@ -6360,7 +6717,7 @@ msgstr "Kimlik kartı / ehliyet"
 msgid "Запази превозвача"
 msgstr "Taşıyıcıyı kaydet"
 
-#: templates/carriers.html:6
+#: templates/carriers.html:6 templates/fleet.html:13
 msgid "Регистър на превозвачите"
 msgstr "Taşıyıcı kaydı"
 
@@ -6407,8 +6764,8 @@ msgstr ""
 "“%(name)s” taşıyıcısı kayıttan silinsin mi? Düzenlenmiş CMR'ler ve palet "
 "hesabı değişmez."
 
-#: templates/carriers.html:58 templates/clients.html:77
-#: templates/invoice_clients.html:75
+#: templates/carriers.html:58 templates/clients.html:77 templates/fleet.html:97
+#: templates/invoice_clients.html:75 templates/orders_overview.html:100
 msgid "Покажи всички"
 msgstr "Tümünü göster"
 
@@ -6421,7 +6778,7 @@ msgstr ""
 "ile doğrudan kaydedin."
 
 #: templates/change_password.html:2 templates/change_password.html:5
-#: templates/my_settings.html:60
+#: templates/my_settings.html:100
 msgid "Смяна на парола"
 msgstr "Parola değiştirme"
 
@@ -6529,7 +6886,8 @@ msgid "Последни документи на този клиент"
 msgstr "Bu müşterinin son belgeleri"
 
 #: templates/client_form.html:120 templates/dashboard.html:187
-#: templates/dashboard.html:191 templates/documents.html:109
+#: templates/dashboard.html:191 templates/dashboard_modern.html:298
+#: templates/dashboard_modern.html:300 templates/documents.html:109
 #: templates/documents.html:115 templates/scan_choose.html:11
 #: templates/scan_choose.html:15
 msgid "Номер"
@@ -6783,7 +7141,7 @@ msgstr ""
 msgid "Източници"
 msgstr "Kaynaklar"
 
-#: templates/customs_intrastat.html:19
+#: templates/customs_intrastat.html:19 templates/orders_overview.html:53
 msgid "Опаковъчни листове"
 msgstr "Çeki listeleri"
 
@@ -6907,11 +7265,11 @@ msgstr "Belgede \"Menşe ülkesi\" yoksa kullanılır."
 msgid "Запази настройките"
 msgstr "Ayarları kaydet"
 
-#: templates/dashboard.html:4
+#: templates/dashboard.html:4 templates/dashboard_modern.html:99
 msgid "Здравейте,"
 msgstr "Merhaba,"
 
-#: templates/dashboard.html:5
+#: templates/dashboard.html:5 templates/dashboard_modern.html:100
 msgid "Табло на"
 msgstr "Panosu"
 
@@ -6920,11 +7278,11 @@ msgstr "Panosu"
 msgid "%(year)s г."
 msgstr "%(year)s"
 
-#: templates/dashboard.html:9
+#: templates/dashboard.html:9 templates/dashboard_modern.html:111
 msgid "Часовникът на този компютър изостава"
 msgstr "Bu bilgisayarın saati geride"
 
-#: templates/dashboard.html:10
+#: templates/dashboard.html:10 templates/dashboard_modern.html:112
 #, python-format
 msgid ""
 "Местното време е %(local)s, а последният документ в базата е записан в "
@@ -6935,23 +7293,23 @@ msgstr ""
 "tarihinde kaydedildi. Belge düzenlemeden önce bilgisayarın tarih ve "
 "saatini düzeltin — aksi halde numaralar ve tarihler yanlış çıkabilir."
 
-#: templates/dashboard.html:17
+#: templates/dashboard.html:17 templates/dashboard_modern.html:119
 msgid "Последното архивиране е неуспешно"
 msgstr "Son yedekleme başarısız oldu"
 
-#: templates/dashboard.html:20
+#: templates/dashboard.html:20 templates/dashboard_modern.html:122
 msgid "Не е зададена папка за архив"
 msgstr "Yedekleme klasörü ayarlanmadı"
 
-#: templates/dashboard.html:21
+#: templates/dashboard.html:21 templates/dashboard_modern.html:123
 msgid "Без архив данните не могат да бъдат възстановени при повреда на диска."
 msgstr "Yedek olmadan, disk arızalanırsa veriler kurtarılamaz."
 
-#: templates/dashboard.html:23
+#: templates/dashboard.html:23 templates/dashboard_modern.html:125
 msgid "Към системните настройки"
 msgstr "Sistem ayarlarına git"
 
-#: templates/dashboard.html:32
+#: templates/dashboard.html:32 templates/dashboard_modern.html:131
 msgid ""
 "PH Logistics: завършете преминаването към новите имена на файловете — "
 "програмата ще се рестартира (около минута). Данните остават непроменени."
@@ -6959,59 +7317,60 @@ msgstr ""
 "PH Logistics: yeni dosya adlarına geçişi tamamlayın — program yeniden "
 "başlatılacak (yaklaşık bir dakika). Verileriniz değişmeden kalır."
 
-#: templates/dashboard.html:34
+#: templates/dashboard.html:34 templates/dashboard_modern.html:133
 msgid "Предишният опит не успя:"
 msgstr "Önceki deneme başarısız oldu:"
 
-#: templates/dashboard.html:35
+#: templates/dashboard.html:35 templates/dashboard_modern.html:134
 msgid "програмата не се затвори навреме."
 msgstr "program zamanında kapanmadı."
 
-#: templates/dashboard.html:36
+#: templates/dashboard.html:36 templates/dashboard_modern.html:135
 msgid "не можа да се запази копие на програмата."
 msgstr "programın bir kopyası saklanamadı."
 
-#: templates/dashboard.html:37
+#: templates/dashboard.html:37 templates/dashboard_modern.html:136
 msgid "инсталаторът не завърши успешно."
 msgstr "kurulum programı başarıyla tamamlanmadı."
 
-#: templates/dashboard.html:38
+#: templates/dashboard.html:38 templates/dashboard_modern.html:137
 msgid "Програмата продължава да работи от старата папка."
 msgstr "Program eski klasörden çalışmaya devam ediyor."
 
-#: templates/dashboard.html:43
+#: templates/dashboard.html:43 templates/dashboard_modern.html:142
 msgid "Завърши преминаването"
 msgstr "Geçişi tamamla"
 
-#: templates/dashboard.html:51
+#: templates/dashboard.html:51 templates/dashboard_modern.html:150
 msgid "Налична е нова версия"
 msgstr "Yeni bir sürüm mevcut"
 
-#: templates/dashboard.html:51
+#: templates/dashboard.html:51 templates/dashboard_modern.html:150
 msgid "текуща:"
 msgstr "mevcut:"
 
-#: templates/dashboard.html:57
+#: templates/dashboard.html:57 templates/dashboard_modern.html:156
 msgid "Обнови сега — програмата ще се рестартира"
 msgstr "Şimdi güncelle — program yeniden başlatılacak"
 
-#: templates/dashboard.html:60
+#: templates/dashboard.html:60 templates/dashboard_modern.html:159
 msgid "Изтегли PH Logistics v"
 msgstr "PH Logistics indir v"
 
-#: templates/dashboard.html:66
+#: templates/dashboard.html:66 templates/dashboard_modern.html:162
 msgid "За инсталиране се обърнете към администратор."
 msgstr "Kurulum için bir yöneticiye başvurun."
 
-#: templates/dashboard.html:68
+#: templates/dashboard.html:68 templates/dashboard_modern.html:164
 msgid "Какво е новото"
 msgstr "Yenilikler"
 
 #: templates/dashboard.html:74 templates/dashboard.html:79
+#: templates/dashboard_modern.html:203 templates/dashboard_modern.html:207
 msgid "Сканиране на баркод"
 msgstr "Barkod tarama"
 
-#: templates/dashboard.html:75
+#: templates/dashboard.html:75 templates/dashboard_modern.html:204
 msgid ""
 "Сканирайте баркода на документ (или въведете номера му) и той ще се "
 "зареди от базата данни."
@@ -7019,65 +7378,61 @@ msgstr ""
 "Bir belgenin barkodunu tarayın (veya numarasını girin), belge "
 "veritabanından yüklenecektir."
 
-#: templates/dashboard.html:79
+#: templates/dashboard.html:79 templates/dashboard_modern.html:207
 #, python-format
 msgid "напр. %(barcode)s или %(number)s"
 msgstr "ör. %(barcode)s veya %(number)s"
 
-#: templates/dashboard.html:86
+#: templates/dashboard.html:86 templates/dashboard_modern.html:211
 msgid "Бързо издаване"
 msgstr "Hızlı düzenleme"
 
-#: templates/dashboard.html:89
+#: templates/dashboard.html:89 templates/dashboard_modern.html:213
 msgid "Товарителница БГ/EN"
 msgstr "Taşıma Senedi BG/EN"
 
-#: templates/dashboard.html:91
+#: templates/dashboard.html:91 templates/dashboard_modern.html:214
 msgid "Списък на стоките"
 msgstr "Mal listesi"
 
-#: templates/dashboard.html:93
+#: templates/dashboard.html:93 templates/dashboard_modern.html:215
 msgid "С баркод за палет"
 msgstr "Palet barkodu ile"
 
-#: templates/dashboard.html:95
+#: templates/dashboard.html:95 templates/dashboard_modern.html:216
 msgid "Вътрешен превоз, Наредба № 33"
 msgstr "Yurt içi taşıma, 33 Sayılı Yönetmelik"
 
-#: templates/dashboard.html:97
+#: templates/dashboard.html:97 templates/dashboard_modern.html:217
 msgid "Двойна употреба"
 msgstr "Çift kullanım"
 
-#: templates/dashboard.html:97
+#: templates/dashboard.html:97 templates/dashboard_modern.html:217
 msgid "Декларация ЕС 2021/821"
 msgstr "AB Beyanı 2021/821"
 
-#: templates/dashboard.html:99
+#: templates/dashboard.html:99 templates/dashboard_modern.html:218
 msgid "Износ за Италия"
 msgstr "İtalya'ya ihracat"
 
-#: templates/dashboard.html:99
+#: templates/dashboard.html:99 templates/dashboard_modern.html:218
 msgid "Общностен статут"
 msgstr "Topluluk statüsü"
 
-#: templates/dashboard.html:102
+#: templates/dashboard.html:102 templates/dashboard_modern.html:284
 #, python-format
 msgid "Издадени документи за %(year)s г."
 msgstr "%(year)s yılında düzenlenen belgeler"
 
-#: templates/dashboard.html:104
+#: templates/dashboard.html:104 templates/dashboard_modern.html:287
 msgid "ЧМР товарителници"
 msgstr "CMR taşıma senetleri"
 
-#: templates/dashboard.html:105
+#: templates/dashboard.html:105 templates/dashboard_modern.html:287
 msgid "Опаковъчни листи"
 msgstr "Çeki listeleri"
 
-#: templates/dashboard.html:106
-msgid "Палетни карти"
-msgstr "Palet kartları"
-
-#: templates/dashboard.html:107
+#: templates/dashboard.html:107 templates/dashboard_modern.html:287
 msgid "Товарителници (вътр.)"
 msgstr "Taşıma senetleri (yurt içi)"
 
@@ -7127,11 +7482,12 @@ msgstr "Bu ayın en aktif müşterileri"
 msgid "Виж"
 msgstr "Görüntüle"
 
-#: templates/dashboard.html:183
+#: templates/dashboard.html:183 templates/dashboard_modern.html:294
 msgid "Последни документи"
 msgstr "Son belgeler"
 
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 #: templates/pdf_export.html:55 templates/scan_choose.html:11
 #: templates/scan_choose.html:16
@@ -7139,24 +7495,100 @@ msgid "Баркод"
 msgstr "Barkod"
 
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 #: templates/scan_choose.html:11 templates/scan_choose.html:17
 msgid "Получател/Клиент"
 msgstr "Alıcı/Müşteri"
 
 #: templates/dashboard.html:187 templates/dashboard.html:191
+#: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
 msgid "Издаден от"
 msgstr "Düzenleyen"
 
-#: templates/dashboard.html:190 templates/documents.html:114
-#: templates/invoices.html:99 templates/scan_choose.html:19
+#: templates/dashboard.html:190 templates/dashboard_modern.html:299
+#: templates/documents.html:114 templates/invoices.html:99
+#: templates/scan_choose.html:19
 msgid "Преглед"
 msgstr "Görüntüle"
 
-#: templates/dashboard.html:210
+#: templates/dashboard.html:210 templates/dashboard_modern.html:318
 msgid "Все още няма издадени документи. Започнете с бутоните по-горе."
 msgstr "Henüz düzenlenmiş belge yok. Yukarıdaki düğmelerle başlayın."
+
+#: templates/dashboard_modern.html:22
+#, python-format
+msgid "спрямо %(range)s"
+msgstr "%(range)s ile karşılaştırıldığında"
+
+#: templates/dashboard_modern.html:36
+#, python-format
+msgid "последните %(n)s месеца"
+msgstr "son %(n)s ay"
+
+#: templates/dashboard_modern.html:55
+msgid "Стрелките наляво/надясно сменят месеца."
+msgstr "Sol/sağ oklar ayı değiştirir."
+
+#: templates/dashboard_modern.html:82
+msgid "Покажи като таблица"
+msgstr "Tablo olarak göster"
+
+#: templates/dashboard_modern.html:172
+msgid "Пратки сега"
+msgstr "Şu anki sevkiyatlar"
+
+#: templates/dashboard_modern.html:173
+msgid "текущо състояние по етапите на пратките"
+msgstr "sevkiyat aşamasına göre mevcut durum"
+
+#: templates/dashboard_modern.html:178
+msgid ""
+"Етапите на пратките още не са отбелязвани. Показателите се попълват, "
+"когато отбележите „Натоварена“ и „Доставена“ в лентата „Статус на "
+"пратката“ на ЧМР-то."
+msgstr ""
+"Sevkiyat aşamaları henüz işaretlenmedi. Göstergeler, CMR'deki “Sevkiyat "
+"durumu” çubuğunda “Yüklendi” ve “Teslim edildi” işaretlendiğinde dolar."
+
+#: templates/dashboard_modern.html:189
+msgid "За периода"
+msgstr "Dönem için"
+
+#: templates/dashboard_modern.html:191
+msgid "Период на показателите"
+msgstr "Gösterge dönemi"
+
+#: templates/dashboard_modern.html:241
+msgid "срок"
+msgstr "termin"
+
+#: templates/dashboard_modern.html:242
+#, python-format
+msgid "закъснение: %(n)s дни"
+msgstr "%(n)s gün gecikme"
+
+#: templates/dashboard_modern.html:242
+msgid "закъснение: 1 ден"
+msgstr "1 gün gecikme"
+
+#: templates/dashboard_modern.html:246
+#, python-format
+msgid "още %(n)s"
+msgstr "%(n)s tane daha"
+
+#: templates/dashboard_modern.html:248
+msgid "Няма просрочени доставки."
+msgstr "Geciken teslimat yok."
+
+#: templates/dashboard_modern.html:263
+msgid "Най-активни клиенти за периода"
+msgstr "Dönemin en aktif müşterileri"
+
+#: templates/dashboard_modern.html:276
+msgid "Няма документи с клиент за периода."
+msgstr "Dönem için müşterili belge yok."
 
 #: templates/db_path_repair.html:12 templates/db_path_repair.html:34
 msgid "Поправка на пътя до базата данни"
@@ -7174,7 +7606,7 @@ msgstr "Programın yanındaki veritabanını kullanmak için alanı boş bırak�
 msgid "напр."
 msgstr "ör."
 
-#: templates/db_path_repair.html:48 templates/my_settings.html:123
+#: templates/db_path_repair.html:48 templates/my_settings.html:163
 msgid "Да, създай нова празна база на този път (ако файлът още не съществува)"
 msgstr "Evet, bu yolda yeni ve boş bir veritabanı oluştur (dosya henüz yoksa)"
 
@@ -7211,10 +7643,6 @@ msgstr ""
 #: templates/db_unavailable.html:56
 msgid "Поправи пътя до базата"
 msgstr "Veritabanı yolunu düzelt"
-
-#: templates/documents.html:5
-msgid "Издадени документи"
-msgstr "Düzenlenen belgeler"
 
 #: templates/documents.html:6
 msgid "Търсене и преглед на всички издадени документи."
@@ -7302,7 +7730,8 @@ msgstr "Çift kullanımlı mal beyanı düzenleme"
 msgid "По образеца, използван от фирмата — декларация, че стоките по фактура"
 msgstr "Şirket tarafından kullanılan örneğe göre — faturadaki malların"
 
-#: templates/dualuse_form.html:7 templates/my_settings.html:291
+#: templates/dualuse_form.html:7 templates/my_settings.html:331
+#: templates/orders_overview.html:74
 msgid "не"
 msgstr "değil"
 
@@ -7619,7 +8048,7 @@ msgstr ""
 msgid "Сървър"
 msgstr "Sunucu"
 
-#: templates/finance_settings.html:61 templates/my_settings.html:113
+#: templates/finance_settings.html:61 templates/my_settings.html:153
 msgid "Порт"
 msgstr "Port"
 
@@ -7638,6 +8067,70 @@ msgstr "Gönderen (e-posta)"
 #: templates/finance_settings.html:75
 msgid "Таймаут, секунди"
 msgstr "Zaman aşımı, saniye"
+
+#: templates/fleet.html:10
+msgid ""
+"Камионите и ремаркетата от регистъра на превозвачите — статусът идва от "
+"последното ЧМР с този регистрационен номер."
+msgstr ""
+"Taşıyıcı kaydındaki çekiciler ve dorseler — durum, bu plakaya sahip son "
+"CMR'den gelir."
+
+#: templates/fleet.html:19
+msgid "Търси по рег. №, превозвач, шофьор, маршрут или ЧМР…"
+msgstr "Plaka, taşıyıcı, şoför, güzergâh veya CMR ile ara…"
+
+#: templates/fleet.html:56
+msgid ""
+"В регистъра на превозвачите няма камиони и ремаркета. Добавете ги в "
+"картата на превозвача — тогава тук се вижда статусът им по ЧМР."
+msgstr ""
+"Taşıyıcı kaydında çekici veya dorse yok. Bunları taşıyıcı kartına ekleyin"
+" — CMR'ye göre durumları burada görünür."
+
+#: templates/fleet.html:57 templates/transport_order_settings.html:16
+msgid "Към превозвачите"
+msgstr "Taşıyıcılara"
+
+#: templates/fleet.html:62
+msgid "Брой по статус"
+msgstr "Duruma göre sayı"
+
+#: templates/fleet.html:84
+msgid ""
+"Последното ЧМР е без шофьор — единственият шофьор на превозвача в "
+"регистъра."
+msgstr "Son CMR'de şoför yok — taşıyıcının kayıttaki tek şoförü."
+
+#: templates/fleet.html:84
+msgid "от регистъра"
+msgstr "kayıttan"
+
+#: templates/fleet.html:85
+msgid "Последен маршрут"
+msgstr "Son güzergâh"
+
+#: templates/fleet.html:86
+msgid "Последно ЧМР"
+msgstr "Son CMR"
+
+#: templates/fleet.html:96
+msgid "Няма превозни средства по тези филтри."
+msgstr "Bu filtrelere uyan araç yok."
+
+#: templates/fleet.html:101
+msgid ""
+"Марка и модел не се водят в регистъра на превозвачите. Статусът е по "
+"етапа на пратката на последното ЧМР (лентата „Статус на пратката“ в "
+"прегледа на ЧМР)."
+msgstr ""
+"Marka ve model taşıyıcı kaydında tutulmaz. Durum, son CMR'nin sevkiyat "
+"aşamasına göre belirlenir (CMR görünümündeki “Sevkiyat durumu” çubuğu)."
+
+#: templates/fleet.html:102
+#, python-format
+msgid "Прегледани са последните %(n)d ЧМР — по-стари курсове не се търсят."
+msgstr "Yalnızca son %(n)d CMR incelendi — daha eski seferler aranmaz."
 
 #: templates/http_error.html:12
 #, python-format
@@ -7864,7 +8357,7 @@ msgid "Издай първата фактура"
 msgstr "İlk faturayı düzenleyin"
 
 #: templates/load_plan.html:10 templates/load_plan.html:52
-#: templates/my_settings.html:285
+#: templates/my_settings.html:325
 msgid "Размер"
 msgstr "Boyut"
 
@@ -8104,7 +8597,7 @@ msgstr ""
 msgid "Потребителско име"
 msgstr "Kullanıcı adı"
 
-#: templates/login.html:161 templates/my_settings.html:58
+#: templates/login.html:161 templates/my_settings.html:98
 msgid "Парола"
 msgstr "Şifre"
 
@@ -8293,18 +8786,54 @@ msgid "Личните настройки важат само за вашия а�
 msgstr "Kişisel ayarlar yalnızca hesabınız için geçerlidir"
 
 #: templates/my_settings.html:13
-msgid "Тема на оформлението"
-msgstr "Görünüm teması"
+msgid "Категории на настройките"
+msgstr "Ayar kategorileri"
 
-#: templates/my_settings.html:34
+#: templates/my_settings.html:14 templates/my_settings.html:25
+msgid "Външен вид"
+msgstr "Görünüm"
+
+#: templates/my_settings.html:15 templates/my_settings.html:84
+msgid "Език"
+msgstr "Dil"
+
+#: templates/my_settings.html:26
+msgid "Запазено"
+msgstr "Kaydedildi"
+
+#: templates/my_settings.html:27
+msgid ""
+"Изберете тема с едно щракване — изборът се пази за вашия акаунт и след "
+"рестарт на програмата. Данните и документите не се променят."
+msgstr ""
+"Tek tıkla bir tema seçin — seçim hesabınız için saklanır, program yeniden"
+" başlatıldıktan sonra da geçerlidir. Veriler ve belgeler değişmez."
+
+#: templates/my_settings.html:37
+msgid "Тъмносиня странична лента и светла работна област — препоръчана."
+msgstr "Lacivert kenar çubuğu ve açık çalışma alanı — önerilen."
+
+#: templates/my_settings.html:38
+msgid "Изцяло светла, бяло и светлосиво, сини бутони."
+msgstr "Tamamen açık, beyaz ve açık gri, mavi düğmeler."
+
+#: templates/my_settings.html:39
+msgid "Тъмносин фон, графитени панели, неоновосини акценти."
+msgstr "Lacivert arka plan, grafit paneller, neon mavi vurgular."
+
+#: templates/my_settings.html:55
+msgid "Classic — досегашният дизайн"
+msgstr "Classic — önceki tasarım"
+
+#: templates/my_settings.html:74
 msgid "Запази темата"
 msgstr "Temayı kaydet"
 
-#: templates/my_settings.html:39
+#: templates/my_settings.html:79
 msgid "Език на интерфейса"
 msgstr "Arayüz dili"
 
-#: templates/my_settings.html:40
+#: templates/my_settings.html:80
 msgid ""
 "Важи само за вашия акаунт — пази се при следващ вход от всяко устройство."
 " Печатните документи (ЧМР, опаковъчен лист и др.) не се засягат — те "
@@ -8315,61 +8844,53 @@ msgstr ""
 "etkilenmez — bunlar önceden olduğu gibi BG/EN iki dilli kalmaya devam "
 "eder."
 
-#: templates/my_settings.html:44
-msgid "Език"
-msgstr "Dil"
-
-#: templates/my_settings.html:52
+#: templates/my_settings.html:92
 msgid "Запази езика"
 msgstr "Dili kaydet"
 
-#: templates/my_settings.html:59
+#: templates/my_settings.html:99
 msgid "Смяна на паролата за вашия акаунт."
 msgstr "Hesabınızın şifresini değiştirin."
 
-#: templates/my_settings.html:67
-msgid "Системни настройки"
-msgstr "Sistem ayarları"
-
-#: templates/my_settings.html:68
+#: templates/my_settings.html:108
 msgid "само за администратори"
 msgstr "yalnızca yöneticiler"
 
-#: templates/my_settings.html:69
+#: templates/my_settings.html:109
 msgid "Промените в мрежовите настройки изискват рестарт на програмата."
 msgstr ""
 "Ağ ayarlarındaki değişiklikler programın yeniden başlatılmasını "
 "gerektirir."
 
-#: templates/my_settings.html:73
+#: templates/my_settings.html:113
 msgid "Раздели на системните настройки"
 msgstr "Sistem ayarları bölümleri"
 
-#: templates/my_settings.html:74
+#: templates/my_settings.html:114
 msgid "Мрежа"
 msgstr "Ağ"
 
-#: templates/my_settings.html:75
+#: templates/my_settings.html:115
 msgid "Входен екран"
 msgstr "Giriş ekranı"
 
-#: templates/my_settings.html:76
+#: templates/my_settings.html:116
 msgid "Архив"
 msgstr "Yedek"
 
-#: templates/my_settings.html:77
+#: templates/my_settings.html:117
 msgid "Клиентски папки"
 msgstr "Müşteri klasörleri"
 
-#: templates/my_settings.html:78
+#: templates/my_settings.html:118
 msgid "Отдалечен достъп"
 msgstr "Uzaktan erişim"
 
-#: templates/my_settings.html:91
+#: templates/my_settings.html:131
 msgid "Защитата срещу повтарящи се номера на документи е ИЗКЛЮЧЕНА"
 msgstr "Belge numaralarının tekrarlanmasına karşı koruma KAPALI"
 
-#: templates/my_settings.html:92
+#: templates/my_settings.html:132
 msgid ""
 "В базата има документи с еднакви (вид, година, номер), затова уникалният "
 "индекс не може да бъде създаден. Докато това е така, двама служители "
@@ -8379,7 +8900,7 @@ msgstr ""
 "nedenle benzersiz dizin oluşturulamıyor. Bu durum sürdükçe iki çalışan "
 "aynı anda aynı numaralı iki belge düzenleyebilir."
 
-#: templates/my_settings.html:93
+#: templates/my_settings.html:133
 msgid ""
 "Какво да направите: отворете „Документи“, намерете изброените по-долу "
 "номера и коригирайте (или изтрийте) дублиращите се документи. Индексът се"
@@ -8391,15 +8912,15 @@ msgstr ""
 "sonraki açılışta veya program bir sonraki başlatılışta otomatik olarak "
 "oluşturulur."
 
-#: templates/my_settings.html:96
+#: templates/my_settings.html:136
 msgid "брой документи с този номер:"
 msgstr "bu numaraya sahip belge sayısı:"
 
-#: templates/my_settings.html:103
+#: templates/my_settings.html:143
 msgid "Централен сървър в локалната мрежа"
 msgstr "Yerel ağdaki merkezi sunucu"
 
-#: templates/my_settings.html:104
+#: templates/my_settings.html:144
 msgid ""
 "Препоръчителен начин за споделяне на една обща база данни между\n"
 "    няколко компютъра: пуснете програмата на един компютър в офиса, а "
@@ -8412,23 +8933,23 @@ msgstr ""
 "yalnızca bir\n"
 "    tarayıcı açıp şu adrese gitsinler"
 
-#: templates/my_settings.html:106
+#: templates/my_settings.html:146
 msgid "IP-адрес-на-сървъра"
 msgstr "sunucu-IP-adresi"
 
-#: templates/my_settings.html:106
+#: templates/my_settings.html:146
 msgid "— без да инсталират нищо."
 msgstr "— hiçbir şey yüklemeden."
 
-#: templates/my_settings.html:111
+#: templates/my_settings.html:151
 msgid "Разреши достъп от други компютри в мрежата (сървърен режим)"
 msgstr "Ağdaki diğer bilgisayarlardan erişime izin ver (sunucu modu)"
 
-#: templates/my_settings.html:115
+#: templates/my_settings.html:155
 msgid "Път до базата данни (по избор — локален или мрежов диск)"
 msgstr "Veritabanı yolu (isteğe bağlı — yerel veya ağ sürücüsü)"
 
-#: templates/my_settings.html:117
+#: templates/my_settings.html:157
 msgid ""
 "напр. \\\\SERVER\\share\\ph_logistics.db или Z:\\PH "
 "Logistics\\ph_logistics.db"
@@ -8436,7 +8957,7 @@ msgstr ""
 "ör. \\\\SERVER\\share\\ph_logistics.db veya Z:\\PH "
 "Logistics\\ph_logistics.db"
 
-#: templates/my_settings.html:127
+#: templates/my_settings.html:167
 msgid ""
 "SQLite базата данни не е предназначена за едновременен запис от\n"
 "      няколко компютъра през мрежов диск — риск от повредена база данни. "
@@ -8448,11 +8969,11 @@ msgstr ""
 "riski vardır. Birden fazla çalışan aynı anda\n"
 "      çalışacaksa, bu alan yerine yukarıdaki \"sunucu modunu\" kullanın."
 
-#: templates/my_settings.html:130
+#: templates/my_settings.html:170
 msgid "Текущ действителен път:"
 msgstr "Mevcut gerçek yol:"
 
-#: templates/my_settings.html:138
+#: templates/my_settings.html:178
 #, python-format
 msgid ""
 "Файловете с данни тук запазват старите си имена (pacho_…), защото "
@@ -8461,13 +8982,13 @@ msgstr ""
 "Buradaki veri dosyaları eski adlarını (pacho_…) koruyor, çünkü %(reason)s"
 " — program bunlarla normal çalışır."
 
-#: templates/my_settings.html:139
+#: templates/my_settings.html:179
 msgid ""
 "Преименуването ще бъде опитано отново при следващото стартиране на "
 "програмата."
 msgstr "Yeniden adlandırma, program bir sonraki başlatılışında tekrar denenecek."
 
-#: templates/my_settings.html:140
+#: templates/my_settings.html:180
 msgid ""
 "Файловете с данни тук запазват старите си имена (pacho_…) — програмата "
 "работи с тях нормално."
@@ -8475,7 +8996,7 @@ msgstr ""
 "Buradaki veri dosyaları eski adlarını (pacho_…) koruyor — program "
 "bunlarla normal çalışır."
 
-#: templates/my_settings.html:141
+#: templates/my_settings.html:181
 msgid ""
 "Споделената база може да бъде преименувана от раздела „Компютри и версии“"
 " по-долу."
@@ -8483,7 +9004,7 @@ msgstr ""
 "Paylaşılan veritabanı aşağıdaki “Bilgisayarlar ve sürümler” bölümünden "
 "yeniden adlandırılabilir."
 
-#: templates/my_settings.html:146
+#: templates/my_settings.html:186
 #, python-format
 msgid ""
 "Програмният файл още се казва %(old)s. Може да го преименувате ръчно на "
@@ -8493,15 +9014,15 @@ msgstr ""
 "Program dosyasının adı hâlâ %(old)s. Program kapalıyken elle %(new)s "
 "olarak yeniden adlandırabilirsiniz — ardından kısayolunu güncelleyin."
 
-#: templates/my_settings.html:148
+#: templates/my_settings.html:188
 msgid "Запази (нужен е рестарт)"
 msgstr "Kaydet (yeniden başlatma gerekli)"
 
-#: templates/my_settings.html:155
+#: templates/my_settings.html:195
 msgid "Компютри и версии"
 msgstr "Bilgisayarlar ve sürümler"
 
-#: templates/my_settings.html:157
+#: templates/my_settings.html:197
 msgid ""
 "Всяко копие на програмата (версия 3.80 или по-нова) отбелязва тук своя "
 "компютър и версия. По-старите версии не се отбелязват — компютър, на "
@@ -8512,7 +9033,7 @@ msgstr ""
 "buraya kaydeder. Eski sürümler kaydetmez — 3.80 veya daha yenisini "
 "çalıştırmamış bir bilgisayar listede GÖRÜNMEZ."
 
-#: templates/my_settings.html:162
+#: templates/my_settings.html:202
 #, python-format
 msgid ""
 "Компютри с версия под 3.79 през последните 30 дни: %(n)s — те още търсят "
@@ -8521,38 +9042,38 @@ msgstr ""
 "Son 30 günde 3.79'dan eski sürümlü bilgisayarlar: %(n)s — sürümlerde hâlâ"
 " eski dosya adlarını (PachoLogistic.exe) arıyorlar."
 
-#: templates/my_settings.html:163
+#: templates/my_settings.html:203
 msgid "Няма компютър с версия под 3.79 през последните 30 дни."
 msgstr "Son 30 günde 3.79'dan eski sürümlü bilgisayar yok."
 
-#: templates/my_settings.html:166
+#: templates/my_settings.html:206
 #, python-format
 msgid "Компютри с версия под 3.80 през последните 30 дни: %(n)s."
 msgstr "Son 30 günde 3.80'den eski sürümlü bilgisayarlar: %(n)s."
 
-#: templates/my_settings.html:167
+#: templates/my_settings.html:207
 msgid ""
 "Всички отбелязани компютри през последните 30 дни са с версия 3.80 или "
 "по-нова."
 msgstr "Son 30 günde kaydedilen tüm bilgisayarlar 3.80 veya daha yeni sürümde."
 
-#: templates/my_settings.html:172
+#: templates/my_settings.html:212
 msgid "Компютър"
 msgstr "Bilgisayar"
 
-#: templates/my_settings.html:172
+#: templates/my_settings.html:212
 msgid "Версия"
 msgstr "Sürüm"
 
-#: templates/my_settings.html:172
+#: templates/my_settings.html:212
 msgid "Програмен файл"
 msgstr "Program dosyası"
 
-#: templates/my_settings.html:186 templates/my_settings.html:202
+#: templates/my_settings.html:226 templates/my_settings.html:242
 msgid "Преименувай споделената база на новото име"
 msgstr "Paylaşılan veritabanını yeni adla yeniden adlandır"
 
-#: templates/my_settings.html:187
+#: templates/my_settings.html:227
 #, python-format
 msgid ""
 "Базата %(old)s ще стане %(new)s в същата папка. Компютрите с версия 3.80 "
@@ -8563,7 +9084,7 @@ msgstr ""
 "bilgisayarlar onu yeni adıyla kendileri bulur; eski bir sürüm eski adla "
 "YENİ BOŞ bir veritabanı oluşturur. Yedekler yeniden adlandırılmaz."
 
-#: templates/my_settings.html:189
+#: templates/my_settings.html:229
 msgid ""
 "В папката вече има файл с новото име — преименуването не е възможно. "
 "Проверете кой файл е истинската база."
@@ -8571,16 +9092,16 @@ msgstr ""
 "Klasörde yeni adla bir dosya zaten var — yeniden adlandırma mümkün değil."
 " Hangi dosyanın gerçek veritabanı olduğunu kontrol edin."
 
-#: templates/my_settings.html:191
+#: templates/my_settings.html:231
 #, python-format
 msgid "Първо обновете тези компютри до 3.80 или по-нова: %(names)s."
 msgstr "Önce şu bilgisayarları 3.80 veya daha yenisine güncelleyin: %(names)s."
 
-#: templates/my_settings.html:193
+#: templates/my_settings.html:233
 msgid "Няма отбелязани компютри — изчакайте всички да стартират новата версия."
 msgstr "Kayıtlı bilgisayar yok — hepsinin yeni sürümü başlatmasını bekleyin."
 
-#: templates/my_settings.html:196
+#: templates/my_settings.html:236
 msgid ""
 "Преименуване на споделената база? Затворете програмата на другите "
 "компютри, ако е възможно."
@@ -8588,7 +9109,7 @@ msgstr ""
 "Paylaşılan veritabanı yeniden adlandırılsın mı? Mümkünse diğer "
 "bilgisayarlarda programı kapatın."
 
-#: templates/my_settings.html:200
+#: templates/my_settings.html:240
 msgid ""
 "Потвърждавам, че ВСИЧКИ компютри, които ползват тази база, са с версия "
 "3.80 или по-нова (по-старите не се виждат в списъка)."
@@ -8596,11 +9117,11 @@ msgstr ""
 "Bu veritabanını kullanan TÜM bilgisayarların 3.80 veya daha yeni sürümde "
 "olduğunu onaylıyorum (eskiler listede görünmez)."
 
-#: templates/my_settings.html:208
+#: templates/my_settings.html:248
 msgid "Входен екран — анимирана сцена"
 msgstr "Giriş ekranı — animasyonlu sahne"
 
-#: templates/my_settings.html:209
+#: templates/my_settings.html:249
 msgid ""
 "Изгледът на анимирания фон на екрана за вход (камион, самолет и кораб) — "
 "общ за всички, които отварят програмата."
@@ -8608,7 +9129,7 @@ msgstr ""
 "Giriş ekranındaki animasyonlu arka planın görünümü (kamyon, uçak ve gemi)"
 " — programı açan herkes için ortaktır."
 
-#: templates/my_settings.html:217
+#: templates/my_settings.html:257
 msgid ""
 "Реалистична (подразбиране) — здрачно небе със звезди и облаци, море с "
 "вълни, самолет със следа, кораб с пушек, камион с въртящи се колела по "
@@ -8618,35 +9139,35 @@ msgstr ""
 "deniz, iz bırakan uçak, dumanlı gemi, asfalt yolda dönen tekerlekli "
 "kamyon"
 
-#: templates/my_settings.html:222
+#: templates/my_settings.html:262
 msgid "Класическа — дискретни бели силуети върху синия градиент"
 msgstr "Klasik — mavi gradyan üzerinde sade beyaz siluetler"
 
-#: templates/my_settings.html:225
+#: templates/my_settings.html:265
 msgid "Запази изгледа"
 msgstr "Görünümü kaydet"
 
-#: templates/my_settings.html:226
+#: templates/my_settings.html:266
 msgid "Виж входния екран"
 msgstr "Giriş ekranını görüntüle"
 
-#: templates/my_settings.html:232
+#: templates/my_settings.html:272
 msgid "Резервно копие — локална/мрежова папка"
 msgstr "Yedekleme — yerel/ağ klasörü"
 
-#: templates/my_settings.html:237
+#: templates/my_settings.html:277
 msgid "Последен успешен архив:"
 msgstr "Son başarılı yedek:"
 
-#: templates/my_settings.html:238
+#: templates/my_settings.html:278
 msgid "няма"
 msgstr "yok"
 
-#: templates/my_settings.html:242
+#: templates/my_settings.html:282
 msgid "Последна грешка при архивиране"
 msgstr "Son yedekleme hatası"
 
-#: templates/my_settings.html:247
+#: templates/my_settings.html:287
 #, python-format
 msgid ""
 "Малко свободно място на диска с базата данни: %(free)s MB свободни "
@@ -8657,31 +9178,31 @@ msgstr ""
 " önerilir — veritabanı boyutunun iki katı). Disk dolduğunda program "
 "çalışmayı durdurur — yer açın."
 
-#: templates/my_settings.html:253
+#: templates/my_settings.html:293
 msgid "Папка за архив (локална или мрежов диск)"
 msgstr "Yedek klasörü (yerel veya ağ sürücüsü)"
 
-#: templates/my_settings.html:255
+#: templates/my_settings.html:295
 msgid "напр. \\\\SERVER\\archive\\ или D:\\Архиви\\"
 msgstr "ör. \\\\SERVER\\archive\\ veya D:\\Arsivler\\"
 
-#: templates/my_settings.html:257
+#: templates/my_settings.html:297
 msgid "Автоматично архивиране на всеки час, докато програмата работи"
 msgstr "Program çalışırken her saat otomatik yedekleme"
 
-#: templates/my_settings.html:262 templates/my_settings.html:321
+#: templates/my_settings.html:302 templates/my_settings.html:361
 msgid "Запази настройката"
 msgstr "Ayarı kaydet"
 
-#: templates/my_settings.html:263
+#: templates/my_settings.html:303
 msgid "Първо запазете папка за архив."
 msgstr "Önce bir yedekleme klasörü kaydedin."
 
-#: templates/my_settings.html:263
+#: templates/my_settings.html:303
 msgid "Архивирай сега"
 msgstr "Şimdi yedekle"
 
-#: templates/my_settings.html:275
+#: templates/my_settings.html:315
 #, python-format
 msgid ""
 "Насрочено е възстановяване от архива %(name)s. Затворете програмата на "
@@ -8691,23 +9212,23 @@ msgstr ""
 "%(name)s yedeğinden geri yükleme planlandı. Programı TÜM bilgisayarlarda "
 "kapatıp yeniden başlatın — yedek başlangıçta geri yüklenecek."
 
-#: templates/my_settings.html:278
+#: templates/my_settings.html:318
 msgid "Отмени възстановяването"
 msgstr "Geri yüklemeyi iptal et"
 
-#: templates/my_settings.html:283
+#: templates/my_settings.html:323
 msgid "Налични архиви (най-новите 20)"
 msgstr "Mevcut yedekler (en yeni 20)"
 
-#: templates/my_settings.html:285
+#: templates/my_settings.html:325
 msgid "Прикачени файлове"
 msgstr "Ekler"
 
-#: templates/my_settings.html:291
+#: templates/my_settings.html:331 templates/orders_overview.html:74
 msgid "да"
 msgstr "evet"
 
-#: templates/my_settings.html:294
+#: templates/my_settings.html:334
 #, python-format
 msgid ""
 "Възстановяване на базата от архива от %(date)s? Всички промени след този "
@@ -8720,15 +9241,15 @@ msgstr ""
 "saklanır). Onayladıktan sonra programı tüm bilgisayarlarda kapatıp "
 "yeniden başlatın."
 
-#: templates/my_settings.html:297
+#: templates/my_settings.html:337
 msgid "Възстанови"
 msgstr "Geri yükle"
 
-#: templates/my_settings.html:310
+#: templates/my_settings.html:350
 msgid "Клиентски папки — автоматичен запис на износи"
 msgstr "Müşteri klasörleri — dışa aktarmaların otomatik kaydı"
 
-#: templates/my_settings.html:311
+#: templates/my_settings.html:351
 msgid ""
 "При включено: всеки износ на документ (Excel, скоро и PDF) СЪЩО се "
 "записва автоматично в отделна папка с името на клиента, под базовата "
@@ -8741,23 +9262,23 @@ msgstr ""
 "kaydedilir. Her müşterinin klasörü ilk dışa aktarımda otomatik "
 "oluşturulur."
 
-#: templates/my_settings.html:315
+#: templates/my_settings.html:355
 msgid "Базова папка (локална или мрежов диск)"
 msgstr "Temel klasör (yerel veya ağ sürücüsü)"
 
-#: templates/my_settings.html:317
+#: templates/my_settings.html:357
 msgid "напр. \\\\SERVER\\clients\\ или D:\\Клиенти\\"
 msgstr "ör. \\\\SERVER\\clients\\ veya D:\\Musteriler\\"
 
-#: templates/my_settings.html:319
+#: templates/my_settings.html:359
 msgid "Автоматично записване на износите в клиентската папка"
 msgstr "Dışa aktarmaları müşteri klasörüne otomatik kaydet"
 
-#: templates/my_settings.html:333
+#: templates/my_settings.html:373
 msgid "Отдалечен достъп — сканиране с телефон от всяка мрежа"
 msgstr "Uzaktan erişim — herhangi bir ağdan telefonla tarama"
 
-#: templates/my_settings.html:334
+#: templates/my_settings.html:374
 msgid ""
 "Сканирането с телефонна камера изисква сигурна връзка (https://),\n"
 "    която браузърите не позволяват на обикновен мрежов адрес. Бутонът "
@@ -8767,11 +9288,11 @@ msgstr ""
 "vermediği\n"
 "    güvenli bir bağlantı (https://) gerektirir. Aşağıdaki düğme"
 
-#: templates/my_settings.html:335
+#: templates/my_settings.html:375
 msgid "временен"
 msgstr "geçici"
 
-#: templates/my_settings.html:335
+#: templates/my_settings.html:375
 msgid ""
 "публичен\n"
 "    адрес (истински, доверен сертификат — без предупреждения) към тази "
@@ -8783,11 +9304,11 @@ msgstr ""
 "    adres açar, böylece telefon\n"
 "    tarama yapabilir"
 
-#: templates/my_settings.html:337
+#: templates/my_settings.html:377
 msgid "от всяка мрежа"
 msgstr "herhangi bir ağdan"
 
-#: templates/my_settings.html:337
+#: templates/my_settings.html:377
 msgid ""
 "включително мобилни данни извън офиса, не само локалния Wi-Fi. Не е нужна"
 "\n"
@@ -8797,7 +9318,7 @@ msgstr ""
 " Yönlendirici\n"
 "    veya alan adı ayarına gerek yoktur."
 
-#: templates/my_settings.html:339
+#: templates/my_settings.html:379
 msgid ""
 "Докато е активен, адресът е достъпен за всеки, който го знае\n"
 "    (защитен допълнително с обичайния вход с потребителско име/парола на "
@@ -8809,41 +9330,126 @@ msgstr ""
 "korunur). Yalnızca ekipten\n"
 "    kişilerle paylaşın ve artık ihtiyacınız kalmadığında kapatın."
 
-#: templates/my_settings.html:347
+#: templates/my_settings.html:387
 msgid "Активен —"
 msgstr "Aktif —"
 
-#: templates/my_settings.html:347
+#: templates/my_settings.html:387
 msgid "Копирай"
 msgstr "Kopyala"
 
-#: templates/my_settings.html:348
+#: templates/my_settings.html:388
 msgid "Стартира се… (обикновено отнема няколко секунди)"
 msgstr "Başlatılıyor… (genellikle birkaç saniye sürer)"
 
-#: templates/my_settings.html:349
+#: templates/my_settings.html:389
 msgid "Грешка:"
 msgstr "Hata:"
 
-#: templates/my_settings.html:349
+#: templates/my_settings.html:389
 msgid "неизвестна грешка"
 msgstr "bilinmeyen hata"
 
-#: templates/my_settings.html:350
+#: templates/my_settings.html:390
 msgid "Отдалеченият достъп не е активен"
 msgstr "Uzaktan erişim aktif değil"
 
-#: templates/my_settings.html:352
+#: templates/my_settings.html:392
 msgid "Зареждане на статуса…"
 msgstr "Durum yükleniyor…"
 
-#: templates/my_settings.html:358
+#: templates/my_settings.html:398
 msgid "Стартирай отдалечен достъп"
 msgstr "Uzaktan erişimi başlat"
 
-#: templates/my_settings.html:362
+#: templates/my_settings.html:402
 msgid "Спри отдалечения достъп"
 msgstr "Uzaktan erişimi durdur"
+
+#: templates/orders_overview.html:12
+msgid ""
+"Преглед по номер на поръчка (P.O NO / Order No) — палетни карти, "
+"опаковъчни листове, фактури и доставка."
+msgstr ""
+"Sipariş numarasına göre genel bakış (P.O NO / Order No) — palet kartları,"
+" çeki listeleri, faturalar ve teslimat."
+
+#: templates/orders_overview.html:17
+msgid "Търси по номер на поръчка, клиент или номер на документ…"
+msgstr "Sipariş numarası, müşteri veya belge numarası ile ara…"
+
+#: templates/orders_overview.html:26
+msgid "Етап"
+msgstr "Aşama"
+
+#: templates/orders_overview.html:42
+msgid "Брой по етап"
+msgstr "Aşamaya göre sayı"
+
+#: templates/orders_overview.html:53
+msgid "ЧМР (по пратката)"
+msgstr "CMR (sevkiyat üzerinden)"
+
+#: templates/orders_overview.html:55
+msgid "Поръчки:"
+msgstr "Siparişler:"
+
+#: templates/orders_overview.html:58
+msgid "Поръчка / клиент"
+msgstr "Sipariş / müşteri"
+
+#: templates/orders_overview.html:59
+msgid "Опаковъчен лист / фактура"
+msgstr "Çeki listesi / fatura"
+
+#: templates/orders_overview.html:59
+msgid "Етапи"
+msgstr "Aşamalar"
+
+#: templates/orders_overview.html:66
+msgid "От опаковъчния лист — няма палетни карти в периода"
+msgstr "Çeki listesinden — dönemde palet kartı yok"
+
+#: templates/orders_overview.html:74
+msgid "на път"
+msgstr "yolda"
+
+#: templates/orders_overview.html:87
+msgid "Няма в периода."
+msgstr "Dönemde yok."
+
+#: templates/orders_overview.html:99
+msgid "Няма поръчки по тези филтри."
+msgstr "Bu filtrelere uyan sipariş yok."
+
+#: templates/orders_overview.html:107
+msgid ""
+"Няма документи с номер на поръчка в избрания период. Номерът се попълва в"
+" палетната карта (Order No), опаковъчния лист (Поръчка №) или на редовете"
+" на фактурата (P.O NO)."
+msgstr ""
+"Seçilen dönemde sipariş numaralı belge yok. Numara palet kartına (Order "
+"No), çeki listesine (Sipariş No) veya fatura satırlarına (P.O NO) "
+"girilir."
+
+#: templates/orders_overview.html:108 templates/pallet_form.html:3
+msgid "Нова палетна карта"
+msgstr "Yeni palet kartı"
+
+#: templates/orders_overview.html:112
+msgid ""
+"Етапът „Доставена“ идва от статуса на пратката (ЧМР), в която са "
+"документите на поръчката. Търсят се документите от избрания период."
+msgstr ""
+"“Teslim edildi” aşaması, siparişin belgelerini içeren sevkiyatın (CMR) "
+"durumundan gelir. Seçilen dönemdeki belgeler aranır."
+
+#: templates/orders_overview.html:113
+#, python-format
+msgid ""
+"Обработени са най-новите %(n)d документа — стеснете периода за пълен "
+"преглед."
+msgstr "Yalnızca en yeni %(n)d belge işlendi — tam görünüm için dönemi daraltın."
 
 #: templates/packing_form.html:4
 msgid "Нов опаковъчен лист"
@@ -9181,10 +9787,6 @@ msgstr "+ Satır ekle"
 #: templates/pallet_bulk_review.html:237
 msgid "Издай всички палетни карти"
 msgstr "Tüm palet kartlarını düzenle"
-
-#: templates/pallet_form.html:3
-msgid "Нова палетна карта"
-msgstr "Yeni palet kartı"
 
 #: templates/pallet_form.html:38
 msgid "Редакция на палетна карта №"
@@ -9666,10 +10268,6 @@ msgstr "CMR'deki “Ödeme koşulları” alanı boş olduğunda kullanılır."
 #: templates/transport_order_settings.html:12
 msgid "Условия на поръчката"
 msgstr "Sipariş koşulları"
-
-#: templates/transport_order_settings.html:16
-msgid "Към превозвачите"
-msgstr "Taşıyıcılara"
 
 #: templates/updating.html:2
 msgid "Обновяване"

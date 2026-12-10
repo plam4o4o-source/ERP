@@ -47,6 +47,11 @@ def register(app):
     # serve.py и тестовите списъци с модули.
     import routes_parties
     routes_parties.register(app)
+    # Заявка (10.12.2026, PH Logistics Modern): „Автопарк“ и „Поръчки“.
+    import fleet
+    import orders_overview
+    fleet.register(app)
+    orders_overview.register(app)
 
 
 def _client_search_sql(query):

@@ -9,10 +9,50 @@
 {% if session.role == 'admin' %}<p><a class="btn btn-secondary btn-small" href="{{ url_for('system_settings') }}">{{ icon('server', 14) }} {{ _('Системни настройки (мрежа, архив, възстановяване)') }}</a></p>{% endif %}
 <p class="page-lead">{{ _('Личните настройки важат само за вашия акаунт') }} (<b>{{ session.full_name or session.username }}</b>).</p>
 
-<div class="card">
-  <div class="card-title">{{ icon('sliders') }} {{ _('Тема на оформлението') }}</div>
+{# Заявка (10.12.2026, PH Logistics Modern): категории на настройките. #}
+<nav class="settings-cats" aria-label="{{ _('Категории на настройките') }}">
+  <a href="#appearance">{{ icon('palette', 15) }} {{ _('Външен вид') }}</a>
+  <a href="#language">{{ icon('globe', 15) }} {{ _('Език') }}</a>
+  <a href="#password">{{ icon('lock', 15) }} {{ _('Потребител') }}</a>
+  {% if session.role == 'admin' %}<a href="#system">{{ icon('server', 15) }} {{ _('Системни настройки') }}</a>{% endif %}
+</nav>
+
+{# Заявка (10.12.2026): „Настройки → Външен вид“ — три нови теми с преглед и
+   класическият дизайн (Classic). Изборът се пази за потребителя (user_settings,
+   както досега) и важи след рестарт; с JS се сменя на място (static/modern.js,
+   /ui/theme), без JS — формата се изпраща нормално. #}
+<div class="card" id="appearance">
+  <div class="card-title">{{ icon('palette') }} {{ _('Външен вид') }}
+    <span class="theme-saved" data-theme-saved hidden>{{ icon('check', 14) }} {{ _('Запазено') }}</span></div>
+  <p class="settings-lead">{{ _('Изберете тема с едно щракване — изборът се пази за вашия акаунт и след рестарт на програмата. Данните и документите не се променят.') }}</p>
   <form method="post">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h3 class="theme-group-title">PH Logistics Modern</h3>
+    {% set previews = {
+      'modern-hybrid': ('#0c1f45', '#f3f5f9', '#ffffff', '#ffffff', '#2563eb', '#0ea5b7', '#172033'),
+      'modern-light': ('#ffffff', '#f4f6fa', '#ffffff', '#ffffff', '#2563eb', '#0ea5b7', '#172033'),
+      'modern-dark': ('#0d1626', '#0b1220', '#151f30', '#111a2a', '#4d9dff', '#22d3ee', '#e6ecf7'),
+    } %}
+    {% set descriptions = {
+      'modern-hybrid': _('Тъмносиня странична лента и светла работна област — препоръчана.'),
+      'modern-light': _('Изцяло светла, бяло и светлосиво, сини бутони.'),
+      'modern-dark': _('Тъмносин фон, графитени панели, неоновосини акценти.'),
+    } %}
+    <div class="theme-grid theme-grid-modern">
+      {% for key, label in modern_themes.items() %}{% set pv = previews[key] %}
+      <label class="theme-card theme-card-modern {% if key == current_theme %}selected{% endif %}" data-theme-choice data-theme-url="{{ url_for('ui_set_theme') }}">
+        <div class="tp" aria-hidden="true" style="--tp-side:{{ pv[0] }};--tp-bg:{{ pv[1] }};--tp-card:{{ pv[2] }};--tp-top:{{ pv[3] }};--tp-accent:{{ pv[4] }};--tp-accent2:{{ pv[5] }};--tp-fg:{{ pv[6] }}">
+          <div class="tp-side"><i></i><i class="on"></i><i></i><i></i></div>
+          <div class="tp-main"><div class="tp-top"><b></b></div>
+            <div class="tp-kpis"><b></b><b></b><b></b></div>
+            <div class="tp-card"><s></s><s></s><s></s></div></div>
+        </div>
+        <span class="theme-card-name"><input type="radio" name="theme" value="{{ key }}" {% if key == current_theme %}checked{% endif %} data-autosubmit> {{ _(label) }}</span>
+        <span class="theme-card-desc">{{ descriptions[key] }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <h3 class="theme-group-title">{{ _('Classic — досегашният дизайн') }}</h3>
     <div class="theme-grid">
       {% set swatches = {
         'light': 'linear-gradient(90deg,#eef2f6 50%,#123a63 50%)',
@@ -22,8 +62,8 @@
         'contrast': 'linear-gradient(90deg,#000 50%,#ffe600 50%)',
         'sepia': 'linear-gradient(90deg,#f3ead9 50%,#5c4327 50%)'
       } %}
-      {% for key, label in themes.items() %}
-      <label class="theme-card {% if key == current_theme %}selected{% endif %}">
+      {% for key, label in classic_themes.items() %}
+      <label class="theme-card {% if key == current_theme %}selected{% endif %}" data-theme-choice data-theme-url="{{ url_for('ui_set_theme') }}">
         <div class="swatch" style="background:{{ swatches[key] }}"></div>
         <input type="radio" name="theme" value="{{ key }}" {% if key == current_theme %}checked{% endif %}
                data-autosubmit>
@@ -35,7 +75,7 @@
   </form>
 </div>
 
-<div class="card">
+<div class="card" id="language">
   <div class="card-title">{{ icon('globe') }} {{ _('Език на интерфейса') }}</div>
   <p style="color:var(--fg-soft);font-size:13.5px;margin:0 0 12px">{{ _('Важи само за вашия акаунт — пази се при следващ вход от всяко устройство. Печатните документи (ЧМР, опаковъчен лист и др.) не се засягат — те остават двуезични БГ/EN както досега.') }}</p>
   <form method="post" class="grid3" style="align-items:end">
@@ -54,7 +94,7 @@
   </form>
 </div>
 
-<div class="card">
+<div class="card" id="password">
   <div class="card-title">{{ icon('lock') }} {{ _('Парола') }}</div>
   <p style="color:var(--fg-soft);font-size:13.5px;margin:0 0 12px">{{ _('Смяна на паролата за вашия акаунт.') }}</p>
   <a class="btn btn-secondary" href="{{ url_for('change_password') }}">{{ _('Смяна на парола') }}</a>

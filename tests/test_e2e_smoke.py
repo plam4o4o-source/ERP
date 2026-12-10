@@ -43,6 +43,11 @@ page = conftest.page
 def test_login_and_dashboard_loads(page, live_server):
     _login(page, live_server)
     assert "Табло" in page.title()
+    # Подразбиращата се тема е PH Logistics Modern — новото табло; класическото — след избор.
+    assert page.locator(".md-kpi, [class*='md-']").count() > 0
+    from conftest import e2e_use_classic_theme
+    e2e_use_classic_theme(page, live_server)
+    page.goto(live_server + "/")
     assert page.locator("text=Статистика за текущия месец").count() == 1
 
 

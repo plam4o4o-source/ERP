@@ -428,6 +428,24 @@ def page(live_server, e2e_context_factory):
     return e2e_context_factory().new_page()
 
 
+def use_classic_theme(test_client, theme="light"):
+    """Заявка (10.12.2026, PH Logistics Modern): подразбиращата се тема вече е
+    modern-hybrid (новото табло/оформление). Тестовете на КЛАСИЧЕСКИЯ дизайн
+    (старото табло) първо избират класическа тема — както би направил
+    потребителят от Настройки → Външен вид."""
+    resp = post_with_csrf(test_client, "/ui/theme", {"theme": theme}, csrf_source_url="/my-settings")
+    assert resp.status_code == 200, resp.data
+    return resp
+
+
+def e2e_use_classic_theme(pg, base_url, theme="light"):
+    """Като use_classic_theme, но в браузъра (след e2e_login)."""
+    pg.goto(base_url + "/my-settings")
+    token = pg.eval_on_selector('input[name="csrf_token"]', "e => e.value")
+    resp = pg.request.post(base_url + "/ui/theme", form={"theme": theme, "csrf_token": token})
+    assert resp.status == 200
+
+
 def e2e_login(pg, base_url, username=E2E_USERNAME, password=E2E_PASSWORD):
     pg.goto(base_url + "/login")
     pg.fill('input[name="username"]', username)

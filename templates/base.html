@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="{{ current_lang }}" data-theme="{{ session.theme or 'light' }}">
+{# Заявка (10.12.2026, PH Logistics Modern): data-ui — „modern“ за трите нови теми
+   (static/modern.css, ui_modern.py), „classic“ за класическите (непроменени). #}
+<html lang="{{ current_lang }}" data-theme="{{ ui_theme }}" data-ui="{{ 'modern' if ui_modern else 'classic' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +16,11 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='finance.css') }}">
 {# Заявка (06.11.2026, CUSTOMS): LDM, CN/TARIC, проверка Норвегия, Intrastat. #}
 <link rel="stylesheet" href="{{ url_for('static', filename='customs.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='modern.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='modern-dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='modern-modules.css') }}">
+{# Свитото меню се прилага преди изчертаването (без „мигане“) — static/ui-boot.js. #}
+<script src="{{ url_for('static', filename='ui-boot.js') }}"></script>
 </head>
 <body>
 {# Toast съобщения — категоризирани (success/error/warning/info), плаващи
@@ -61,6 +68,8 @@
         <div class="name">{{ APP_NAME }}</div>
         <span class="ver">{% if session.role == 'admin' %}<a href="{{ url_for('update_check') }}">v{{ APP_VERSION }}</a>{% else %}v{{ APP_VERSION }}{% endif %} · {{ current_year }}</span>
       </div>
+      {% if ui_modern %}<button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn"
+              aria-label="{{ _('Свий менюто') }}" title="{{ _('Свий / разгъни менюто') }}" aria-pressed="false">{{ icon('chevrons-left', 16) }}</button>{% endif %}
     </div>
     <form class="sidebar-scan" method="post" action="{{ url_for('scan') }}" title="{{ _('Сканирайте баркод от всяка страница') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -68,6 +77,7 @@
       <input type="text" name="code" id="sidebar-scan-input" placeholder="{{ _('Сканирай баркод…') }}" aria-label="{{ _('Сканирай баркод…') }}" autocomplete="off">
     </form>
     {# Заявка (06.11.2026, BOOK): глобално търсене (global_search.py, static/book.js) — Ctrl+K или „/“. #}
+    <div class="sidebar-search-slot" id="gs-sidebar-slot">
     <form class="sidebar-search" id="gs-form" method="get" action="{{ url_for('global_search') }}" role="search"
           data-live-url="{{ url_for('global_search_live') }}"
           data-t-none="{{ _('Няма намерени резултати.') }}" data-t-searching="{{ _('Търсене…') }}"
@@ -79,12 +89,13 @@
              aria-label="{{ _('Търсене в цялата програма') }}" autocomplete="off" value="{{ request.args.get('q', '') if request.endpoint == 'global_search' else '' }}">
       <kbd class="gs-kbd" aria-hidden="true">Ctrl K</kbd>
     </form>
+    </div>
     <button type="button" id="camera-scan-btn" class="btn btn-secondary sidebar-camera-btn">
       {{ icon('camera', 16) }} {{ _('Сканирай с камера') }}
     </button>
     <nav>
       {% macro navitem(endpoint, label, icon_name) %}
-      <a class="nav-item {% if request.endpoint == endpoint %}active{% endif %}" href="{{ url_for(endpoint) }}">
+      <a class="nav-item {% if request.endpoint == endpoint %}active{% endif %}" href="{{ url_for(endpoint) }}"{% if ui_modern %} title="{{ label }}"{% endif %}>
         {{ icon(icon_name) }}<span>{{ label }}</span>
       </a>
       {% endmacro %}
@@ -116,6 +127,8 @@
       {{ navitem('clients_list', _('Адресна книга'), 'book') }}
       {# Заявка (06.11.2026, PARTIES): регистър на превозвачите и палетни сметки. #}
       {{ navitem('carriers_list', _('Превозвачи'), 'truck') }}
+      {{ navitem('fleet', _('Автопарк'), 'truck') }}
+      {{ navitem('orders_overview', _('Поръчки'), 'package') }}
       {{ navitem('pallet_accounts', _('Палетни сметки'), 'layers') }}
       {{ navitem('materials_list', _('Материали'), 'tag') }}
       {% if session.role == 'admin' %}
@@ -153,6 +166,7 @@
   </aside>
 
   <div class="content-area">
+    {% if ui_modern %}{% with page_title = self.title()|striptags|replace(' — ' ~ APP_NAME, '')|trim %}{% include "_topbar.html" %}{% endwith %}{% endif %}
     <div class="mobile-topbar no-print">
       <div class="brand"><img src="{{ url_for('static', filename='icon.png') }}" alt=""> {{ APP_NAME }}</div>
       <button type="button" id="gs-mobile-btn" aria-label="{{ _('Търсене в цялата програма') }}">{{ icon('search', 20) }}</button>
@@ -390,6 +404,8 @@
 {% if session.user_id and not public_view %}<script src="{{ url_for('static', filename='book.js') }}"></script>{% endif %}
 {# Заявка (06.11.2026, CUSTOMS): CN/TARIC, EORI/MRN и калкулатор LDM (само където има маркерите). #}
 <script src="{{ url_for('static', filename='customs.js') }}"></script>
+{# Заявка (10.12.2026, PH Logistics Modern): горна лента, свиване на менюто, смяна на тема. #}
+<script src="{{ url_for('static', filename='modern.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

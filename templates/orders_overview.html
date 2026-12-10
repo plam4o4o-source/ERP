@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{# Заявка (10.12.2026, PH Logistics Modern, MODS): „Поръчки“ — преглед по номер
+   на поръчка (P.O NO / Order No), събран от палетните карти, опаковъчните
+   листове и фактурите (orders_overview.py). Свързаните документи — в <details>
+   на реда (без JS). #}
+{% import "_macros.html" as pg %}
+{% block title %}{{ _('Поръчки') }} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="mod-page-head">
+  <div>
+    <h1>{{ _('Поръчки') }}</h1>
+    <p class="page-lead">{{ _('Преглед по номер на поръчка (P.O NO / Order No) — палетни карти, опаковъчни листове, фактури и доставка.') }}</p>
+  </div>
+</div>
+
+<div class="card mod-filter-card">
+  {% call pg.search_bar(url_for('orders_overview'), _('Търси по номер на поръчка, клиент или номер на документ…'), q=q, results_selector='#orders-results', input_id='f-orders-q') %}
+  <div class="searchbar-filters">
+    <div>
+      <label for="f-orders-period">{{ _('Период') }}</label>
+      <select id="f-orders-period" name="period">
+        {% for key, label in periods %}<option value="{{ key }}"{% if period == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-orders-stage">{{ _('Етап') }}</label>
+      <select id="f-orders-stage" name="stage">
+        <option value="">{{ _('Всички') }}</option>
+        {% for key in stages %}<option value="{{ key }}"{% if stage == key %} selected{% endif %}>{{ stage_labels[key] }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="searchbar-actions">
+      <button type="submit">{{ icon('search', 16) }} {{ _('Търси') }}</button>
+      <a class="btn btn-secondary" href="{{ url_for('orders_overview') }}">{{ _('Изчисти') }}</a>
+    </div>
+  </div>
+  {% endcall %}
+</div>
+
+<div id="orders-results" data-search-results>
+{% set link_args = {'q': q or none, 'period': period} %}
+<nav class="mod-status-chips" aria-label="{{ _('Брой по етап') }}">
+  <a class="mod-chip mod-chip--all{% if not stage %} is-active{% endif %}" href="{{ url_for('orders_overview', **link_args) }}"{% if not stage %} aria-current="true"{% endif %}>{{ _('Всички') }} <b>{{ all_count }}</b></a>
+  {% for key in stages %}
+  <a class="mod-chip mod-chip--st-{{ key }}{% if stage == key %} is-active{% endif %}" href="{{ url_for('orders_overview', stage=key, **link_args) }}"{% if stage == key %} aria-current="true"{% endif %}><span class="mod-dot" aria-hidden="true"></span>{{ stage_labels[key] }} <b>{{ counts.get(key, 0) }}</b></a>
+  {% endfor %}
+</nav>
+
+{% if orders %}
+{{ icon_sprite('layers', 'box', 'file-text', 'truck', 'check', 'chevron-down') }}
+{% set i_check = icon_ref('check', 12) %}{% set i_chev = icon_ref('chevron-down', 16) %}
+{% set t_pallets = _('Палетни карти') %}{% set t_packing = _('Опаковъчен лист') %}{% set t_invoice = _('Фактура') %}
+{% set group_titles = {'pallet': _('Палетни карти'), 'packing': _('Опаковъчни листове'), 'invoice': _('Фактури'), 'cmr': _('ЧМР (по пратката)')} %}
+{% set group_icons = {'pallet': 'layers', 'packing': 'box', 'invoice': 'file-text', 'cmr': 'truck'} %}
+<p class="list-count">{{ _('Поръчки:') }} {{ total }}</p>
+<div class="ord-list">
+  <div class="ord-head" aria-hidden="true">
+    <span>{{ _('Поръчка / клиент') }}</span><span>{{ t_pallets }}</span><span>{{ _('Бруто, кг') }}</span>
+    <span>{{ _('Опаковъчен лист / фактура') }}</span><span>{{ _('Етапи') }}</span><span>{{ _('Последно') }}</span>
+  </div>
+  {% for o in orders %}
+  <details class="ord-row ord-row--{{ o.stage }}">
+    <summary>
+      <span class="ord-po"><span class="ord-po-no">{{ o.po }}</span><span class="ord-client">{{ o.client or '—' }}</span></span>
+      <span class="ord-num" data-label="{{ t_pallets }}">{{ o.pallets }}</span>
+      <span class="ord-num" data-label="{{ _('Бруто, кг') }}"{% if o.gross_source == 'packing' %} title="{{ _('От опаковъчния лист — няма палетни карти в периода') }}"{% endif %}>{{ o.gross_text }}{% if o.gross_source == 'packing' %}*{% endif %}</span>
+      <span class="ord-docs">
+        {% for d in o.docs.packing[:3] %}<span class="ord-docno ord-docno--packing" title="{{ t_packing }}">{{ d.number }}</span>{% endfor %}
+        {% for d in o.docs.invoice[:3] %}<span class="ord-docno ord-docno--invoice" title="{{ t_invoice }}">{{ d.number }}</span>{% endfor %}
+        {% if not o.docs.packing and not o.docs.invoice %}<span class="ord-none">—</span>{% endif %}
+      </span>
+      <span class="ord-pipe" role="list">
+        {% for key in stages %}
+        <span role="listitem" class="ord-step{% if o.done[key] %} is-done{% endif %}{% if o.stage == key %} is-current{% endif %}" title="{{ stage_labels[key] }}: {{ _('да') if o.done[key] else _('не') }}">{% if o.done[key] %}{{ i_check }}{% endif %}{{ stage_labels[key] }}{% if key == 'delivered' and not o.done[key] and o.ship == 'loaded' %} <small>({{ _('на път') }})</small>{% endif %}</span>
+        {% endfor %}
+      </span>
+      <span class="ord-date">{{ format_date(o.last[:10]) }}<span class="ord-chev" aria-hidden="true">{{ i_chev }}</span></span>
+    </summary>
+    <div class="ord-detail">
+      {% for grp in ('pallet', 'packing', 'invoice', 'cmr') %}
+      <section class="ord-group">
+        <h3>{{ icon(group_icons[grp], 15) }} {{ group_titles[grp] }} <span class="ord-count">{{ o.docs[grp]|length }}</span></h3>
+        {% if o.docs[grp] %}
+        <ul>
+          {% for d in o.docs[grp] %}<li><a href="{{ url_for('view_document', doc_id=d.id) }}">{{ d.number }}</a>{% if grp == 'invoice' %} <small>{{ doc_titles.get(d.doc_type, '') }}</small>{% endif %}{% if d.created_at %} <small>· {{ format_date(d.created_at[:10]) }}</small>{% endif %}</li>{% endfor %}
+        </ul>
+        {% else %}<p class="ord-none">{{ _('Няма в периода.') }}</p>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{{ pg.pagination('orders_overview', page, total_pages, {'q': q, 'period': period, 'stage': stage}) }}
+{% elif q or stage %}
+<div class="card">
+  <div class="empty-state">
+    {{ icon('search', 44) }}
+    <p>{{ _('Няма поръчки по тези филтри.') }}</p>
+    <a class="btn btn-secondary" href="{{ url_for('orders_overview', period=period) }}">{{ _('Покажи всички') }}</a>
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    {{ icon('package', 44) }}
+    <p>{{ _('Няма документи с номер на поръчка в избрания период. Номерът се попълва в палетната карта (Order No), опаковъчния лист (Поръчка №) или на редовете на фактурата (P.O NO).') }}</p>
+    <a class="btn" href="{{ url_for('pallet_new') }}">{{ icon('plus', 16) }} {{ _('Нова палетна карта') }}</a>
+  </div>
+</div>
+{% endif %}
+<p class="mod-note">{{ _('Етапът „Доставена“ идва от статуса на пратката (ЧМР), в която са документите на поръчката. Търсят се документите от избрания период.') }}
+  {% if capped %}<b>{{ _('Обработени са най-новите %(n)d документа — стеснете периода за пълен преглед.', n=scan_limit) }}</b>{% endif %}</p>
+</div>
+{% endblock %}

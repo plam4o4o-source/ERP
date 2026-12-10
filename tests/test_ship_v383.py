@@ -141,6 +141,8 @@ def test_delivered_without_invoice_and_filters_and_dashboard(admin_client, db_mo
     assert "0101/2026" in draft and "0100/2026" not in draft
     # Непознат филтър се пренебрегва
     assert "0101/2026" in admin_client.get("/docs?ship=xyz").get_data(as_text=True)
+    from conftest import use_classic_theme
+    use_classic_theme(admin_client)  # плочката на класическото табло
     dash = admin_client.get("/").get_data(as_text=True)
     m = re.search(r'ship=wait_pod">\s*<div class="num">(\d+)</div>', dash)
     assert m and m.group(1) == "1"
