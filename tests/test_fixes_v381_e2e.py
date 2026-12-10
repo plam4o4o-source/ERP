@@ -99,6 +99,11 @@ def test_bulk_pallet_batch_survives_an_expired_session(page, live_server, tmp_pa
     page.click("[data-fill-apply]")
     page.fill('input[name="gross_1"]', "351,5")
     page.fill('input[name="gross_2"]', "222")
+    # Заявка (10.12.2026): страниците пускат фонови заявки при зареждане
+    # (известия, рестарт след обновяване); ако някоя от тях се върне СЛЕД
+    # изчистването на бисквитките, отговорът ѝ връща сесийната бисквитка и
+    # „изтеклата сесия“ не изтича. Затова първо изчакваме мрежата да утихне.
+    page.wait_for_load_state("networkidle")
     page.context.clear_cookies()                       # изтекла сесия
     page.click("#bulk-form button[type=submit]:not([formaction])")
     page.wait_for_url("**/login?**")
@@ -114,6 +119,7 @@ def test_bulk_pallet_batch_survives_an_expired_session(page, live_server, tmp_pa
     page.wait_for_url("**/pallet/bulk-result?ids=*")
 
     result = page.url                                  # FORMS-5: next с ?ids=
+    page.wait_for_load_state("networkidle")            # виж по-горе
     page.context.clear_cookies()
     page.goto(result)
     page.wait_for_url("**/login?**")

@@ -61,6 +61,7 @@ def test_add_by_number_choices_show_client_and_expired_session(page, live_server
     page.click(".ship-choice >> text=%s" % DSP)
     assert page.locator('.ship-row[data-type="invoice_dubai"]').count() == 1
     # Изтекла сесия → ясното съобщение, не „проверете връзката“.
+    page.wait_for_load_state("networkidle")  # фоновите заявки не бива да върнат бисквитката
     page.context.clear_cookies()
     page.fill(".ship-add-input", "0002/2026")
     page.click(".ship-add-btn")

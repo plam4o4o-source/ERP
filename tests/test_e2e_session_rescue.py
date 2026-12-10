@@ -49,6 +49,7 @@ def test_cmr_survives_logout_in_another_tab(page, live_server):
 def test_cmr_survives_a_deleted_session_cookie(page, live_server):
     e2e_login(page, live_server)
     _fill_cmr(page, live_server)
+    page.wait_for_load_state("networkidle")  # фоновите заявки не бива да върнат бисквитката
     page.context.clear_cookies()                # изтекла 12-часова сесия
     page.click('#main-doc-form button[type="submit"]:not([formaction])')
     page.wait_for_url("**/login?**")
