@@ -314,13 +314,15 @@ def test_former_inline_scripts_still_work(page, live_server):
     ids = [p[0] for p in pairs]
     # PALLET-7 (15.10.2026): + „Нето, кг“ — 5 етикета на клонирана карта (бяха 4).
     assert len(pairs) == 10 and all(p[1] for p in pairs) and len(set(ids)) == len(ids), pairs
-    # Тема — бившият onchange="this.form.submit()".
+    # Тема — бившият onchange="this.form.submit()". Заявка (10.12.2026): темата се
+    # сменя на място (static/modern.js, /ui/theme) и се пази за потребителя.
     page.goto(live_server + "/my-settings")
     radios = page.locator('input[name="theme"]')
     target = radios.nth(1)
     value = target.get_attribute("value")
-    with page.expect_navigation():
-        target.check()
+    target.check()
+    page.wait_for_function("document.documentElement.dataset.theme === '%s'" % value)
+    page.reload()
     assert page.locator('input[name="theme"][value="%s"]' % value).is_checked()
 
 

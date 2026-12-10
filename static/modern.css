@@ -102,6 +102,10 @@
   --shadow-hover: 0 0 0 1px rgba(77,157,255,.25), 0 12px 32px rgba(0,0,0,.45);
 }
 
+/* Всички компонентни правила са САМО за екрана: печатните бланки (ЧМР,
+   опаковъчен лист, палетни етикети, фактури) излизат точно както в Classic —
+   в новите теми се сменят само цветовите жетони по-горе. */
+@media screen {
 /* ---------------------------------------------------------------- основа */
 :root[data-ui="modern"] body {
   font-family: var(--font-ui); font-size: 14.5px; line-height: 1.5; letter-spacing: -.003em;
@@ -112,10 +116,16 @@
               radial-gradient(900px 500px at 10% 110%, rgba(34,211,238,.05), transparent 60%), var(--bg);
   background-attachment: fixed;
 }
-:root[data-ui="modern"] h1 { color: var(--heading); font-size: 26px; font-weight: 750; letter-spacing: -.02em; }
-:root[data-ui="modern"] h2 { color: var(--heading); font-weight: 700; letter-spacing: -.01em; }
+:root[data-ui="modern"] h1:not(.print-page *) { color: var(--heading); font-size: 26px; font-weight: 750; letter-spacing: -.02em; }
+:root[data-ui="modern"] h2:not(.print-page *) { color: var(--heading); font-weight: 700; letter-spacing: -.01em; }
 :root[data-ui="modern"] .page-lead { color: var(--fg-soft); }
-:root[data-ui="modern"] .container { padding: 22px 32px 56px; max-width: 1560px; }
+/* Печатните бланки (ЧМР, товарителница, етикети…) на екрана: класическият
+   шрифт и ритъм — оттук скриптовете измерват колко листа са нужни, а
+   хартията трябва да е същата като в Classic. */
+:root[data-ui="modern"] .print-page { font-family: "Segoe UI", "Inter", Arial, sans-serif; font-size: 15px;
+  line-height: 1.45; letter-spacing: normal; font-feature-settings: normal; }
+/* По-широките полета — само на компютър; на телефон/таблет остават класическите. */
+@media (min-width: 981px) { :root[data-ui="modern"] .container { padding: 22px 32px 56px; max-width: 1560px; } }
 @media (min-width: 2200px) { :root[data-ui="modern"] .container { max-width: 1840px; } }
 :root[data-ui="modern"] :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
@@ -167,8 +177,8 @@
 :root[data-ui="modern"] input:focus, :root[data-ui="modern"] select:focus, :root[data-ui="modern"] textarea:focus {
   border-color: var(--accent); box-shadow: var(--focus-ring); outline: none;
 }
-:root[data-ui="modern"] label { color: var(--fg-soft); font-weight: 600; }
-:root[data-ui="modern"] fieldset { border-radius: var(--radius-lg); }
+:root[data-ui="modern"] label:not(.print-page *) { color: var(--fg-soft); font-weight: 600; }
+:root[data-ui="modern"] fieldset:not(.print-page *) { border-radius: var(--radius-lg); }
 
 /* ---------------------------------------------------------------- таблици */
 :root[data-ui="modern"] table.list {
@@ -331,7 +341,9 @@
 /* ---------------------------------------------------------------- движение */
 @media (prefers-reduced-motion: no-preference) {
   :root[data-ui="modern"] main.container > *:not(.toasts):not(#main-content):not(#live-search-announce) {
-    animation: modern-fade-up var(--dur-4) var(--ease-out) both;
+    /* „backwards“, не „both“: след края анимацията не оставя слой (stacking
+       context) — иначе следващият блок покрива падащите менюта на предишния. */
+    animation: modern-fade-up var(--dur-4) var(--ease-out) backwards;
   }
   :root[data-ui="modern"] main.container > *:nth-child(5) { animation-delay: 30ms; }
   :root[data-ui="modern"] main.container > *:nth-child(6) { animation-delay: 60ms; }
@@ -355,19 +367,6 @@
 }
 :root[data-theme="modern-dark"] .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); }
 @keyframes skeleton-shine { to { transform: translateX(100%); } }
-
-/* ---------------------------------------------------------------- печат */
-@media print {
-  :root[data-ui="modern"] body { font-family: "Segoe UI", Arial, sans-serif; background: #fff; }
-  .topbar, .sidebar-collapse-btn { display: none !important; }
-  :root[data-ui="modern"] .content-area { margin-left: 0 !important; }
-  :root[data-ui="modern"] .card, :root[data-ui="modern"] table.list { box-shadow: none; }
-}
-
-/* Полето за търсене в горната лента е върху светъл фон — подсказката е в --muted. */
-.topbar .sidebar-search input[type=text]::placeholder { color: var(--muted); opacity: 1; }
-.topbar .sidebar-search svg { color: var(--muted); }
-.topbar .sidebar-search:focus-within { border-color: var(--accent); box-shadow: var(--focus-ring); background: var(--card-bg); }
 
 /* ---------------------------------------------------------------- Настройки → Външен вид */
 /* (Важи и в Classic — страницата с настройките е обща.) */
@@ -421,3 +420,18 @@
   :root[data-theme="modern-light"] .mobile-topbar button { color: var(--heading); }
   :root[data-ui="modern"] .mobile-topbar { backdrop-filter: saturate(160%) blur(10px); }
 }
+
+}  /* @media screen */
+
+/* ---------------------------------------------------------------- печат */
+@media print {
+  .topbar, .sidebar-collapse-btn { display: none !important; }
+  :root[data-ui="modern"] .content-area { margin-left: 0 !important; }
+  :root[data-ui="modern"] .card, :root[data-ui="modern"] table.list { box-shadow: none; }
+}
+
+/* Полето за търсене в горната лента е върху светъл фон — подсказката е в --muted. */
+.topbar .sidebar-search input[type=text]::placeholder { color: var(--muted); opacity: 1; }
+.topbar .sidebar-search svg { color: var(--muted); }
+.topbar .sidebar-search:focus-within { border-color: var(--accent); box-shadow: var(--focus-ring); background: var(--card-bg); }
+

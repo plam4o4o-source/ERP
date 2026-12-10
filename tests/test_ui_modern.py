@@ -228,3 +228,21 @@ def test_overdue_filter_and_notification(admin_client, db_module):
     items = admin_client.get("/ui/notifications").get_json()["items"]
     overdue = [i for i in items if i["url"].endswith("ship=overdue")]
     assert overdue and overdue[0]["count"] == 1
+
+
+def test_page_fade_in_leaves_no_stacking_context():
+    """Появяването на блоковете е с „backwards“ — с „both“ всеки блок оставаше
+    отделен слой и следващият покриваше падащите менюта (напр. „За
+    счетоводството“ във фактурите) — менюто не можеше да се натисне."""
+    css = open(os.path.join(ROOT, "static", "modern.css"), encoding="utf-8").read()
+    assert "modern-fade-up var(--dur-4) var(--ease-out) backwards" in css
+    assert "modern-fade-up var(--dur-4) var(--ease-out) both" not in css
+
+
+def test_print_sheets_keep_the_classic_typography():
+    """Бланките се измерват на екрана (колко листа) — шрифтът и заглавията в
+    тях са класическите и в новите теми; компонентите са само @media screen."""
+    css = open(os.path.join(ROOT, "static", "modern.css"), encoding="utf-8").read()
+    assert ':root[data-ui="modern"] .print-page { font-family: "Segoe UI"' in css
+    assert 'h1:not(.print-page *)' in css and 'h2:not(.print-page *)' in css
+    assert "@media screen {" in css

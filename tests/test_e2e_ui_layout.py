@@ -108,7 +108,10 @@ def test_document_view_sticky_toolbar_and_cards_below(page, live_server):
     _issue_cmr(page, live_server)
     page.evaluate("window.scrollTo(0, 700)")
     page.wait_for_function("window.scrollY > 600")
-    assert page.evaluate("Math.round(document.querySelector('.doc-toolbar').getBoundingClientRect().top)") == 0
+    # Лентата лепне най-горе (Classic) или точно под горната лента (PH Logistics Modern).
+    expected = page.evaluate("""() => { const t = document.querySelector('.topbar');
+        return t && getComputedStyle(t).display !== 'none' ? Math.round(t.getBoundingClientRect().bottom) : 0; }""")
+    assert page.evaluate("Math.round(document.querySelector('.doc-toolbar').getBoundingClientRect().top)") == expected
     order = page.evaluate("""() => { const p = [...document.querySelectorAll('.print-page')].pop().getBoundingClientRect();
         return [...document.querySelectorAll('.doc-extra-card')].map(c => c.getBoundingClientRect().top > p.bottom); }""")
     assert order == [True]  # Одит (15.10.2026, QR): само „Прикачени“ (без „Публичен достъп“)

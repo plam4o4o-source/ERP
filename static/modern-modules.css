@@ -3,7 +3,9 @@
 
    Част 1 — НОВИТЕ страници (Автопарк /fleet, Поръчки /orders): класовете
    fleet-*, ord-*, mod-* са само в техните шаблони, затова стоят без
-   :root[data-ui="modern"] — страниците изглеждат добре и в класическите теми
+   /* Модерните правила — само за екрана (печатът остава като в Classic). */
+@media screen {
+:root[data-ui="modern"] — страниците изглеждат добре и в класическите теми
    (цветовете идват от общите променливи на темата).
    Част 2 — полировка на СЪЩЕСТВУВАЩИТЕ модули: ВСИЧКО е под
    :root[data-ui="modern"] — класическият вид не се променя. */
@@ -282,3 +284,5 @@ a.mod-chip:hover { text-decoration: none; border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .mod-chip, .ord-chev { transition: none; }
 }
+
+}  /* @media screen */
