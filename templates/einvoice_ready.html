@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Е-фактури 2028') }} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+{# Заявка (10.12.2026): готовност за задължителното електронно фактуриране
+   (ЗИД на ЗДДС, ДВ бр. 110/2026) — einvoice_ready.py, docs/Е-ФАКТУРИРАНЕ_2028.md. #}
+<h1>{{ icon('file-text', 22) }} {{ _('Е-фактури 2028 — готовност') }}</h1>
+<p class="page-lead">{{ _('Задължителното електронно фактуриране по ЗДДС (обн. ДВ бр. 110 от 08.12.2026 г.): какво изисква законът, засяга ли вашите фактури и готови ли са данните в програмата.') }}</p>
+
+<div class="flash warning ei-note" role="note">{{ icon('info', 16) }}
+  <span>{{ _('Сроковете и правилата по-долу са по публикациите за приетия закон — окончателният текст е в Държавен вестник, бр. 110/2026. Техническите изисквания (формат на адресите, връзка с НАП, сертифициране на софтуера) ще са в наредба, която се очаква до 01.07.2027 г. Сверете важните решения със счетоводителя.') }}</span></div>
+
+<div class="card" id="affected">
+  <div class="card-title">{{ icon('shield') }} {{ _('Засяга ли ме?') }}</div>
+  {% set bg_inv = invoice_counts.bg %}{% set bg_cli = client_counts.bg %}
+  {% if not invoices and not clients %}
+  <p>{{ _('Още няма издадени фактури и клиенти за фактури — оценката ще се появи, когато има данни.') }}</p>
+  {% elif bg_inv or bg_cli %}
+  <p class="ei-verdict ei-verdict--warn">{{ icon('alert', 16) }} {{ _('Имате получатели в България (клиенти: %(c)d, от последните фактури: %(i)d). За доставки към получатели, установени в България, от 01.07.2028 г. фактурата трябва да е структурирана (EN 16931) и с начислен ДДС. Тази програма издава фактури за износ и вътреобщностни доставки (без ДДС) — фактурите към български получатели ще трябва да се издават със счетоводния ви софтуер, акредитиран доставчик или безплатния портал на НАП.', c=bg_cli, i=bg_inv) }}</p>
+  {% else %}
+  <p class="ei-verdict ei-verdict--ok">{{ icon('check', 16) }} {{ _('Всички разпознати получатели са извън България. Задължението от 01.07.2028 г. е за доставки към получатели, установени в България — фактурите ви за износ и за други държави от ЕС (ВОД) остават извън него и може да се издават както досега.') }}</p>
+  {% endif %}
+  <div class="tiles ei-tiles">
+    <div class="tile"><div class="num">{{ invoice_counts.third }}</div><div class="lbl">{{ _('фактури извън ЕС (износ)') }}</div></div>
+    <div class="tile"><div class="num">{{ invoice_counts.eu }}</div><div class="lbl">{{ _('фактури към ЕС (ВОД)') }}</div></div>
+    <div class="tile{% if invoice_counts.bg %} ei-tile-warn{% endif %}"><div class="num">{{ invoice_counts.bg }}</div><div class="lbl">{{ _('фактури към България') }}</div></div>
+    <div class="tile"><div class="num">{{ invoice_counts.unknown }}</div><div class="lbl">{{ _('с неразпозната държава') }}</div></div>
+  </div>
+  <p class="field-hint">{{ _('По последните %(n)d фактури; държавата е по адреса за фактуриране (Bill To), иначе по получателя.', n=recent_limit) }}</p>
+  <ul class="ei-list">
+    <li>{{ _('Вие също ще ПОЛУЧАВАТЕ структурирани фактури: от 01.07.2028 г. българските доставчици и превозвачи издават към фирми в България само такива (XML) — с „Преглед на получена е-фактура“ по-долу файлът се чете в обичаен вид.') }}</li>
+    <li>{{ _('Фирмата ще има електронен адрес за получаване на фактури в национален регистър — регистрацията е при НАП / избрания доставчик, не в тази програма.') }}</li>
+    <li>{{ _('За вътреобщностните доставки (ЕС) европейските правила ViDA въвеждат структурирани фактури от 01.07.2030 г. — е-фактурата (XML) от тази програма вече е по същия стандарт EN 16931.') }}</li>
+  </ul>
+</div>
+
+<div class="card" id="timeline">
+  <div class="card-title">{{ icon('clock') }} {{ _('Срокове по закона') }}</div>
+  <table class="list ei-timeline">
+    <tbody>
+    {% for date, text in timeline %}
+    <tr><td class="nowrap"><b>{{ date }}</b></td><td>{{ text }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="field-hint">{{ _('Начини за издаване по закона: собствен сертифициран софтуер, акредитиран доставчик или безплатният портал на НАП. Глобите за неиздадена структурирана фактура според публикациите започват от 750–1 500 евро — проверете в закона.') }}</p>
+</div>
+
+<div class="card" id="company">
+  <div class="card-title">{{ icon('building') }} {{ _('Данни на фирмата за структурирана фактура') }}
+    {% if seller_missing %}<span class="badge ei-badge-bad">{{ _('липсват %(n)d', n=seller_missing|length) }}</span>{% else %}<span class="badge ei-badge-ok">{{ icon('check', 12) }} {{ _('наред') }}</span>{% endif %}</div>
+  <table class="list ei-checks">
+    <tbody>
+    {% for c in seller %}
+    <tr class="{{ 'ok' if c.ok else ('bad' if c.required else 'opt') }}">
+      <td class="mark">{% if c.ok %}✓{% elif c.required %}✗{% else %}–{% endif %}</td>
+      <td>{{ c.label }}{% if not c.required %} <span class="ei-muted">({{ _('по избор') }})</span>{% endif %}</td>
+      <td>{{ c.value or '—' }}{% if c.hint and not c.ok %}<div class="field-hint">{{ c.hint }}</div>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if session.role == 'admin' %}<div class="actions"><a class="btn btn-secondary btn-small" href="{{ url_for('settings_page') }}">{{ icon('edit', 14) }} {{ _('Към „Фирма изпращач“') }}</a></div>{% endif %}
+</div>
+
+<div class="card" id="invoices">
+  <div class="card-title">{{ icon('check') }} {{ _('Самопроверка на последните фактури') }}
+    {% if invoices %}<span class="badge {{ 'ei-badge-ok' if not invoices_bad else 'ei-badge-bad' }}">{{ invoices_ok }} / {{ invoices|length }}</span>{% endif %}</div>
+  <p class="settings-lead">{{ _('За всяка фактура програмата създава структурираната версия (UBL 2.1 по EN 16931) и я проверява по основните правила на стандарта — задължителни полета и суми. Това не е официалният валидатор на НАП.') }}</p>
+  {% if not invoices %}
+  <div class="empty-state">{{ icon('folder', 40) }}<p>{{ _('Още няма издадени фактури.') }}</p></div>
+  {% elif not invoices_bad %}
+  <p class="ei-verdict ei-verdict--ok">{{ icon('check', 16) }} {{ _('Всички %(n)d проверени фактури минават проверката.', n=invoices|length) }}</p>
+  {% else %}
+  <table class="list list-cards ei-bad">
+    <thead><tr><th>{{ _('Фактура №') }}</th><th>{{ _('Дата') }}</th><th>{{ _('Купувач') }}</th><th>{{ _('Обхват') }}</th><th>{{ _('Проблем') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for i in invoices_bad %}
+    <tr>
+      <td data-label="{{ _('Фактура №') }}"><a href="{{ url_for('view_document', doc_id=i.id) }}">{{ i.number }}</a></td>
+      <td data-label="{{ _('Дата') }}" class="nowrap">{{ format_date(i.date) }}</td>
+      <td data-label="{{ _('Купувач') }}">{{ i.buyer or '—' }}</td>
+      <td data-label="{{ _('Обхват') }}">{{ i.scope_short }}</td>
+      <td data-label="{{ _('Проблем') }}">{% if i.error %}{{ i.error }}{% else %}{% for f in i.findings if f.level == 'error' %}{{ finding_text(f) }}{% if not loop.last %} {% endif %}{% endfor %}{% endif %}</td>
+      <td class="row-actions">{% if not i.error %}<a class="btn btn-small btn-outline" href="{{ url_for('einvoice_check_document', doc_id=i.id) }}">{{ _('Виж') }}</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+<div class="card" id="clients">
+  <div class="card-title">{{ icon('book') }} {{ _('Клиенти за фактури — обхват и липсващи данни') }}</div>
+  {% if not clients %}
+  <div class="empty-state">{{ icon('book', 40) }}<p>{{ _('Адресната книга за фактури е празна.') }}</p></div>
+  {% else %}
+  <p class="settings-lead">{{ _('В България: %(bg)d · ЕС (ВОД): %(eu)d · извън ЕС: %(third)d · неясно: %(unknown)d', bg=client_counts.bg, eu=client_counts.eu, third=client_counts.third, unknown=client_counts.unknown) }}</p>
+  <table class="list list-cards ei-clients">
+    <thead><tr><th>{{ _('Клиент') }}</th><th>{{ _('Държава') }}</th><th>{{ _('ДДС №') }}</th><th>{{ _('Обхват') }}</th><th>{{ _('Липсва') }}</th></tr></thead>
+    <tbody>
+    {% for c in clients %}
+    <tr class="{{ 'ei-row-bg' if c.scope == 'bg' }}">
+      <td data-label="{{ _('Клиент') }}"><a href="{{ url_for('invoice_client_edit', entry_id=c.id) }}">{{ c.name }}</a></td>
+      <td data-label="{{ _('Държава') }}">{{ c.country or '—' }}</td>
+      <td data-label="{{ _('ДДС №') }}">{{ c.vat or '—' }}</td>
+      <td data-label="{{ _('Обхват') }}" title="{{ scope_labels[c.scope] }}"><span class="ei-scope ei-scope--{{ c.scope }}">{{ c.scope_short }}</span></td>
+      <td data-label="{{ _('Липсва') }}">{{ c.missing|join(', ') or '—' }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+<div class="card" id="incoming">
+  <div class="card-title">{{ icon('cloud-upload') }} {{ _('Преглед на получена е-фактура (XML)') }}</div>
+  <p class="settings-lead">{{ _('Структурираната фактура е XML файл (UBL 2.1 или CII) — тук се показва в четим вид: продавач, купувач, редове, ДДС и суми, с проверка по основните правила. Файлът не се записва и не се изпраща никъде.') }}</p>
+  <form method="post" action="{{ url_for('einvoice_view_upload') }}" enctype="multipart/form-data" class="grid3" style="align-items:end">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div style="grid-column:span 2"><label for="f-ei-xml">{{ _('XML файл') }}</label>
+      <input id="f-ei-xml" type="file" name="xml_file" accept=".xml,application/xml,text/xml" required></div>
+    <div class="actions" style="margin:0 0 2px"><button type="submit" class="btn">{{ icon('eye', 16) }} {{ _('Покажи фактурата') }}</button></div>
+  </form>
+</div>
+{% endblock %}

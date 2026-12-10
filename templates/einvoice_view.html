@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Е-фактура') }} {{ inv.number }} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+{# Заявка (10.12.2026): структурирана фактура (EN 16931, UBL/CII) в четим вид +
+   проверка по основните правила (einvoice_read.py, einvoice_ready.py). #}
+{% macro money(v) %}{% if v is not none %}{{ '{:,.2f}'.format(v).replace(',', ' ') }}{% else %}—{% endif %}{% endmacro %}
+{% macro party(p, title) %}
+<div class="ei-party">
+  <div class="ei-party-title">{{ title }}</div>
+  <div class="ei-party-name">{{ p.legal_name or p.name or '—' }}</div>
+  {% if p.name and p.legal_name and p.name != p.legal_name %}<div>{{ p.name }}</div>{% endif %}
+  <div>{{ [p.street, (p.postcode ~ ' ' ~ p.city)|trim, p.country]|select|join(', ') or '—' }}</div>
+  {% if p.vat %}<div>{{ _('ДДС №') }}: <b>{{ p.vat }}</b></div>{% endif %}
+  {% if p.company_id %}<div>{{ _('Рег. № / ЕИК') }}: {{ p.company_id }}</div>{% endif %}
+  {% if p.endpoint %}<div class="ei-muted">{{ _('Електронен адрес') }}: {{ p.endpoint }}{% if p.endpoint_scheme %} ({{ p.endpoint_scheme }}){% endif %}</div>{% endif %}
+  {% if p.email or p.phone %}<div class="ei-muted">{{ [p.email, p.phone]|select|join(' · ') }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+<div class="actions no-print" style="margin:0 0 12px">
+  <a class="btn btn-secondary btn-small" href="{{ url_for('view_document', doc_id=source.id) if source.kind == 'document' else url_for('einvoice_ready') ~ '#incoming' }}">{{ icon('arrow-left', 14) }} {{ _('Назад') }}</a>
+  <button type="button" class="btn btn-secondary btn-small" data-print>{{ icon('print', 14) }} {{ _('Печат') }}</button>
+  {% if source.kind == 'document' %}<a class="btn btn-secondary btn-small" href="{{ url_for('document_einvoice_xml', doc_id=source.id) }}">{{ icon('download', 14) }} {{ _('Е-фактура (XML)') }}</a>{% endif %}
+</div>
+
+<div class="ei-check {{ 'is-ok' if summary.ok else 'is-bad' }}" role="status">
+  {% if summary.ok %}{{ icon('check', 16) }} {{ _('Проверката по основните правила на EN 16931 минава.') }}{% if summary.warnings %} {{ _('Бележки: %(n)d.', n=summary.warnings) }}{% endif %}
+  {% else %}{{ icon('alert', 16) }} {{ _('Проверката намери %(n)d грешки по правилата на EN 16931.', n=summary.errors) }}{% endif %}
+  <span class="ei-muted">{{ _('Не е официалният валидатор на НАП.') }}</span>
+</div>
+{% if findings %}
+<ul class="ei-findings">
+  {% for f in findings %}<li class="{{ f.level }}"><b>{{ f.rule }}</b> {{ finding_text(f) }}{% if f.where %} <span class="ei-muted">({{ f.where }})</span>{% endif %}</li>{% endfor %}
+</ul>
+{% endif %}
+
+<div class="card ei-doc">
+  <div class="ei-doc-head">
+    <div>
+      <h1 class="ei-doc-title">{{ type_name or (_('Кредитно известие') if inv.credit_note else _('Фактура')) }} № {{ inv.number or '—' }}</h1>
+      <div class="ei-muted">{{ _('Структурирана електронна фактура') }} · {{ inv.syntax }}{% if inv.type_code %} · {{ _('вид') }} {{ inv.type_code }}{% endif %}
+        {% if source.kind == 'upload' %} · {{ source.name }}{% endif %}</div>
+    </div>
+    <dl class="ei-meta">
+      <div><dt>{{ _('Дата на издаване') }}</dt><dd>{{ format_date(inv.issue_date) or inv.issue_date or '—' }}</dd></div>
+      {% if inv.due_date %}<div><dt>{{ _('Падеж') }}</dt><dd>{{ format_date(inv.due_date) or inv.due_date }}</dd></div>{% endif %}
+      <div><dt>{{ _('Валута') }}</dt><dd>{{ inv.currency or '—' }}</dd></div>
+      {% if inv.order_reference or inv.buyer_reference %}<div><dt>{{ _('Поръчка / референция') }}</dt><dd>{{ inv.order_reference or inv.buyer_reference }}</dd></div>{% endif %}
+      {% if inv.preceding_invoice %}<div><dt>{{ _('Към фактура №') }}</dt><dd>{{ inv.preceding_invoice }}</dd></div>{% endif %}
+    </dl>
+  </div>
+
+  <div class="ei-parties">
+    {{ party(inv.seller, _('Продавач')) }}
+    {{ party(inv.buyer, _('Купувач')) }}
+    {% if inv.delivery.date or inv.delivery.country or inv.delivery.name %}
+    <div class="ei-party">
+      <div class="ei-party-title">{{ _('Доставка') }}</div>
+      {% if inv.delivery.name %}<div class="ei-party-name">{{ inv.delivery.name }}</div>{% endif %}
+      <div>{{ [inv.delivery.city, inv.delivery.country]|select|join(', ') or '—' }}</div>
+      {% if inv.delivery.date %}<div>{{ _('Дата') }}: {{ format_date(inv.delivery.date) or inv.delivery.date }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="ei-table-wrap">
+  <table class="list ei-lines">
+    <thead><tr><th>№</th><th>{{ _('Стока / услуга') }}</th><th class="n">{{ _('Количество') }}</th><th>{{ _('Мярка') }}</th>
+      <th class="n">{{ _('Ед. цена') }}</th><th class="n">{{ _('ДДС') }}</th><th class="n">{{ _('Сума без ДДС') }}</th></tr></thead>
+    <tbody>
+    {% for ln in inv.lines %}
+    <tr>
+      <td>{{ ln.id or loop.index }}</td>
+      <td>{{ ln.name or '—' }}{% if ln.seller_item_id %} <span class="ei-muted">[{{ ln.seller_item_id }}]</span>{% endif %}
+        {% if ln.description and ln.description != ln.name %}<div class="ei-muted">{{ ln.description }}</div>{% endif %}</td>
+      <td class="n">{{ fmt_num(ln.qty|string) if ln.qty is not none else '—' }}</td>
+      <td>{{ ln.unit or '—' }}</td>
+      <td class="n">{{ fmt_num(ln.price|string) if ln.price is not none else '—' }}</td>
+      <td class="n">{{ ln.category or '—' }}{% if ln.percent is not none %} {{ fmt_num(ln.percent|string) }}%{% endif %}</td>
+      <td class="n">{{ money(ln.net) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">{{ _('Няма редове.') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <div class="ei-bottom">
+    <div class="ei-vat">
+      <div class="ei-party-title">{{ _('ДДС по категории') }}</div>
+      {% for s in inv.tax_subtotals %}
+      <div class="ei-vat-row"><span><b>{{ s.category or '—' }}</b>{% if category_names.get(s.category) %} — {{ category_names[s.category] }}{% endif %}{% if s.percent is not none %}, {{ fmt_num(s.percent|string) }}%{% endif %}</span>
+        <span>{{ _('основа') }} {{ money(s.taxable) }} · {{ _('ДДС') }} {{ money(s.tax) }}</span></div>
+      {% if s.exemption_reason or s.exemption_code %}<div class="ei-muted">{{ s.exemption_reason }}{% if s.exemption_code %} [{{ s.exemption_code }}]{% endif %}</div>{% endif %}
+      {% else %}<div class="ei-muted">{{ _('Няма разбивка на ДДС.') }}</div>
+      {% endfor %}
+      {% if inv.payment.iban or inv.payment.terms %}
+      <div class="ei-party-title" style="margin-top:12px">{{ _('Плащане') }}</div>
+      {% if inv.payment.iban %}<div>IBAN: <b>{{ inv.payment.iban }}</b>{% if inv.payment.bic %} · BIC: {{ inv.payment.bic }}{% endif %}</div>{% endif %}
+      {% if inv.payment.terms %}<div>{{ inv.payment.terms }}</div>{% endif %}
+      {% endif %}
+      {% if inv.note %}<div class="ei-party-title" style="margin-top:12px">{{ _('Бележка') }}</div><div>{{ inv.note }}</div>{% endif %}
+    </div>
+    <table class="ei-totals">
+      <tr><td>{{ _('Сбор на редовете') }}</td><td class="n">{{ money(inv.totals.line_ext) }}</td></tr>
+      {% if inv.totals.allowance %}<tr><td>{{ _('Отстъпки') }}</td><td class="n">− {{ money(inv.totals.allowance) }}</td></tr>{% endif %}
+      {% if inv.totals.charge %}<tr><td>{{ _('Надбавки') }}</td><td class="n">{{ money(inv.totals.charge) }}</td></tr>{% endif %}
+      <tr><td>{{ _('Сума без ДДС') }}</td><td class="n">{{ money(inv.totals.tax_exclusive) }}</td></tr>
+      <tr><td>{{ _('ДДС') }}</td><td class="n">{{ money(inv.totals.tax_total) }}</td></tr>
+      <tr><td>{{ _('Сума с ДДС') }}</td><td class="n">{{ money(inv.totals.tax_inclusive) }}</td></tr>
+      {% if inv.totals.prepaid %}<tr><td>{{ _('Платено авансово') }}</td><td class="n">− {{ money(inv.totals.prepaid) }}</td></tr>{% endif %}
+      <tr class="ei-pay"><td>{{ _('За плащане') }}{% if inv.currency %}, {{ inv.currency }}{% endif %}</td><td class="n">{{ money(inv.totals.payable) }}</td></tr>
+    </table>
+  </div>
+</div>
+{% endblock %}

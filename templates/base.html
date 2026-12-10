@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='finance.css') }}">
 {# Заявка (06.11.2026, CUSTOMS): LDM, CN/TARIC, проверка Норвегия, Intrastat. #}
 <link rel="stylesheet" href="{{ url_for('static', filename='customs.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='einvoice.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='modern.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='modern-dashboard.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='modern-modules.css') }}">
@@ -121,6 +122,8 @@
       {{ navitem('invoice_no_new', _('Фактура за Норвегия'), 'file-text') }}
       {{ navitem('invoice_dubai_new', _('Фактура за Дубай'), 'file-text') }}
       {{ navitem('invoices_list', _('Издадени фактури'), 'folder') }}
+      {# Заявка (10.12.2026): готовност за задължителното е-фактуриране (einvoice_ready.py). #}
+      {{ navitem('einvoice_ready', _('Е-фактури 2028'), 'shield') }}
       {{ navitem('invoice_clients_list', _('Адресна книга (фактури)'), 'book') }}
 
       <div class="nav-label">{{ _('Управление') }}</div>

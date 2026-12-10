@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PH Logistics VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 14:21+0000\n"
+"POT-Creation-Date: 2026-12-10 15:20+0000\n"
 "PO-Revision-Date: 2026-08-06 00:00+0000\n"
 "Last-Translator: PachoLogistic i18n\n"
 "Language: tr\n"
@@ -315,11 +315,11 @@ msgid ""
 msgstr "İstek geçersiz veya eksik veri içeriyor. Geri dönüp tekrar deneyin."
 
 #: appcore.py:2059 templates/db_path_repair.html:52
-#: templates/http_error.html:15
+#: templates/einvoice_view.html:21 templates/http_error.html:15
 msgid "Назад"
 msgstr "Geri"
 
-#: appcore.py:2272 templates/base.html:328 templates/my_settings.html:391
+#: appcore.py:2272 templates/base.html:331 templates/my_settings.html:391
 msgid "Сесията е изтекла — презаредете страницата и влезте отново."
 msgstr "Oturumunuzun süresi doldu — sayfayı yenileyip tekrar giriş yapın."
 
@@ -437,7 +437,7 @@ msgstr ""
 "Bu belgeye eklenen dosyaların toplam boyutu %(mb)d MB'ı (azami) aşacak. "
 "Gereksiz bir dosyayı silin veya daha küçük bir dosya ekleyin."
 
-#: attachments.py:121 branding.py:76
+#: attachments.py:121 branding.py:76 einvoice_ready.py:219
 msgid "Файлът е празен."
 msgstr "Dosya boş."
 
@@ -936,12 +936,12 @@ msgid "ЧМР товарителница"
 msgstr "CMR taşıma senedi"
 
 #: db.py:327 orders_overview.py:47 templates/_topbar.html:23
-#: templates/base.html:106 templates/dashboard.html:91
+#: templates/base.html:107 templates/dashboard.html:91
 #: templates/dashboard_modern.html:214 templates/orders_overview.html:52
 msgid "Опаковъчен лист"
 msgstr "Paketleme listesi"
 
-#: db.py:328 templates/_topbar.html:24 templates/base.html:107
+#: db.py:328 templates/_topbar.html:24 templates/base.html:108
 #: templates/dashboard.html:93 templates/dashboard_modern.html:215
 #: templates/pallet_bulk_review.html:162
 msgid "Палетна карта"
@@ -959,7 +959,7 @@ msgstr "Sevk irsaliyesi (yurt içi)"
 msgid "Декларация за стоки с двойна употреба"
 msgstr "Çift kullanımlı ürün beyanı"
 
-#: db.py:335 templates/base.html:109 templates/dashboard.html:108
+#: db.py:335 templates/base.html:110 templates/dashboard.html:108
 #: templates/dashboard_modern.html:287
 msgid "Декл. двойна употреба"
 msgstr "Çift kullanım beyanı"
@@ -968,20 +968,20 @@ msgstr "Çift kullanım beyanı"
 msgid "Декларация за износ (Италия)"
 msgstr "İhracat beyanı (İtalya)"
 
-#: db.py:337 templates/base.html:110 templates/dashboard.html:109
+#: db.py:337 templates/base.html:111 templates/dashboard.html:109
 #: templates/dashboard_modern.html:287
 msgid "Декл. износ Италия"
 msgstr "İtalya ihracat beyanı"
 
-#: db.py:344 templates/_topbar.html:27 templates/base.html:120
+#: db.py:344 templates/_topbar.html:27 templates/base.html:121
 msgid "Фактура за Бразилия"
 msgstr "Brezilya faturası"
 
-#: db.py:345 templates/_topbar.html:28 templates/base.html:121
+#: db.py:345 templates/_topbar.html:28 templates/base.html:122
 msgid "Фактура за Норвегия"
 msgstr "Norveç faturası"
 
-#: db.py:351 templates/_topbar.html:29 templates/base.html:122
+#: db.py:351 templates/_topbar.html:29 templates/base.html:123
 msgid "Фактура за Дубай"
 msgstr "Dubai faturası"
 
@@ -1108,28 +1108,481 @@ msgstr ""
 "Yeniden adlandırma sırasında başka bir bilgisayar yazmaya başladı — "
 "hiçbir şey değiştirilmedi. Kimse yazmıyorken tekrar deneyin."
 
+#: einvoice_read.py:34
+msgid "стандартна ставка"
+msgstr "standart oran"
+
+#: einvoice_read.py:34
+msgid "нулева ставка"
+msgstr "sıfır oran"
+
+#: einvoice_read.py:34
+msgid "освободена"
+msgstr "istisna"
+
+#: einvoice_read.py:35
+msgid "обратно начисляване"
+msgstr "ters yükümlülük"
+
+#: einvoice_read.py:35
+msgid "вътреобщностна доставка"
+msgstr "topluluk içi teslim"
+
+#: einvoice_read.py:35
+msgid "износ извън ЕС"
+msgstr "AB dışına ihracat"
+
+#: einvoice_read.py:36
+msgid "извън обхвата на ДДС"
+msgstr "KDV kapsamı dışında"
+
+#: einvoice_read.py:38 orders_overview.py:48 templates/einvoice_view.html:40
+#: templates/orders_overview.html:52
+msgid "Фактура"
+msgstr "Fatura"
+
+#: einvoice_read.py:38 templates/einvoice_view.html:40
+msgid "Кредитно известие"
+msgstr "Alacak dekontu"
+
+#: einvoice_read.py:38
+msgid "Дебитно известие"
+msgstr "Borç dekontu"
+
+#: einvoice_read.py:39
+msgid "Коригираща фактура"
+msgstr "Düzeltme faturası"
+
+#: einvoice_read.py:39
+msgid "Фактура за аванс"
+msgstr "Avans faturası"
+
+#: einvoice_read.py:39
+msgid "Самофактуриране"
+msgstr "Kendi adına faturalama"
+
+#: einvoice_read.py:40
+msgid "Фактура (информация за счетоводството)"
+msgstr "Fatura (muhasebe için bilgi)"
+
+#: einvoice_read.py:333
+msgid "Липсва идентификатор на спецификацията (EN 16931)."
+msgstr "Şartname tanımlayıcısı (EN 16931) eksik."
+
+#: einvoice_read.py:334
+msgid ""
+"Идентификаторът на спецификацията не сочи към EN 16931 — файлът може да е"
+" по друг стандарт."
+msgstr ""
+"Şartname tanımlayıcısı EN 16931'i göstermiyor — dosya başka bir standarda"
+" göre olabilir."
+
+#: einvoice_read.py:335
+msgid "Липсва номер на фактурата."
+msgstr "Fatura numarası eksik."
+
+#: einvoice_read.py:336
+msgid "Липсва или е невалидна датата на издаване."
+msgstr "Düzenleme tarihi eksik veya geçersiz."
+
+#: einvoice_read.py:337
+msgid "Липсва код за вида на документа."
+msgstr "Belge türü kodu eksik."
+
+#: einvoice_read.py:338
+msgid "Липсва валута на фактурата."
+msgstr "Fatura para birimi eksik."
+
+#: einvoice_read.py:339
+msgid "Липсва име на продавача."
+msgstr "Satıcı adı eksik."
+
+#: einvoice_read.py:340
+msgid "Липсва име на купувача."
+msgstr "Alıcı adı eksik."
+
+#: einvoice_read.py:341
+msgid "Липсва държава в адреса на продавача."
+msgstr "Satıcı adresinde ülke eksik."
+
+#: einvoice_read.py:342
+msgid "Липсва държава в адреса на купувача."
+msgstr "Alıcı adresinde ülke eksik."
+
+#: einvoice_read.py:343
+msgid "Липсва сборът на редовете (без ДДС)."
+msgstr "Satırların toplamı (KDV hariç) eksik."
+
+#: einvoice_read.py:344
+msgid "Липсва общата сума без ДДС."
+msgstr "KDV hariç toplam eksik."
+
+#: einvoice_read.py:345
+msgid "Липсва общата сума с ДДС."
+msgstr "KDV dahil toplam eksik."
+
+#: einvoice_read.py:346
+msgid "Липсва сумата за плащане."
+msgstr "Ödenecek tutar eksik."
+
+#: einvoice_read.py:347
+msgid "Фактурата няма нито един ред."
+msgstr "Faturada hiç satır yok."
+
+#: einvoice_read.py:348
+msgid "Ред без идентификатор."
+msgstr "Tanımlayıcısı olmayan satır."
+
+#: einvoice_read.py:349
+msgid "Ред без количество."
+msgstr "Miktarı olmayan satır."
+
+#: einvoice_read.py:350
+msgid "Ред без код на мерната единица."
+msgstr "Ölçü birimi kodu olmayan satır."
+
+#: einvoice_read.py:351
+msgid "Ред без нетна сума."
+msgstr "Net tutarı olmayan satır."
+
+#: einvoice_read.py:352
+msgid "Ред без наименование на стоката/услугата."
+msgstr "Mal/hizmet adı olmayan satır."
+
+#: einvoice_read.py:353
+msgid "Ред без единична цена."
+msgstr "Birim fiyatı olmayan satır."
+
+#: einvoice_read.py:354
+msgid "Ред с отрицателна единична цена."
+msgstr "Negatif birim fiyatlı satır."
+
+#: einvoice_read.py:355
+msgid "Ред без ДДС категория."
+msgstr "KDV kategorisi olmayan satır."
+
+#: einvoice_read.py:356
+msgid "ДДС номерът не започва с код на държава (две букви)."
+msgstr "KDV numarası ülke koduyla (iki harf) başlamıyor."
+
+#: einvoice_read.py:357
+msgid "Сборът на редовете не е равен на сумата от нетните суми на редовете."
+msgstr "Satırların toplamı, satır net tutarlarının toplamına eşit değil."
+
+#: einvoice_read.py:358
+msgid "Сумата без ДДС не е равна на сбора на редовете − отстъпки + надбавки."
+msgstr ""
+"KDV hariç toplam, satırların toplamı − indirimler + ek ücretler tutarına "
+"eşit değil."
+
+#: einvoice_read.py:359
+msgid "Общият ДДС не е равен на сбора на ДДС по категории."
+msgstr "Toplam KDV, kategorilere göre KDV toplamına eşit değil."
+
+#: einvoice_read.py:360
+msgid "Сумата с ДДС не е равна на сумата без ДДС + ДДС."
+msgstr "KDV dahil toplam, KDV hariç toplam + KDV tutarına eşit değil."
+
+#: einvoice_read.py:361
+msgid ""
+"Сумата за плащане не е равна на сумата с ДДС − платено авансово + "
+"закръгляване."
+msgstr ""
+"Ödenecek tutar, KDV dahil toplam − peşin ödenen + yuvarlama tutarına eşit"
+" değil."
+
+#: einvoice_read.py:362
+msgid "ДДС по категория не е равен на основата × ставката."
+msgstr "Kategori KDV'si, matrah × oran tutarına eşit değil."
+
+#: einvoice_read.py:363
+msgid "Липсва разбивка на ДДС по категории."
+msgstr "Kategorilere göre KDV dökümü eksik."
+
+#: einvoice_read.py:364
+msgid "Продавачът няма нито ДДС номер, нито регистрационен номер (ЕИК)."
+msgstr "Satıcının ne KDV numarası ne de sicil numarası (UIC) var."
+
+#: einvoice_read.py:365
+msgid "Нетната сума на реда не е равна на количество × цена (ред без отстъпки)."
+msgstr "Satır net tutarı, miktar × fiyat tutarına eşit değil (indirimsiz satır)."
+
+#: einvoice_read.py:366
+msgid "При стандартна ставка процентът на ДДС трябва да е по-голям от 0."
+msgstr "Standart oranda KDV yüzdesi 0'dan büyük olmalıdır."
+
+#: einvoice_read.py:367
+msgid "При тази категория ставката на ДДС трябва да е 0."
+msgstr "Bu kategoride KDV oranı 0 olmalıdır."
+
+#: einvoice_read.py:368
+msgid "Липсва основание за неначисляване на ДДС (код или текст)."
+msgstr "KDV hesaplanmamasının gerekçesi (kod veya metin) eksik."
+
+#: einvoice_read.py:369
+msgid "При тази категория продавачът трябва да има ДДС номер."
+msgstr "Bu kategoride satıcının KDV numarası olmalıdır."
+
+#: einvoice_read.py:370
+msgid "При вътреобщностна доставка купувачът трябва да има ДДС номер."
+msgstr "Topluluk içi teslimde alıcının KDV numarası olmalıdır."
+
+#: einvoice_read.py:371
+msgid "При вътреобщностна доставка липсва дата на доставката."
+msgstr "Topluluk içi teslimde teslim tarihi eksik."
+
+#: einvoice_read.py:372
+msgid "При вътреобщностна доставка липсва държава на доставката."
+msgstr "Topluluk içi teslimde teslim ülkesi eksik."
+
+#: einvoice_read.py:373
+msgid ""
+"Основата по ДДС категория не е равна на сбора на редовете от тази "
+"категория."
+msgstr "KDV kategorisinin matrahı, o kategorideki satırların toplamına eşit değil."
+
+#: einvoice_read.py:374
+msgid "Валутата не е трибуквен код по ISO 4217."
+msgstr "Para birimi üç harfli ISO 4217 kodu değil."
+
+#: einvoice_ready.py:39
+msgid "България — задължителна структурирана фактура от 01.07.2028 г."
+msgstr "Bulgaristan — 01.07.2028'den itibaren yapılandırılmış fatura zorunlu"
+
+#: einvoice_ready.py:40
+msgid ""
+"Друга държава от ЕС (ВОД) — извън задължението; европейските правила "
+"(ViDA) — от 01.07.2030 г."
+msgstr ""
+"Başka bir AB ülkesi (topluluk içi teslim) — yükümlülük dışında; Avrupa "
+"kuralları (ViDA) 01.07.2030'dan itibaren"
+
+#: einvoice_ready.py:41
+msgid "Извън ЕС (износ) — извън задължението"
+msgstr "AB dışı (ihracat) — yükümlülük dışında"
+
+#: einvoice_ready.py:42
+msgid "Държавата не е разпозната"
+msgstr "Ülke tanınmadı"
+
+#: einvoice_ready.py:44
+msgid "България"
+msgstr "Bulgaristan"
+
+#: einvoice_ready.py:44
+msgid "ЕС (ВОД)"
+msgstr "AB (topluluk içi)"
+
+#: einvoice_ready.py:44
+msgid "Извън ЕС"
+msgstr "AB dışı"
+
+#: einvoice_ready.py:45
+msgid "Неясно"
+msgstr "Belirsiz"
+
+#: einvoice_ready.py:50
+msgid ""
+"Народното събрание приема промените в ЗДДС (обн. ДВ бр. 110 от 08.12.2026"
+" г.)."
+msgstr ""
+"Ulusal Meclis KDV Kanunu değişikliklerini kabul eder (Resmî Gazete, sayı "
+"110, 08.12.2026)."
+
+#: einvoice_ready.py:51
+msgid ""
+"Законът влиза в сила. Прагът за регистрация по ДДС става 60 000 евро (70 "
+"000 от 2028 г., 75 000 от 2029 г.)."
+msgstr ""
+"Kanun yürürlüğe girer. KDV kayıt eşiği 60 000 avro olur (2028'den "
+"itibaren 70 000, 2029'dan itibaren 75 000)."
+
+#: einvoice_ready.py:53
+msgid ""
+"Срок за наредбата с техническите изисквания: данните по БДС EN 16931, "
+"връзката с НАП, сертифицирането на софтуера и акредитацията на "
+"доставчиците."
+msgstr ""
+"Teknik gereklilikleri içeren yönetmelik için son tarih: BDS EN 16931'e "
+"göre veriler, NRA ile bağlantı, yazılım sertifikasyonu ve sağlayıcıların "
+"akreditasyonu."
+
+#: einvoice_ready.py:55
+msgid ""
+"Тестова среда на НАП и национален регистър на електронните адреси за "
+"получаване на фактури (до 30.06.2028 г. — пробен период)."
+msgstr ""
+"NRA test ortamı ve fatura almak için elektronik adreslerin ulusal sicili "
+"(30.06.2028'e kadar deneme dönemi)."
+
+#: einvoice_ready.py:57
+msgid ""
+"Задължителни структурирани електронни фактури (EN 16931, XML UBL 2.1 или "
+"CII) за доставки с място на изпълнение в България към получатели, "
+"установени в България; данните отиват към НАП при издаването. PDF и "
+"хартия не са фактура за тези доставки."
+msgstr ""
+"Teslim yeri Bulgaristan olan ve Bulgaristan'da yerleşik alıcılara yapılan"
+" teslimler için zorunlu yapılandırılmış elektronik faturalar (EN 16931, "
+"XML UBL 2.1 veya CII); veriler düzenleme anında NRA'ya gider. Bu "
+"teslimler için PDF ve kâğıt fatura sayılmaz."
+
+#: einvoice_ready.py:61
+msgid ""
+"Европейските правила ViDA: структурирани фактури и отчитане и за "
+"вътреобщностните доставки между фирми."
+msgstr ""
+"Avrupa ViDA kuralları: şirketler arası topluluk içi teslimler için de "
+"yapılandırılmış faturalar ve raporlama."
+
+#: einvoice_ready.py:88 templates/settings.html:16
+msgid "Име на фирмата"
+msgstr "Şirket adı"
+
+#: einvoice_ready.py:89
+msgid "ДДС номер (с код на държавата)"
+msgstr "KDV numarası (ülke koduyla)"
+
+#: einvoice_ready.py:90
+msgid ""
+"Напр. BG123456789 — идентификаторът на продавача в структурираната "
+"фактура."
+msgstr "Örn. BG123456789 — yapılandırılmış faturadaki satıcı tanımlayıcısı."
+
+#: einvoice_ready.py:91 global_search.py:81 global_search.py:94
+#: templates/clients.html:42 templates/clients.html:47
+msgid "ЕИК"
+msgstr "Şirket Kimlik No (EIK)"
+
+#: einvoice_ready.py:92 invoice_clients_module.py:164
+#: invoice_clients_module.py:167 templates/_invoice_macros.html:32
+#: templates/_parties.html:103 templates/client_form.html:91
+#: templates/clients.html:42 templates/clients.html:47
+#: templates/cmr_form.html:37 templates/cmr_form.html:59
+#: templates/packing_form.html:32 templates/packing_form.html:62
+#: templates/pallet_bulk_review.html:99 templates/pallet_form.html:130
+#: templates/waybill_form.html:29 templates/waybill_form.html:37
+#: templates/waybill_form.html:50
+msgid "Адрес"
+msgstr "Adres"
+
+#: einvoice_ready.py:93 routes_clients.py:248 templates/_parties.html:104
+#: templates/carrier_form.html:30 templates/client_form.html:50
+#: templates/client_form.html:93 templates/clients.html:42
+#: templates/clients.html:47 templates/cmr_form.html:40
+#: templates/cmr_form.html:62 templates/packing_form.html:65
+#: templates/pallet_bulk_review.html:102 templates/pallet_form.html:133
+#: templates/settings.html:26 templates/waybill_form.html:53
+msgid "Град"
+msgstr "Şehir"
+
+#: einvoice_ready.py:94 routes_clients.py:248 templates/carrier_form.html:29
+#: templates/client_form.html:46 templates/settings.html:22
+msgid "Пощенски код"
+msgstr "Posta kodu"
+
+#: einvoice_ready.py:95 routes_clients.py:248 templates/_parties.html:105
+#: templates/carrier_form.html:31 templates/client_form.html:54
+#: templates/client_form.html:94 templates/clients.html:42
+#: templates/clients.html:47 templates/cmr_form.html:35
+#: templates/cmr_form.html:57 templates/einvoice_ready.html:99
+#: templates/einvoice_ready.html:104 templates/packing_form.html:66
+#: templates/pallet_bulk_review.html:103 templates/pallet_form.html:134
+#: templates/settings.html:30 templates/waybill_form.html:54
+msgid "Държава"
+msgstr "Ülke"
+
+#: einvoice_ready.py:96
+msgid "IBAN"
+msgstr "IBAN"
+
+#: einvoice_ready.py:97
+msgid "При плащане по банков път сметката се вписва в структурираната фактура."
+msgstr "Banka havalesiyle ödemede hesap yapılandırılmış faturaya yazılır."
+
+#: einvoice_ready.py:98
+msgid "Имейл на фирмата"
+msgstr "Şirket e-postası"
+
+#: einvoice_ready.py:99
+msgid ""
+"Електронният адрес за получаване на фактури ще се вписва в националния "
+"регистър — форматът му ще е в наредбата (до 01.07.2027 г.)."
+msgstr ""
+"Fatura almak için elektronik adres ulusal sicile kaydedilecek — biçimi "
+"yönetmelikte olacak (01.07.2027'ye kadar)."
+
+#: einvoice_ready.py:129 global_search.py:71 global_search.py:75
+#: global_search.py:79 global_search.py:93
+msgid "адрес"
+msgstr "adres"
+
+#: einvoice_ready.py:131
+msgid "държава (последен ред на адреса)"
+msgstr "ülke (adresin son satırı)"
+
+#: einvoice_ready.py:133 routes_clients.py:249 templates/_parties.html:99
+#: templates/carrier_form.html:20 templates/client_form.html:64
+#: templates/settings.html:64
+msgid "ДДС номер"
+msgstr "KDV numarası"
+
+#: einvoice_ready.py:220
+msgid "Файлът е твърде голям (над 5 MB)."
+msgstr "Dosya çok büyük (5 MB üzeri)."
+
+#: einvoice_ready.py:221
+msgid ""
+"Файлът съдържа DTD/ENTITY декларации — по съображения за сигурност не се "
+"отваря."
+msgstr "Dosya DTD/ENTITY bildirimleri içeriyor — güvenlik nedeniyle açılmıyor."
+
+#: einvoice_ready.py:222
+msgid "Файлът не е валиден XML."
+msgstr "Dosya geçerli bir XML değil."
+
+#: einvoice_ready.py:223
+msgid ""
+"Файлът не е структурирана фактура (очаква се UBL Invoice/CreditNote или "
+"CII CrossIndustryInvoice)."
+msgstr ""
+"Dosya yapılandırılmış bir fatura değil (UBL Invoice/CreditNote veya CII "
+"CrossIndustryInvoice bekleniyor)."
+
+#: einvoice_ready.py:242
+msgid "Изберете XML файл със структурирана фактура."
+msgstr "Yapılandırılmış fatura içeren bir XML dosyası seçin."
+
+#: einvoice_ready.py:267 finance_export.py:415
+#, python-format
+msgid "Е-фактурата не е създадена: %(reason)s"
+msgstr "E-fatura oluşturulmadı: %(reason)s"
+
 #: finance_export.py:128 finance_export.py:159 routes_documents.py:457
 #: routes_documents.py:1034 routes_documents.py:1072 routes_documents.py:1087
-#: routes_documents.py:1117 routes_documents.py:1131 routes_invoices.py:702
+#: routes_documents.py:1117 routes_documents.py:1131 routes_invoices.py:706
 #: routes_parties.py:627 templates/_invoice_macros.html:119
-#: templates/_macros.html:217 templates/_shipment_status_bar.html:40
+#: templates/_macros.html:219 templates/_shipment_status_bar.html:40
 #: templates/client_form.html:121 templates/cmr_form.html:161
 #: templates/dashboard.html:187 templates/dashboard.html:191
 #: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
-#: templates/dualuse_form.html:90 templates/export_it_form.html:63
-#: templates/invoices.html:95 templates/invoices.html:100
-#: templates/my_settings.html:325 templates/packing_form.html:86
-#: templates/pallet_accounts.html:68 templates/pallet_bulk_review.html:110
-#: templates/pallet_form.html:141 templates/pallet_party.html:30
-#: templates/pallet_party.html:70 templates/scan_choose.html:11
-#: templates/scan_choose.html:18 templates/waybill_form.html:153
+#: templates/dualuse_form.html:90 templates/einvoice_ready.html:75
+#: templates/einvoice_ready.html:80 templates/einvoice_view.html:61
+#: templates/export_it_form.html:63 templates/invoices.html:95
+#: templates/invoices.html:100 templates/my_settings.html:325
+#: templates/packing_form.html:86 templates/pallet_accounts.html:68
+#: templates/pallet_bulk_review.html:110 templates/pallet_form.html:141
+#: templates/pallet_party.html:30 templates/pallet_party.html:70
+#: templates/scan_choose.html:11 templates/scan_choose.html:18
+#: templates/waybill_form.html:153
 msgid "Дата"
 msgstr "Tarih"
 
 #: finance_export.py:129 finance_export.py:158 routes_documents.py:457
-#: routes_documents.py:1079 routes_documents.py:1132 routes_invoices.py:702
-#: templates/_invoice_macros.html:115 templates/export_it_form.html:50
+#: routes_documents.py:1079 routes_documents.py:1132 routes_invoices.py:706
+#: templates/_invoice_macros.html:115 templates/einvoice_ready.html:75
+#: templates/einvoice_ready.html:79 templates/export_it_form.html:50
 #: templates/invoices.html:94 templates/invoices.html:100
 #: templates/packing_form.html:87
 msgid "Фактура №"
@@ -1143,7 +1596,8 @@ msgstr "Belge kodu"
 msgid "Вид фактура"
 msgstr "Fatura türü"
 
-#: finance_export.py:132 finance_export.py:160
+#: finance_export.py:132 finance_export.py:160 templates/einvoice_ready.html:75
+#: templates/einvoice_ready.html:81 templates/einvoice_view.html:55
 msgid "Купувач"
 msgstr "Alıcı"
 
@@ -1169,14 +1623,14 @@ msgstr "Teslimat ülkesi"
 
 #: finance_export.py:138 routes_documents.py:1041 routes_documents.py:1057
 #: routes_documents.py:1075 routes_documents.py:1099 routes_documents.py:1133
-#: routes_invoices.py:702 templates/_invoice_macros.html:46
+#: routes_invoices.py:706 templates/_invoice_macros.html:46
 #: templates/cmr_form.html:46 templates/invoices.html:94
 #: templates/invoices.html:100 templates/packing_form.html:51
 #: templates/waybill_form.html:42
 msgid "Получател"
 msgstr "Alıcı"
 
-#: finance_export.py:139
+#: finance_export.py:139 templates/einvoice_view.html:54
 msgid "Продавач"
 msgstr "Satıcı"
 
@@ -1185,15 +1639,17 @@ msgid "ДДС № на продавача"
 msgstr "Satıcı KDV No."
 
 #: finance_export.py:141 finance_export.py:173 routes_documents.py:1036
-#: templates/_invoice_macros.html:142
+#: templates/_invoice_macros.html:142 templates/einvoice_view.html:47
 msgid "Валута"
 msgstr "Para birimi"
 
-#: finance_export.py:142
+#: finance_export.py:142 templates/einvoice_view.html:69
+#: templates/einvoice_view.html:109
 msgid "Сума без ДДС"
 msgstr "KDV hariç tutar"
 
-#: finance_export.py:143
+#: finance_export.py:143 templates/einvoice_view.html:69
+#: templates/einvoice_view.html:94 templates/einvoice_view.html:110
 msgid "ДДС"
 msgstr "KDV"
 
@@ -1214,7 +1670,7 @@ msgstr "%0 KDV gerekçesi"
 msgid "Условия на плащане"
 msgstr "Ödeme koşulları"
 
-#: finance_export.py:148
+#: finance_export.py:148 templates/einvoice_view.html:46
 msgid "Падеж"
 msgstr "Vade tarihi"
 
@@ -1231,7 +1687,7 @@ msgstr "Sipariş No. (PO)"
 msgid "Брой редове"
 msgstr "Satır sayısı"
 
-#: finance_export.py:152 routes_invoices.py:703 templates/invoices.html:95
+#: finance_export.py:152 routes_invoices.py:707 templates/invoices.html:95
 #: templates/invoices.html:100
 msgid "Издал"
 msgstr "Düzenleyen"
@@ -1263,7 +1719,8 @@ msgstr "Açıklama"
 msgid "Позиция"
 msgstr "Pozisyon"
 
-#: finance_export.py:169 routes_invoices.py:703 templates/pallet_form.html:234
+#: finance_export.py:169 routes_invoices.py:707 templates/einvoice_view.html:68
+#: templates/pallet_form.html:234
 msgid "Количество"
 msgstr "Miktar"
 
@@ -1283,19 +1740,19 @@ msgstr "Tutar"
 msgid "Няма фактури за износ при този филтър."
 msgstr "Bu filtre için dışa aktarılacak fatura yok."
 
-#: finance_export.py:277 global_search.py:103 routes_invoices.py:708
-#: routes_reports.py:506 templates/base.html:119
+#: finance_export.py:277 global_search.py:103 routes_invoices.py:712
+#: routes_reports.py:506 templates/base.html:120
 #: templates/customs_intrastat.html:20 templates/orders_overview.html:53
 #: templates/reports.html:62 ui_modern.py:25
 msgid "Фактури"
 msgstr "Faturalar"
 
-#: finance_export.py:284 templates/base.html:370
+#: finance_export.py:284 templates/base.html:373
 #: templates/customs_intrastat.html:24
 msgid "Редове"
 msgstr "Satırlar"
 
-#: finance_export.py:291 routes_documents.py:530 routes_invoices.py:744
+#: finance_export.py:291 routes_documents.py:530 routes_invoices.py:748
 #, python-format
 msgid ""
 "Показани са първите %(count)d документа — стеснете филтъра, за да "
@@ -1306,8 +1763,8 @@ msgstr ""
 
 #: finance_export.py:353 routes_parties.py:628 templates/_parties.html:165
 #: templates/carrier_form.html:42 templates/carrier_form.html:43
-#: templates/carrier_form.html:44 templates/fleet.html:87
-#: templates/pallet_party.html:30
+#: templates/carrier_form.html:44 templates/einvoice_view.html:103
+#: templates/fleet.html:87 templates/pallet_party.html:30
 msgid "Бележка"
 msgstr "Not"
 
@@ -1386,11 +1843,6 @@ msgstr "gönderici firmanın IBAN'ı yok"
 #: finance_export.py:388
 msgid "редове без количество или цена са пропуснати"
 msgstr "miktarı veya fiyatı olmayan satırlar atlandı"
-
-#: finance_export.py:415
-#, python-format
-msgid "Е-фактурата не е създадена: %(reason)s"
-msgstr "E-fatura oluşturulmadı: %(reason)s"
 
 #: finance_export.py:453
 #, python-format
@@ -1645,11 +2097,6 @@ msgstr "ambalaj"
 msgid "бележка"
 msgstr "not"
 
-#: global_search.py:71 global_search.py:75 global_search.py:79
-#: global_search.py:93
-msgid "адрес"
-msgstr "adres"
-
 #: global_search.py:72 global_search.py:80 global_search.py:94
 msgid "град"
 msgstr "şehir"
@@ -1682,13 +2129,10 @@ msgstr "firma"
 msgid "псевдоним"
 msgstr "takma ad"
 
-#: global_search.py:81 global_search.py:94 templates/clients.html:42
-#: templates/clients.html:47
-msgid "ЕИК"
-msgstr "Şirket Kimlik No (EIK)"
-
 #: global_search.py:81 global_search.py:95 templates/_invoice_macros.html:29
 #: templates/clients.html:42 templates/clients.html:47
+#: templates/einvoice_ready.html:99 templates/einvoice_ready.html:105
+#: templates/einvoice_view.html:13
 msgid "ДДС №"
 msgstr "KDV No."
 
@@ -1737,25 +2181,25 @@ msgstr "kod"
 msgid "EORI"
 msgstr "EORI"
 
-#: global_search.py:102 routes_documents.py:463 templates/base.html:104
+#: global_search.py:102 routes_documents.py:463 templates/base.html:105
 #: templates/documents.html:3 ui_modern.py:24
 msgid "Документи"
 msgstr "Belgeler"
 
-#: global_search.py:104 templates/base.html:127 templates/clients.html:3
+#: global_search.py:104 templates/base.html:130 templates/clients.html:3
 #: templates/clients.html:5
 msgid "Адресна книга"
 msgstr "Adres defteri"
 
-#: global_search.py:105 templates/base.html:124
+#: global_search.py:105 templates/base.html:127
 msgid "Адресна книга (фактури)"
 msgstr "Adres defteri (faturalar)"
 
-#: global_search.py:106 templates/base.html:133 templates/materials.html:3
+#: global_search.py:106 templates/base.html:136 templates/materials.html:3
 msgid "Материали"
 msgstr "Malzemeler"
 
-#: global_search.py:107 templates/base.html:129 templates/carriers.html:4
+#: global_search.py:107 templates/base.html:132 templates/carriers.html:4
 msgid "Превозвачи"
 msgstr "Taşıyıcılar"
 
@@ -1800,17 +2244,6 @@ msgstr "Firma"
 #: templates/settings.html:70
 msgid "Телефон"
 msgstr "Telefon"
-
-#: invoice_clients_module.py:164 invoice_clients_module.py:167
-#: templates/_invoice_macros.html:32 templates/_parties.html:103
-#: templates/client_form.html:91 templates/clients.html:42
-#: templates/clients.html:47 templates/cmr_form.html:37
-#: templates/cmr_form.html:59 templates/packing_form.html:32
-#: templates/packing_form.html:62 templates/pallet_bulk_review.html:99
-#: templates/pallet_form.html:130 templates/waybill_form.html:29
-#: templates/waybill_form.html:37 templates/waybill_form.html:50
-msgid "Адрес"
-msgstr "Adres"
 
 #: invoice_clients_module.py:165 invoice_clients_module.py:166
 #: invoice_clients_module.py:167 templates/invoice_client_form.html:61
@@ -1997,10 +2430,6 @@ msgstr ""
 #: templates/orders_overview.html:53
 msgid "Палетни карти"
 msgstr "Palet kartları"
-
-#: orders_overview.py:48 templates/orders_overview.html:52
-msgid "Фактура"
-msgstr "Fatura"
 
 #: orders_overview.py:49 shipment_status.py:49
 msgid "Доставена"
@@ -2487,41 +2916,10 @@ msgstr "Takma ad"
 msgid "Адрес (улица, №)"
 msgstr "Adres (cadde, no)"
 
-#: routes_clients.py:248 templates/_parties.html:104
-#: templates/carrier_form.html:30 templates/client_form.html:50
-#: templates/client_form.html:93 templates/clients.html:42
-#: templates/clients.html:47 templates/cmr_form.html:40
-#: templates/cmr_form.html:62 templates/packing_form.html:65
-#: templates/pallet_bulk_review.html:102 templates/pallet_form.html:133
-#: templates/settings.html:26 templates/waybill_form.html:53
-msgid "Град"
-msgstr "Şehir"
-
-#: routes_clients.py:248 templates/carrier_form.html:29
-#: templates/client_form.html:46 templates/settings.html:22
-msgid "Пощенски код"
-msgstr "Posta kodu"
-
-#: routes_clients.py:248 templates/_parties.html:105
-#: templates/carrier_form.html:31 templates/client_form.html:54
-#: templates/client_form.html:94 templates/clients.html:42
-#: templates/clients.html:47 templates/cmr_form.html:35
-#: templates/cmr_form.html:57 templates/packing_form.html:66
-#: templates/pallet_bulk_review.html:103 templates/pallet_form.html:134
-#: templates/settings.html:30 templates/waybill_form.html:54
-msgid "Държава"
-msgstr "Ülke"
-
 #: routes_clients.py:249 templates/client_form.html:60
 #: templates/settings.html:60
 msgid "ЕИК / Булстат"
 msgstr "Şirket Kimlik No (EIK)"
-
-#: routes_clients.py:249 templates/_parties.html:99
-#: templates/carrier_form.html:20 templates/client_form.html:64
-#: templates/settings.html:64
-msgid "ДДС номер"
-msgstr "KDV numarası"
 
 #: routes_clients.py:250 templates/carrier_form.html:35
 #: templates/client_form.html:76 templates/packing_form.html:45
@@ -2610,13 +3008,14 @@ msgstr "Tür"
 
 #: routes_documents.py:457 routes_documents.py:1088 routes_parties.py:53
 #: routes_reports.py:502 routes_reports.py:607 templates/dashboard.html:169
-#: templates/documents.html:88 templates/invoices.html:80
+#: templates/documents.html:88 templates/einvoice_ready.html:99
+#: templates/einvoice_ready.html:103 templates/invoices.html:80
 #: templates/pallet_accounts.html:66 templates/pallet_bulk_result.html:30
 #: templates/reports.html:27 templates/reports.html:61
 msgid "Клиент"
 msgstr "Müşteri"
 
-#: routes_documents.py:457 routes_documents.py:1079 routes_invoices.py:703
+#: routes_documents.py:457 routes_documents.py:1079 routes_invoices.py:707
 #: templates/packing_form.html:88 templates/pallet_bulk_review.html:220
 #: templates/pallet_form.html:237 templates/pallet_form.html:315
 msgid "Поръчка №"
@@ -2644,7 +3043,7 @@ msgstr "Net, kg"
 msgid "Обем, м³"
 msgstr "Hacim, m³"
 
-#: routes_documents.py:458 routes_invoices.py:703 routes_reports.py:507
+#: routes_documents.py:458 routes_invoices.py:707 routes_reports.py:507
 #: templates/reports.html:62
 msgid "Сума, EUR"
 msgstr "Tutar, EUR"
@@ -2661,7 +3060,7 @@ msgstr "Evet"
 msgid "Не"
 msgstr "Hayır"
 
-#: routes_documents.py:515 routes_invoices.py:741 routes_parties.py:607
+#: routes_documents.py:515 routes_invoices.py:745 routes_parties.py:607
 #: routes_reports.py:599 templates/_parties.html:53
 #: templates/pallet_accounts.html:33 templates/pallet_party.html:19
 #: templates/reports.html:99
@@ -3369,35 +3768,35 @@ msgstr "Bu önizlemedeki belge zaten düzenlendi/kaydedildi."
 msgid "Прегледът е изтекъл — генерирайте го отново от формата."
 msgstr "Önizlemenin süresi doldu — formdan yeniden oluşturun."
 
-#: routes_invoices.py:202 routes_pallet_extra.py:410
+#: routes_invoices.py:206 routes_pallet_extra.py:410
 msgid "Въведете номер или баркод на палетна карта."
 msgstr "Palet kartının numarasını veya barkodunu girin."
 
-#: routes_invoices.py:231
+#: routes_invoices.py:235
 #, python-format
 msgid "Палетна карта № %s няма редове за прехвърляне."
 msgstr "%s numaralı palet kartında aktarılacak satır yok."
 
-#: routes_invoices.py:243 routes_pallet_extra.py:441
+#: routes_invoices.py:247 routes_pallet_extra.py:441
 #, python-format
 msgid "Най-много %d палетни карти наведнъж — останалите не са добавени."
 msgstr "Bir seferde en fazla %d palet kartı — kalanlar eklenmedi."
 
-#: routes_invoices.py:245 routes_pallet_extra.py:444
+#: routes_invoices.py:249 routes_pallet_extra.py:444
 msgid "Няма намерени палетни карти."
 msgstr "Palet kartı bulunamadı."
 
-#: routes_invoices.py:270 routes_pallet_extra.py:387
+#: routes_invoices.py:274 routes_pallet_extra.py:387
 #, python-format
 msgid "Намереният документ не е палетна карта (%s)."
 msgstr "Bulunan belge bir palet kartı değil (%s)."
 
-#: routes_invoices.py:271
+#: routes_invoices.py:275
 #, python-format
 msgid "Няма документ с номер/баркод „%s“."
 msgstr "„%s“ numarasına/barkoduna sahip belge yok."
 
-#: routes_invoices.py:405 routes_materials.py:214 routes_pallet_extra.py:578
+#: routes_invoices.py:409 routes_materials.py:214 routes_pallet_extra.py:578
 #, python-format
 msgid ""
 "Файлът съдържа повече от %d реда данни — заредени са само първите %d, "
@@ -3408,39 +3807,39 @@ msgstr ""
 "yüklendi, geri kalanı atlandı. Dosyayı en fazla %d satırlık parçalara "
 "bölün ve arka arkaya yükleyin — her yükleme önceden yüklenenlere eklenir."
 
-#: routes_invoices.py:479
+#: routes_invoices.py:483
 msgid "Няма запомнен Excel файл — изберете файл (.xlsx)."
 msgstr "Hatırlanan Excel dosyası yok — bir dosya seçin (.xlsx)."
 
-#: routes_invoices.py:483
+#: routes_invoices.py:487
 msgid "Изберете Excel файл (.xlsx)."
 msgstr "Bir Excel dosyası (.xlsx) seçin."
 
-#: routes_invoices.py:494 routes_materials.py:189 routes_pallet_extra.py:737
+#: routes_invoices.py:498 routes_materials.py:189 routes_pallet_extra.py:737
 msgid "Файлът не може да бъде прочетен. Уверете се, че е валиден .xlsx файл."
 msgstr "Dosya okunamadı. Geçerli bir .xlsx dosyası olduğundan emin olun."
 
-#: routes_invoices.py:702 routes_parties.py:607 routes_parties.py:627
+#: routes_invoices.py:706 routes_parties.py:607 routes_parties.py:627
 #: templates/fleet.html:36 templates/invoices.html:81
 #: templates/invoices.html:94 templates/invoices.html:100
 #: templates/pallet_accounts.html:33
 msgid "Вид"
 msgstr "Tür"
 
-#: routes_invoices.py:702 templates/invoices.html:95
+#: routes_invoices.py:706 templates/invoices.html:95
 #: templates/invoices.html:100
 msgid "Условие"
 msgstr "Koşul"
 
-#: routes_invoices.py:817
+#: routes_invoices.py:821
 msgid "Въведете име на записа."
 msgstr "Kayıt için bir ad girin."
 
-#: routes_invoices.py:834
+#: routes_invoices.py:838
 msgid "Записът в адресната книга за фактури е запазен."
 msgstr "Fatura adres defterindeki kayıt kaydedildi."
 
-#: routes_invoices.py:866
+#: routes_invoices.py:870
 msgid "Записът е изтрит от адресната книга за фактури."
 msgstr "Kayıt fatura adres defterinden silindi."
 
@@ -3704,7 +4103,7 @@ msgstr "Bu palet kartları zaten düzenlendi — sonuç gösteriliyor."
 msgid "Възстановени са незаписаните данни от прегледа — %d палетни карти."
 msgstr "İncelemedeki kaydedilmemiş veriler geri yüklendi — %d palet kartı."
 
-#: routes_pallet_extra.py:982 templates/base.html:347
+#: routes_pallet_extra.py:982 templates/base.html:350
 #, python-brace-format
 msgid "{n} от {total}"
 msgstr "{n} / {total}"
@@ -4353,7 +4752,7 @@ msgstr "Dosya POD olarak işaretlendi."
 msgid "Отметката „POD“ е махната."
 msgstr "POD işareti kaldırıldı."
 
-#: shipment_status.py:826 templates/_macros.html:164
+#: shipment_status.py:826 templates/_macros.html:166
 msgid "Не е избран нито един документ."
 msgstr "Hiçbir belge seçilmedi."
 
@@ -4381,7 +4780,7 @@ msgstr "“Sevkiyatı tekrarla” durduruldu."
 
 #: shipment_status.py:921 templates/_customs.html:47
 #: templates/_shipment_status_bar.html:31
-#: templates/_shipment_status_bar.html:34 templates/base.html:329
+#: templates/_shipment_status_bar.html:34 templates/base.html:332
 msgid "авто"
 msgstr "otomatik"
 
@@ -4411,15 +4810,15 @@ msgstr "%(title)s No. %(number)s, %(date)s"
 msgid "Настройката за разхода и маржа на пратките е запазена."
 msgstr "Sevkiyat maliyeti ve marjı ayarı kaydedildi."
 
-#: templates/base.html:126 ui_modern.py:26
+#: templates/base.html:129 ui_modern.py:26
 msgid "Управление"
 msgstr "Yönetim"
 
-#: templates/base.html:139 ui_modern.py:27
+#: templates/base.html:142 ui_modern.py:27
 msgid "Администрация"
 msgstr "Yönetim (Admin)"
 
-#: templates/base.html:156 templates/my_settings.html:2
+#: templates/base.html:159 templates/my_settings.html:2
 #: templates/my_settings.html:8 ui_modern.py:28
 msgid "Настройки"
 msgstr "Ayarlar"
@@ -4770,7 +5169,7 @@ msgstr "Firma, şehir, sicil veya KDV numarası…"
 msgid "Клиенти по търсенето:"
 msgstr "Aramaya uyan müşteriler:"
 
-#: templates/_book_entry_links.html:42 templates/base.html:353
+#: templates/_book_entry_links.html:42 templates/base.html:356
 #: templates/clients.html:76
 msgid "Няма намерени клиенти по това търсене."
 msgstr "Bu aramayla eşleşen müşteri yok."
@@ -4848,7 +5247,7 @@ msgstr "Yük tek bir 13,6 m dorseye sığmıyor."
 msgid "Въведете брой и размери (или вид палет), за да се изчисли."
 msgstr "Hesaplamak için adet ve ölçüleri (veya palet tipini) girin."
 
-#: templates/_customs.html:52 templates/base.html:343
+#: templates/_customs.html:52 templates/base.html:346
 #: templates/load_plan.html:22 templates/load_plan.html:31
 msgid "Премахни реда"
 msgstr "Satırı kaldır"
@@ -4885,7 +5284,7 @@ msgstr "1 = istiflenmez, 2 = üst üste iki palet"
 msgid "Етажи"
 msgstr "Kat"
 
-#: templates/_customs.html:60 templates/_macros.html:217
+#: templates/_customs.html:60 templates/_macros.html:219
 #: templates/admin_users.html:49 templates/carriers.html:30
 #: templates/client_form.html:123 templates/clients.html:42
 #: templates/dashboard.html:169 templates/dashboard.html:187
@@ -4971,11 +5370,11 @@ msgid ""
 "товарене."
 msgstr "Norveç (Digitoll): yüklemeden önce %(count)d zorunlu veri eksik."
 
-#: templates/_customs.html:140
+#: templates/_customs.html:140 templates/einvoice_ready.html:50
 msgid "наред"
 msgstr "tamam"
 
-#: templates/_customs.html:140
+#: templates/_customs.html:140 templates/einvoice_ready.html:56
 msgid "по избор"
 msgstr "isteğe bağlı"
 
@@ -5000,7 +5399,7 @@ msgid "Платимо тегло"
 msgstr "Ücretlendirilebilir ağırlık"
 
 #: templates/_customs.html:154 templates/_pallet_net.html:13
-#: templates/_shipment_status_bar.html:80 templates/base.html:374
+#: templates/_shipment_status_bar.html:80 templates/base.html:377
 #: templates/load_plan.html:138 templates/load_plan.html:144
 #: templates/load_plan.html:164 templates/load_plan.html:167
 #: templates/load_plan.html:175 templates/load_plan.html:183
@@ -5019,7 +5418,7 @@ msgstr "Verileri indir (eFTI JSON)"
 msgid "Изтегли данни (eFTI XML)"
 msgstr "Verileri indir (eFTI XML)"
 
-#: templates/_customs.html:181 templates/base.html:115
+#: templates/_customs.html:181 templates/base.html:116
 msgid "Митници и износ"
 msgstr "Gümrük ve ihracat"
 
@@ -5028,8 +5427,8 @@ msgstr "Gümrük ve ihracat"
 msgid "Калкулатор LDM"
 msgstr "LDM hesaplayıcı"
 
-#: templates/_customs.html:182 templates/_macros.html:107
-#: templates/_topbar.html:31 templates/base.html:117 templates/load_plan.html:2
+#: templates/_customs.html:182 templates/_macros.html:109
+#: templates/_topbar.html:31 templates/base.html:118 templates/load_plan.html:2
 #: templates/load_plan.html:26
 msgid "Подредба в камиона"
 msgstr "Kamyon yükleme planı"
@@ -5229,8 +5628,8 @@ msgstr "Dosyadan yükle"
 msgid "Предварителен преглед (без запис)"
 msgstr "Önizleme (kaydetmeden)"
 
-#: templates/_invoice_macros.html:249 templates/_macros.html:189
-#: templates/_parties.html:109 templates/base.html:251
+#: templates/_invoice_macros.html:249 templates/_macros.html:191
+#: templates/_parties.html:109 templates/base.html:254
 #: templates/carrier_form.html:64 templates/change_password.html:20
 #: templates/client_delete_confirm.html:15 templates/client_form.html:107
 #: templates/cmr_form.html:176 templates/dualuse_form.html:107
@@ -5258,12 +5657,12 @@ msgstr "/"
 msgid "Следваща"
 msgstr "Sonraki"
 
-#: templates/_macros.html:51 templates/_macros.html:190
+#: templates/_macros.html:51 templates/_macros.html:192
 #: templates/shipment_print.html:11 templates/transport_order_print.html:11
 msgid "За PDF: изберете „Save as PDF“ / „Запази като PDF“ в прозореца за печат"
 msgstr "PDF için: yazdırma penceresinde \"PDF olarak kaydet\" seçeneğini seçin"
 
-#: templates/_macros.html:51 templates/_macros.html:190
+#: templates/_macros.html:51 templates/_macros.html:192
 #: templates/customs_check.html:7 templates/shipment_print.html:11
 #: templates/transport_order_print.html:11
 msgid "Печат / PDF"
@@ -5282,7 +5681,7 @@ msgstr "Önizleme — belge kaydedilmedi"
 msgid "Назад към формата"
 msgstr "Forma geri dön"
 
-#: templates/_macros.html:90 templates/_macros.html:145
+#: templates/_macros.html:90 templates/_macros.html:147
 msgid "Брой екземпляри"
 msgstr "Kopya sayısı"
 
@@ -5302,86 +5701,90 @@ msgstr "Yeni olarak kopyala"
 msgid "Изтегли PDF"
 msgstr "PDF indir"
 
-#: templates/_macros.html:105
+#: templates/_macros.html:105 templates/einvoice_view.html:23
 msgid "Е-фактура (XML)"
 msgstr "E-fatura (XML)"
 
-#: templates/_macros.html:108 templates/shipment_print.html:14
+#: templates/_macros.html:107
+msgid "Провери е-фактурата"
+msgstr "E-faturayı kontrol et"
+
+#: templates/_macros.html:110 templates/shipment_print.html:14
 msgid "Отвори като имейл"
 msgstr "E-posta olarak aç"
 
-#: templates/_macros.html:113
+#: templates/_macros.html:115
 msgid "Към фактурите"
 msgstr "Faturalara"
 
-#: templates/_macros.html:115
+#: templates/_macros.html:117
 msgid "Към документите"
 msgstr "Belgelere git"
 
-#: templates/_macros.html:139
+#: templates/_macros.html:141
 msgid "Включи в печата"
 msgstr "Yazdırmaya dahil et"
 
-#: templates/_macros.html:145
+#: templates/_macros.html:147
 msgid "Брой екземпляри от всяка палетна карта"
 msgstr "Her palet kartından kopya sayısı"
 
-#: templates/_macros.html:146
+#: templates/_macros.html:148
 #, python-format
 msgid "%(n)d екз."
 msgstr "%(n)d nüsha"
 
-#: templates/_macros.html:149
+#: templates/_macros.html:151
 msgid "Палетните карти се печатат по една на лист A4"
 msgstr "Palet kartları A4 sayfa başına bir tane yazdırılır"
 
-#: templates/_macros.html:152
+#: templates/_macros.html:154
 msgid "Премести нагоре"
 msgstr "Yukarı taşı"
 
-#: templates/_macros.html:152
+#: templates/_macros.html:154
 msgid "Премести нагоре (Alt+↑)"
 msgstr "Yukarı taşı (Alt+↑)"
 
-#: templates/_macros.html:153
+#: templates/_macros.html:155
 msgid "Премести надолу"
 msgstr "Aşağı taşı"
 
-#: templates/_macros.html:153
+#: templates/_macros.html:155
 msgid "Премести надолу (Alt+↓)"
 msgstr "Aşağı taşı (Alt+↓)"
 
-#: templates/_macros.html:155
+#: templates/_macros.html:157
 msgid "Плъзнете, за да смените подредбата"
 msgstr "Sırayı değiştirmek için sürükleyin"
 
-#: templates/_macros.html:163
+#: templates/_macros.html:165
 msgid "заглавен лист"
 msgstr "kapak sayfası"
 
-#: templates/_macros.html:163
+#: templates/_macros.html:165
 msgid "Ще се отпечатат:"
 msgstr "Yazdırılacak:"
 
-#: templates/_macros.html:165
+#: templates/_macros.html:167
 msgid "Документът вече е в списъка."
 msgstr "Belge zaten listede."
 
-#: templates/_macros.html:166
+#: templates/_macros.html:168
 msgid "Търсенето не успя — проверете връзката и опитайте отново."
 msgstr "Arama başarısız oldu — bağlantıyı kontrol edip tekrar deneyin."
 
-#: templates/_macros.html:169
+#: templates/_macros.html:171
 msgid "Печат на цялата пратка"
 msgstr "Tüm sevkiyatı yazdır"
 
-#: templates/_macros.html:170 templates/base.html:46 templates/base.html:247
-#: templates/base.html:260 templates/pallet_bulk_review.html:28
+#: templates/_macros.html:172 templates/base.html:47 templates/base.html:250
+#: templates/base.html:263 templates/pallet_bulk_review.html:28
 #: templates/pallet_form.html:19
 msgid "Затвори"
 msgstr "Kapat"
 
-#: templates/_macros.html:173
+#: templates/_macros.html:175
 msgid ""
 "Свързаните документи са намерени автоматично — по номер на поръчка (PO), "
 "по фактурата, посочена в ЧМР, и по „Свързано ЧМР №“ на палетните карти. "
@@ -5393,63 +5796,63 @@ msgstr ""
 "edilecekleri işaretleyin; sıralamayı sürükleyerek veya oklarla "
 "değiştirin."
 
-#: templates/_macros.html:174
+#: templates/_macros.html:176
 msgid "Документи за печат"
 msgstr "Yazdırılacak belgeler"
 
-#: templates/_macros.html:179
+#: templates/_macros.html:181
 msgid "Добави документ по номер или баркод"
 msgstr "Numara veya barkodla belge ekle"
 
-#: templates/_macros.html:181
+#: templates/_macros.html:183
 msgid "+ добави документ по номер или баркод…"
 msgstr "+ numara veya barkodla belge ekle…"
 
-#: templates/_macros.html:182
+#: templates/_macros.html:184
 msgid "Добави"
 msgstr "Ekle"
 
-#: templates/_macros.html:185 templates/shipment_print.html:17
+#: templates/_macros.html:187 templates/shipment_print.html:17
 msgid "Заглавен лист със съдържание"
 msgstr "İçindekiler kapak sayfası"
 
-#: templates/_macros.html:207
+#: templates/_macros.html:209
 msgid "Прикачени снимки/сканирания"
 msgstr "Ekli fotoğraflar/taramalar"
 
-#: templates/_macros.html:211
+#: templates/_macros.html:213
 msgid "Файл за прикачване (снимка или PDF)"
 msgstr "Eklenecek dosya (fotoğraf veya PDF)"
 
-#: templates/_macros.html:213
+#: templates/_macros.html:215
 msgid "Прикачи"
 msgstr "Ekle"
 
-#: templates/_macros.html:217
+#: templates/_macros.html:219
 msgid "Файл"
 msgstr "Dosya"
 
-#: templates/_macros.html:217
+#: templates/_macros.html:219
 msgid "Качен от"
 msgstr "Yükleyen"
 
-#: templates/_macros.html:220 templates/_shipment_status_bar.html:69
+#: templates/_macros.html:222 templates/_shipment_status_bar.html:69
 msgid "POD — сканиран подписан документ"
 msgstr "POD — taranmış imzalı belge"
 
-#: templates/_macros.html:225
+#: templates/_macros.html:227
 msgid "Изтриване на прикачения файл?"
 msgstr "Ek dosya silinsin mi?"
 
-#: templates/_macros.html:228 templates/_macros.html:229
+#: templates/_macros.html:230 templates/_macros.html:231
 msgid "Изтрий прикачения файл"
 msgstr "Ekli dosyayı sil"
 
-#: templates/_macros.html:236
+#: templates/_macros.html:238
 msgid "Няма прикачени файлове."
 msgstr "Ekli dosya yok."
 
-#: templates/_macros.html:251
+#: templates/_macros.html:253
 msgid ""
 "Коя езикова версия на данните на фирмата изпращач (виж Настройки) да се "
 "предзареди"
@@ -5457,12 +5860,12 @@ msgstr ""
 "Gönderici firma verilerinin hangi dil sürümünün (bkz. Ayarlar) önceden "
 "yükleneceği"
 
-#: templates/_macros.html:318 templates/clients.html:27
+#: templates/_macros.html:320 templates/clients.html:27
 #: templates/invoice_clients.html:25
 msgid "Изчисти търсенето"
 msgstr "Aramayı temizle"
 
-#: templates/_macros.html:327
+#: templates/_macros.html:329
 msgid "Премахни този филтър"
 msgstr "Bu filtreyi kaldır"
 
@@ -5633,7 +6036,7 @@ msgstr ""
 "elle düzeltmeyle kaydedilir."
 
 #: templates/_parties.html:62 templates/_parties.html:121
-#: templates/base.html:132 templates/pallet_accounts.html:5
+#: templates/base.html:135 templates/pallet_accounts.html:5
 #: templates/pallet_accounts.html:7
 msgid "Палетни сметки"
 msgstr "Palet hesapları"
@@ -5966,7 +6369,7 @@ msgstr "Sevkiyatı tekrarla"
 msgid "Път"
 msgstr "Yol"
 
-#: templates/_topbar.html:7 templates/base.html:102 templates/dashboard.html:2
+#: templates/_topbar.html:7 templates/base.html:103 templates/dashboard.html:2
 #: templates/dashboard_modern.html:6
 msgid "Табло"
 msgstr "Panel"
@@ -5979,13 +6382,13 @@ msgstr "Yeni"
 msgid "Бързи действия"
 msgstr "Hızlı işlemler"
 
-#: templates/_topbar.html:22 templates/base.html:105 templates/cmr_form.html:6
+#: templates/_topbar.html:22 templates/base.html:106 templates/cmr_form.html:6
 #: templates/dashboard.html:89 templates/dashboard_modern.html:103
 #: templates/dashboard_modern.html:213
 msgid "Ново ЧМР"
 msgstr "Yeni CMR"
 
-#: templates/_topbar.html:25 templates/base.html:108
+#: templates/_topbar.html:25 templates/base.html:109
 #: templates/dashboard.html:95 templates/dashboard_modern.html:216
 msgid "Товарителница"
 msgstr "Taşıma Senedi"
@@ -6010,7 +6413,7 @@ msgstr "Yardım"
 msgid "Клавишни комбинации"
 msgstr "Klavye kısayolları"
 
-#: templates/_topbar.html:49 templates/base.html:89 templates/base.html:172
+#: templates/_topbar.html:49 templates/base.html:90 templates/base.html:175
 #: templates/search.html:7 templates/search.html:15
 msgid "Търсене в цялата програма"
 msgstr "Tüm programda ara"
@@ -6036,12 +6439,12 @@ msgid "Профил"
 msgstr "Profil"
 
 #: templates/_topbar.html:67 templates/admin_users.html:30
-#: templates/admin_users.html:54 templates/base.html:154
+#: templates/admin_users.html:54 templates/base.html:157
 msgid "Администратор"
 msgstr "Yönetici"
 
 #: templates/_topbar.html:67 templates/admin_users.html:29
-#: templates/admin_users.html:54 templates/base.html:154
+#: templates/admin_users.html:54 templates/base.html:157
 msgid "Служител"
 msgstr "Çalışan"
 
@@ -6058,7 +6461,7 @@ msgstr "Görünüm ve tema"
 msgid "Системни настройки"
 msgstr "Sistem ayarları"
 
-#: templates/_topbar.html:76 templates/base.html:163
+#: templates/_topbar.html:76 templates/base.html:166
 msgid "Изход"
 msgstr "Çıkış"
 
@@ -6122,7 +6525,7 @@ msgid "Няма записи."
 msgstr "Kayıt yok."
 
 #: templates/admin_users.html:2 templates/admin_users.html:4
-#: templates/base.html:140
+#: templates/base.html:143
 msgid "Админ панел"
 msgstr "Yönetici paneli"
 
@@ -6207,101 +6610,105 @@ msgstr "Bu çalışan silinsin mi?"
 msgid "Изтрий"
 msgstr "Sil"
 
-#: templates/base.html:62
+#: templates/base.html:63
 msgid "Към съдържанието"
 msgstr "İçeriğe geç"
 
-#: templates/base.html:72
+#: templates/base.html:73
 msgid "Свий менюто"
 msgstr "Menüyü daralt"
 
-#: templates/base.html:72
+#: templates/base.html:73
 msgid "Свий / разгъни менюто"
 msgstr "Menüyü daralt / genişlet"
 
-#: templates/base.html:74
+#: templates/base.html:75
 msgid "Сканирайте баркод от всяка страница"
 msgstr "Her sayfadaki barkodu tarayın"
 
-#: templates/base.html:77
+#: templates/base.html:78
 msgid "Сканирай баркод…"
 msgstr "Barkod tara…"
 
-#: templates/base.html:83 templates/base.html:364 templates/search.html:23
+#: templates/base.html:84 templates/base.html:367 templates/search.html:23
 msgid "Няма намерени резултати."
 msgstr "Sonuç bulunamadı."
 
-#: templates/base.html:83 templates/base.html:88 templates/base.html:357
+#: templates/base.html:84 templates/base.html:89 templates/base.html:360
 msgid "Търсене…"
 msgstr "Aranıyor…"
 
-#: templates/base.html:84 templates/search.html:35
+#: templates/base.html:85 templates/search.html:35
 msgid "Намерено в:"
 msgstr "Bulunduğu yer:"
 
-#: templates/base.html:84 templates/search.html:36
+#: templates/base.html:85 templates/search.html:36
 msgid "ред"
 msgstr "satır"
 
-#: templates/base.html:85 templates/search.html:43
+#: templates/base.html:86 templates/search.html:43
 msgid "Виж всички в раздела"
 msgstr "Bölümde tümünü gör"
 
-#: templates/base.html:85
+#: templates/base.html:86
 #, python-brace-format
 msgid "Всички резултати за „{q}“ (Enter)"
 msgstr "\"{q}\" için tüm sonuçlar (Enter)"
 
-#: templates/base.html:86
+#: templates/base.html:87
 msgid "Търсенето не успя — опитайте пак."
 msgstr "Arama başarısız — tekrar deneyin."
 
-#: templates/base.html:94
+#: templates/base.html:95
 msgid "Сканирай с камера"
 msgstr "Kamera ile tara"
 
-#: templates/base.html:111 templates/dashboard_modern.html:104
+#: templates/base.html:112 templates/dashboard_modern.html:104
 msgid "Всички документи"
 msgstr "Tüm belgeler"
 
-#: templates/base.html:113 templates/reports.html:2 templates/reports.html:6
+#: templates/base.html:114 templates/reports.html:2 templates/reports.html:6
 #: templates/reports.html:69
 msgid "Справки"
 msgstr "Raporlar"
 
-#: templates/base.html:123 templates/invoice_clients.html:10
+#: templates/base.html:124 templates/invoice_clients.html:10
 #: templates/invoices.html:3 templates/invoices.html:5
 msgid "Издадени фактури"
 msgstr "Düzenlenen faturalar"
 
-#: templates/base.html:130 templates/fleet.html:5 templates/fleet.html:9
+#: templates/base.html:126 templates/einvoice_ready.html:2
+msgid "Е-фактури 2028"
+msgstr "E-faturalar 2028"
+
+#: templates/base.html:133 templates/fleet.html:5 templates/fleet.html:9
 msgid "Автопарк"
 msgstr "Filo"
 
-#: templates/base.html:131 templates/orders_overview.html:7
+#: templates/base.html:134 templates/orders_overview.html:7
 #: templates/orders_overview.html:11
 msgid "Поръчки"
 msgstr "Siparişler"
 
-#: templates/base.html:135 templates/settings.html:2 templates/settings.html:4
+#: templates/base.html:138 templates/settings.html:2 templates/settings.html:4
 msgid "Фирма изпращач"
 msgstr "Gönderici firma"
 
-#: templates/base.html:142 templates/my_settings.html:2
+#: templates/base.html:145 templates/my_settings.html:2
 #: templates/my_settings.html:5
 msgid "Система"
 msgstr "Sistem"
 
-#: templates/base.html:147 templates/base.html:148 templates/login.html:168
+#: templates/base.html:150 templates/base.html:151 templates/login.html:168
 #: templates/login.html:169
 msgid "Създател на програмата"
 msgstr "Programın yaratıcısı"
 
-#: templates/base.html:173
+#: templates/base.html:176
 msgid "Меню"
 msgstr "Menü"
 
-#: templates/base.html:198
+#: templates/base.html:201
 msgid ""
 "Отдалеченият достъп е ВКЛЮЧЕН — програмата в момента е достъпна от целия "
 "интернет през публичен адрес."
@@ -6309,11 +6716,11 @@ msgstr ""
 "Uzaktan erişim AÇIK — program şu anda genel bir adres üzerinden tüm "
 "internetten erişilebilir durumda."
 
-#: templates/base.html:199
+#: templates/base.html:202
 msgid "Управление в Настройки"
 msgstr "Ayarlar'dan yönetin"
 
-#: templates/base.html:211
+#: templates/base.html:214
 #, python-format
 msgid ""
 "Насрочено е възстановяване на базата данни от архив (заявено на "
@@ -6328,69 +6735,69 @@ msgstr ""
 "Geri yükleme tamamlanana veya iptal edilene kadar yeni belge "
 "düzenlemeyin."
 
-#: templates/base.html:212
+#: templates/base.html:215
 msgid "Управление в „Система“"
 msgstr "“Sistem” bölümünden yönet"
 
-#: templates/base.html:246
+#: templates/base.html:249
 msgid "Потвърждение"
 msgstr "Onay"
 
-#: templates/base.html:252
+#: templates/base.html:255
 msgid "Потвърди"
 msgstr "Onayla"
 
-#: templates/base.html:259
+#: templates/base.html:262
 msgid "Сканиране с камера"
 msgstr "Kamera ile tarama"
 
-#: templates/base.html:330
+#: templates/base.html:333
 msgid "Попълнено автоматично от сбора на редовете — можете да го промените."
 msgstr "Satırların toplamından otomatik dolduruldu — değiştirebilirsiniz."
 
-#: templates/base.html:331
+#: templates/base.html:334
 #, python-brace-format
 msgid "Приложено към всички карти ({count} полета)."
 msgstr "Tüm kartlara uygulandı ({count} alan)."
 
-#: templates/base.html:332
+#: templates/base.html:335
 msgid "Попълнете поне едно от полетата отляво."
 msgstr "Soldaki alanlardan en az birini doldurun."
 
-#: templates/base.html:333
+#: templates/base.html:336
 msgid "Стойността не може да е отрицателна."
 msgstr "Değer negatif olamaz."
 
-#: templates/base.html:334
+#: templates/base.html:337
 msgid "Изчислено от справочника материали (количество × нето тегло) — проверете."
 msgstr ""
 "Malzeme listesinden hesaplandı (miktar × net ağırlık) — lütfen kontrol "
 "edin."
 
-#: templates/base.html:335
+#: templates/base.html:338
 msgid "Нето = бруто − тара на палета (Настройки) — проверете."
 msgstr "Net = brüt − palet darası (Ayarlar) — kontrol edin."
 
-#: templates/base.html:336
+#: templates/base.html:339
 msgid "Нето теглото е от палетната карта."
 msgstr "Net ağırlık palet kartından alındı."
 
-#: templates/base.html:337
+#: templates/base.html:340
 #, python-brace-format
 msgid "Заредени {count} реда от палетни карти № {number}"
 msgstr "{number} numaralı palet kartlarından {count} satır yüklendi"
 
-#: templates/base.html:338
+#: templates/base.html:341
 #, python-brace-format
 msgid "Добавени {count} реда от палетни карти: {list}."
 msgstr "Palet kartlarından {count} satır eklendi: {list}."
 
-#: templates/base.html:339
+#: templates/base.html:342
 #, python-brace-format
 msgid "Добавен {count} ред от палетна карта: {list}."
 msgstr "Palet kartından {count} satır eklendi: {list}."
 
-#: templates/base.html:340
+#: templates/base.html:343
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат обем — въведете "
@@ -6399,46 +6806,46 @@ msgstr ""
 "Otomatik hesaplanmadı: {rows} numaralı satır(lar)ın hacmi yok — boyutları"
 " (U×G×Y) veya hacmi girin."
 
-#: templates/base.html:341
+#: templates/base.html:344
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат стойност в тази "
 "колона."
 msgstr "Otomatik hesaplanmadı: {rows} numaralı satır(lar)da bu sütunda değer yok."
 
-#: templates/base.html:342
+#: templates/base.html:345
 #, python-brace-format
 msgid "Вече са в листа и са пропуснати: {list}."
 msgstr "Zaten listede, atlandı: {list}."
 
-#: templates/base.html:344
+#: templates/base.html:347
 #, python-brace-format
 msgid "Сбор от редовете: {sum}"
 msgstr "Satırların toplamı: {sum}"
 
-#: templates/base.html:345
+#: templates/base.html:348
 msgid "Кликнете, за да попълните полето с тази стойност."
 msgstr "Bu değerle alanı doldurmak için tıklayın."
 
-#: templates/base.html:346
+#: templates/base.html:349
 #, python-brace-format
 msgid "Карта {n} / Card {n}"
 msgstr "Kart {n}"
 
-#: templates/base.html:348 templates/cmr_form.html:75
+#: templates/base.html:351 templates/cmr_form.html:75
 msgid "— избери пункт за разтоварване (по клиента получател) —"
 msgstr "— boşaltma noktası seç (alıcı müşteriye göre) —"
 
-#: templates/base.html:349
+#: templates/base.html:352
 #, python-brace-format
 msgid "Централен адрес — {addr}"
 msgstr "Merkez adresi — {addr}"
 
-#: templates/base.html:350
+#: templates/base.html:353
 msgid "Търсене на клиент (фирма, град, ЕИК)…"
 msgstr "Müşteri ara (firma, şehir, vergi/sicil no)…"
 
-#: templates/base.html:351
+#: templates/base.html:354
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} клиента — напишете няколко букви, "
@@ -6447,22 +6854,22 @@ msgstr ""
 "Toplam {total} müşteriden ilk {shown} tanesi gösteriliyor — geri "
 "kalanları bulmak için birkaç harf yazın."
 
-#: templates/base.html:352
+#: templates/base.html:355
 #, python-brace-format
 msgid "Показани са всички {total} клиента — филтрирайте по въведеното."
 msgstr "Tüm {total} müşteri gösteriliyor — yazdığınıza göre filtreleyin."
 
-#: templates/base.html:354
+#: templates/base.html:357
 #, python-brace-format
 msgid "Показани са първите {count} съвпадения — уточнете търсенето."
 msgstr "İlk {count} eşleşme gösteriliyor — aramayı daraltın."
 
-#: templates/base.html:355
+#: templates/base.html:358
 #, python-brace-format
 msgid "Намерени: {count}"
 msgstr "Bulunan: {count}"
 
-#: templates/base.html:356
+#: templates/base.html:359
 msgid ""
 "Търсенето не успя (бавна или прекъсната връзка) — опитайте пак или "
 "изберете от показаните клиенти."
@@ -6470,25 +6877,25 @@ msgstr ""
 "Arama başarısız oldu (yavaş veya kesilen bağlantı) — tekrar deneyin ya da"
 " gösterilen müşterilerden birini seçin."
 
-#: templates/base.html:358
+#: templates/base.html:361
 msgid "Зареждане…"
 msgstr "Yükleniyor…"
 
-#: templates/base.html:359
+#: templates/base.html:362
 #, python-brace-format
 msgid "Намерени {count} резултата."
 msgstr "{count} sonuç bulundu."
 
-#: templates/base.html:360
+#: templates/base.html:363
 #, python-brace-format
 msgid "Намерен {count} резултат."
 msgstr "{count} sonuç bulundu."
 
-#: templates/base.html:361
+#: templates/base.html:364
 msgid "Търсене в адресната книга за фактури…"
 msgstr "Fatura adres defterinde ara…"
 
-#: templates/base.html:362
+#: templates/base.html:365
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} записа — напишете няколко букви, "
@@ -6497,28 +6904,28 @@ msgstr ""
 "{total} kayıttan ilk {shown} tanesi gösteriliyor — geri kalanları bulmak "
 "için birkaç harf yazın."
 
-#: templates/base.html:363 templates/invoice_clients.html:74
+#: templates/base.html:366 templates/invoice_clients.html:74
 msgid "Няма намерени записи по това търсене."
 msgstr "Bu aramaya uygun kayıt bulunamadı."
 
-#: templates/base.html:365
+#: templates/base.html:368
 msgid "Резултатите са обновени."
 msgstr "Sonuçlar güncellendi."
 
-#: templates/base.html:366
+#: templates/base.html:369
 #, python-brace-format
 msgid "Добавен ред от палетна карта № {number}."
 msgstr "{number} numaralı palet kartından bir satır eklendi."
 
-#: templates/base.html:367
+#: templates/base.html:370
 msgid "Грешка."
 msgstr "Hata."
 
-#: templates/base.html:368
+#: templates/base.html:371
 msgid "Грешка при заявката."
 msgstr "İstek hatası."
 
-#: templates/base.html:369
+#: templates/base.html:372
 msgid ""
 "Проверката в справочника материали не бе успешна (мрежова грешка или "
 "изтекла сесия) — попълнете стойността ръчно."
@@ -6526,23 +6933,23 @@ msgstr ""
 "Malzeme kataloğunda sorgulama başarısız oldu (ağ hatası veya süresi "
 "dolmuş oturum) — değeri elle girin."
 
-#: templates/base.html:371
+#: templates/base.html:374
 msgid "Общо количество"
 msgstr "Toplam miktar"
 
-#: templates/base.html:372
+#: templates/base.html:375
 msgid "Обща стойност"
 msgstr "Toplam tutar"
 
-#: templates/base.html:373
+#: templates/base.html:376
 msgid "Общо нето тегло"
 msgstr "Toplam net ağırlık"
 
-#: templates/base.html:375
+#: templates/base.html:378
 msgid "(редове без поръчка №)"
 msgstr "(sipariş No. olmayan satırlar)"
 
-#: templates/base.html:376
+#: templates/base.html:379
 #, python-brace-format
 msgid ""
 "Източникът съдържа {count} различни поръчки — една фактура се издава за "
@@ -6553,21 +6960,21 @@ msgstr ""
 "düzenlenir. Buraya hangisinin yükleneceğini seçin; diğerleri için ayrı "
 "faturalar düzenleyin:"
 
-#: templates/base.html:377
+#: templates/base.html:380
 #, python-brace-format
 msgid "{count} реда"
 msgstr "{count} satır"
 
-#: templates/base.html:378
+#: templates/base.html:381
 #, python-brace-format
 msgid "{count} ред"
 msgstr "{count} satır"
 
-#: templates/base.html:379
+#: templates/base.html:382
 msgid "Зареди тази поръчка"
 msgstr "Bu siparişi yükle"
 
-#: templates/base.html:380
+#: templates/base.html:383
 #, python-brace-format
 msgid ""
 "Тегло/описание от справочника е намерено за {matched} от тях — останалите"
@@ -6576,41 +6983,41 @@ msgstr ""
 "Bunlardan {matched} tanesi için katalogda ağırlık/açıklama bulundu — geri"
 " kalanları elle girin."
 
-#: templates/base.html:381
+#: templates/base.html:384
 #, python-brace-format
 msgid "ОСТАВАТ ЗА ОТДЕЛНИ ФАКТУРИ: {list}."
 msgstr "AYRI FATURALAR İÇİN KALANLAR: {list}."
 
-#: templates/base.html:382
+#: templates/base.html:385
 #, python-brace-format
 msgid "Заредени {count} реда от палетна карта № {number}"
 msgstr "{number} numaralı palet kartından {count} satır yüklendi"
 
-#: templates/base.html:383
+#: templates/base.html:386
 #, python-brace-format
 msgid "Зареден {count} ред от палетна карта № {number}"
 msgstr "{number} numaralı palet kartından {count} satır yüklendi"
 
-#: templates/base.html:384
+#: templates/base.html:387
 #, python-brace-format
 msgid "за поръчка {po}"
 msgstr "{po} siparişi için"
 
-#: templates/base.html:385
+#: templates/base.html:388
 #, python-brace-format
 msgid "Заредени {count} реда от „{filename}“"
 msgstr "„{filename}“ dosyasından {count} satır yüklendi"
 
-#: templates/base.html:386
+#: templates/base.html:389
 #, python-brace-format
 msgid "Зареден {count} ред от „{filename}“"
 msgstr "“{filename}” dosyasından {count} satır yüklendi"
 
-#: templates/base.html:387
+#: templates/base.html:390
 msgid "Първо изберете .xlsx файл."
 msgstr "Önce bir .xlsx dosyası seçin."
 
-#: templates/base.html:388
+#: templates/base.html:391
 #, python-brace-format
 msgid ""
 "Програмата ще се рестартира автоматично след {seconds} сек. поради "
@@ -6619,7 +7026,7 @@ msgstr ""
 "Program bir güncelleme nedeniyle {seconds} sn. içinde otomatik olarak "
 "yeniden başlatılacak — mevcut çalışmanızı kaydedin."
 
-#: templates/base.html:389
+#: templates/base.html:392
 msgid ""
 "Камерата изисква сигурна връзка (https://). Ако сканирате от телефон "
 "извън офиса, използвайте отдалечения адрес от „⚙ Настройки“ (само за "
@@ -6629,11 +7036,11 @@ msgstr ""
 "telefondan tarama yapıyorsanız „⚙ Ayarlar“ bölümündeki uzak adresi "
 "kullanın (yalnızca yöneticiler)."
 
-#: templates/base.html:390
+#: templates/base.html:393
 msgid "Този браузър не поддържа достъп до камера."
 msgstr "Bu tarayıcı kamera erişimini desteklemiyor."
 
-#: templates/base.html:391
+#: templates/base.html:394
 msgid ""
 "Този браузър не поддържа вградено разпознаване на баркод (напр. Safari на"
 " по-стар iPhone). Използвайте физически скенер или полето за въвеждане."
@@ -6641,12 +7048,12 @@ msgstr ""
 "Bu tarayıcı yerleşik barkod tanımayı desteklemiyor (ör. eski bir "
 "iPhone'daki Safari). Fiziksel bir tarayıcı veya giriş alanını kullanın."
 
-#: templates/base.html:392
+#: templates/base.html:395
 #, python-brace-format
 msgid "Достъпът до камерата е отказан или неуспешен: {error}"
 msgstr "Kamera erişimi reddedildi veya başarısız oldu: {error}"
 
-#: templates/base.html:393
+#: templates/base.html:396
 msgid ""
 "Още не откривам код — доближете телефона на 10–20 см от кода, задръжте "
 "неподвижно и се уверете, че е добре осветен."
@@ -6654,16 +7061,16 @@ msgstr ""
 "Kod hâlâ algılanmıyor — telefonu koda 10–20 cm yaklaştırın, sabit tutun "
 "ve iyi aydınlatıldığından emin olun."
 
-#: templates/base.html:394
+#: templates/base.html:397
 msgid "Сканираният код не е баркод на документ от тази програма."
 msgstr "Taranan kod bu programa ait bir belge barkodu değil."
 
-#: templates/base.html:395
+#: templates/base.html:398
 #, python-brace-format
 msgid "Издай {n} палетни карти (запазват се автоматично)"
 msgstr "{n} palet kartı düzenle (otomatik kaydedilir)"
 
-#: templates/base.html:396
+#: templates/base.html:399
 #, python-brace-format
 msgid ""
 "Палетна карта № {number} вече е добавена в този лист — не е добавена "
@@ -6672,7 +7079,7 @@ msgstr ""
 "{number} No.'lu palet kartı bu listeye zaten eklendi — ikinci kez "
 "eklenmedi."
 
-#: templates/base.html:397
+#: templates/base.html:400
 msgid "Добави въпреки това"
 msgstr "Yine de ekle"
 
@@ -7478,7 +7885,7 @@ msgstr "Belge sayısı"
 msgid "Най-активни клиенти този месец"
 msgstr "Bu ayın en aktif müşterileri"
 
-#: templates/dashboard.html:174
+#: templates/dashboard.html:174 templates/einvoice_ready.html:84
 msgid "Виж"
 msgstr "Görüntüle"
 
@@ -7814,6 +8221,352 @@ msgstr ""
 "Beyanname No. %(number)s · %(author)s tarafından %(date)s tarihinde "
 "düzenlendi"
 
+#: templates/einvoice_ready.html:6
+msgid "Е-фактури 2028 — готовност"
+msgstr "E-faturalar 2028 — hazırlık"
+
+#: templates/einvoice_ready.html:7
+msgid ""
+"Задължителното електронно фактуриране по ЗДДС (обн. ДВ бр. 110 от "
+"08.12.2026 г.): какво изисква законът, засяга ли вашите фактури и готови "
+"ли са данните в програмата."
+msgstr ""
+"KDV Kanunu kapsamında zorunlu elektronik faturalama (Resmî Gazete, sayı "
+"110, 08.12.2026): kanun ne gerektiriyor, faturalarınız etkileniyor mu ve "
+"programdaki veriler hazır mı."
+
+#: templates/einvoice_ready.html:10
+msgid ""
+"Сроковете и правилата по-долу са по публикациите за приетия закон — "
+"окончателният текст е в Държавен вестник, бр. 110/2026. Техническите "
+"изисквания (формат на адресите, връзка с НАП, сертифициране на софтуера) "
+"ще са в наредба, която се очаква до 01.07.2027 г. Сверете важните решения"
+" със счетоводителя."
+msgstr ""
+"Aşağıdaki süreler ve kurallar kabul edilen kanunla ilgili yayınlara "
+"dayanır — nihai metin Resmî Gazete'nin 110/2026 sayısındadır. Teknik "
+"gereklilikler (adres biçimi, NRA ile bağlantı, yazılım sertifikasyonu) "
+"01.07.2027'ye kadar beklenen bir yönetmelikte olacak. Önemli kararları "
+"muhasebecinizle teyit edin."
+
+#: templates/einvoice_ready.html:13
+msgid "Засяга ли ме?"
+msgstr "Beni etkiliyor mu?"
+
+#: templates/einvoice_ready.html:16
+msgid ""
+"Още няма издадени фактури и клиенти за фактури — оценката ще се появи, "
+"когато има данни."
+msgstr ""
+"Henüz düzenlenmiş fatura ve fatura müşterisi yok — veri olduğunda "
+"değerlendirme görünecek."
+
+#: templates/einvoice_ready.html:18
+#, python-format
+msgid ""
+"Имате получатели в България (клиенти: %(c)d, от последните фактури: "
+"%(i)d). За доставки към получатели, установени в България, от 01.07.2028 "
+"г. фактурата трябва да е структурирана (EN 16931) и с начислен ДДС. Тази "
+"програма издава фактури за износ и вътреобщностни доставки (без ДДС) — "
+"фактурите към български получатели ще трябва да се издават със "
+"счетоводния ви софтуер, акредитиран доставчик или безплатния портал на "
+"НАП."
+msgstr ""
+"Bulgaristan'da alıcılarınız var (müşteri: %(c)d, son faturalar arasında: "
+"%(i)d). Bulgaristan'da yerleşik alıcılara yapılan teslimlerde "
+"01.07.2028'den itibaren fatura yapılandırılmış (EN 16931) ve KDV'li "
+"olmalıdır. Bu program ihracat ve topluluk içi teslimler için (KDV'siz) "
+"fatura düzenler — Bulgar alıcılara faturaların muhasebe yazılımınızla, "
+"akredite bir sağlayıcıyla veya ücretsiz NRA portalıyla düzenlenmesi "
+"gerekecek."
+
+#: templates/einvoice_ready.html:20
+msgid ""
+"Всички разпознати получатели са извън България. Задължението от "
+"01.07.2028 г. е за доставки към получатели, установени в България — "
+"фактурите ви за износ и за други държави от ЕС (ВОД) остават извън него и"
+" може да се издават както досега."
+msgstr ""
+"Tanınan tüm alıcılar Bulgaristan dışında. 01.07.2028'den itibaren geçerli"
+" yükümlülük Bulgaristan'da yerleşik alıcılara yapılan teslimler içindir —"
+" ihracat ve diğer AB ülkeleri (topluluk içi teslim) faturalarınız bunun "
+"dışında kalır ve eskisi gibi düzenlenebilir."
+
+#: templates/einvoice_ready.html:23
+msgid "фактури извън ЕС (износ)"
+msgstr "AB dışı faturalar (ihracat)"
+
+#: templates/einvoice_ready.html:24
+msgid "фактури към ЕС (ВОД)"
+msgstr "AB'ye faturalar (topluluk içi)"
+
+#: templates/einvoice_ready.html:25
+msgid "фактури към България"
+msgstr "Bulgaristan'a faturalar"
+
+#: templates/einvoice_ready.html:26
+msgid "с неразпозната държава"
+msgstr "ülkesi tanınmayan"
+
+#: templates/einvoice_ready.html:28
+#, python-format
+msgid ""
+"По последните %(n)d фактури; държавата е по адреса за фактуриране (Bill "
+"To), иначе по получателя."
+msgstr ""
+"Son %(n)d faturaya göre; ülke fatura adresinden (Bill To), yoksa alıcıdan"
+" alınır."
+
+#: templates/einvoice_ready.html:30
+msgid ""
+"Вие също ще ПОЛУЧАВАТЕ структурирани фактури: от 01.07.2028 г. "
+"българските доставчици и превозвачи издават към фирми в България само "
+"такива (XML) — с „Преглед на получена е-фактура“ по-долу файлът се чете в"
+" обичаен вид."
+msgstr ""
+"Siz de yapılandırılmış faturalar ALACAKSINIZ: 01.07.2028'den itibaren "
+"Bulgar tedarikçiler ve taşıyıcılar Bulgaristan'daki şirketlere yalnızca "
+"bu tür (XML) fatura düzenler — aşağıdaki “Alınan e-faturayı görüntüle” "
+"ile dosya okunabilir biçimde gösterilir."
+
+#: templates/einvoice_ready.html:31
+msgid ""
+"Фирмата ще има електронен адрес за получаване на фактури в национален "
+"регистър — регистрацията е при НАП / избрания доставчик, не в тази "
+"програма."
+msgstr ""
+"Şirketin ulusal sicilde fatura almak için bir elektronik adresi olacak — "
+"kayıt NRA / seçilen sağlayıcı üzerinden yapılır, bu programda değil."
+
+#: templates/einvoice_ready.html:32
+msgid ""
+"За вътреобщностните доставки (ЕС) европейските правила ViDA въвеждат "
+"структурирани фактури от 01.07.2030 г. — е-фактурата (XML) от тази "
+"програма вече е по същия стандарт EN 16931."
+msgstr ""
+"Topluluk içi teslimler (AB) için Avrupa ViDA kuralları 01.07.2030'dan "
+"itibaren yapılandırılmış faturaları getiriyor — bu programın e-faturası "
+"(XML) zaten aynı EN 16931 standardına uygundur."
+
+#: templates/einvoice_ready.html:37
+msgid "Срокове по закона"
+msgstr "Kanundaki süreler"
+
+#: templates/einvoice_ready.html:45
+msgid ""
+"Начини за издаване по закона: собствен сертифициран софтуер, акредитиран "
+"доставчик или безплатният портал на НАП. Глобите за неиздадена "
+"структурирана фактура според публикациите започват от 750–1 500 евро — "
+"проверете в закона."
+msgstr ""
+"Kanuna göre düzenleme yolları: sertifikalı kendi yazılımınız, akredite "
+"bir sağlayıcı veya ücretsiz NRA portalı. Yayınlara göre yapılandırılmış "
+"fatura düzenlememenin cezaları 750–1 500 avrodan başlar — kanundan "
+"kontrol edin."
+
+#: templates/einvoice_ready.html:49
+msgid "Данни на фирмата за структурирана фактура"
+msgstr "Yapılandırılmış fatura için şirket verileri"
+
+#: templates/einvoice_ready.html:50
+#, python-format
+msgid "липсват %(n)d"
+msgstr "eksik: %(n)d"
+
+#: templates/einvoice_ready.html:62 templates/finance_settings.html:8
+msgid "Към „Фирма изпращач“"
+msgstr "\"Gönderici firma\"ya git"
+
+#: templates/einvoice_ready.html:66
+msgid "Самопроверка на последните фактури"
+msgstr "Son faturaların öz denetimi"
+
+#: templates/einvoice_ready.html:68
+msgid ""
+"За всяка фактура програмата създава структурираната версия (UBL 2.1 по EN"
+" 16931) и я проверява по основните правила на стандарта — задължителни "
+"полета и суми. Това не е официалният валидатор на НАП."
+msgstr ""
+"Program her fatura için yapılandırılmış sürümü (EN 16931'e göre UBL 2.1) "
+"oluşturur ve standardın temel kurallarına göre denetler — zorunlu alanlar"
+" ve tutarlar. Bu, resmî NRA doğrulayıcısı değildir."
+
+#: templates/einvoice_ready.html:70
+msgid "Още няма издадени фактури."
+msgstr "Henüz düzenlenmiş fatura yok."
+
+#: templates/einvoice_ready.html:72
+#, python-format
+msgid "Всички %(n)d проверени фактури минават проверката."
+msgstr "Denetlenen %(n)d faturanın tümü denetimi geçiyor."
+
+#: templates/einvoice_ready.html:75 templates/einvoice_ready.html:82
+#: templates/einvoice_ready.html:99 templates/einvoice_ready.html:106
+msgid "Обхват"
+msgstr "Kapsam"
+
+#: templates/einvoice_ready.html:75 templates/einvoice_ready.html:83
+msgid "Проблем"
+msgstr "Sorun"
+
+#: templates/einvoice_ready.html:93
+msgid "Клиенти за фактури — обхват и липсващи данни"
+msgstr "Fatura müşterileri — kapsam ve eksik veriler"
+
+#: templates/einvoice_ready.html:95
+msgid "Адресната книга за фактури е празна."
+msgstr "Fatura adres defteri boş."
+
+#: templates/einvoice_ready.html:97
+#, python-format
+msgid ""
+"В България: %(bg)d · ЕС (ВОД): %(eu)d · извън ЕС: %(third)d · неясно: "
+"%(unknown)d"
+msgstr ""
+"Bulgaristan'da: %(bg)d · AB (topluluk içi): %(eu)d · AB dışı: %(third)d ·"
+" belirsiz: %(unknown)d"
+
+#: templates/einvoice_ready.html:99 templates/einvoice_ready.html:107
+msgid "Липсва"
+msgstr "Eksik"
+
+#: templates/einvoice_ready.html:116
+msgid "Преглед на получена е-фактура (XML)"
+msgstr "Alınan e-faturayı görüntüle (XML)"
+
+#: templates/einvoice_ready.html:117
+msgid ""
+"Структурираната фактура е XML файл (UBL 2.1 или CII) — тук се показва в "
+"четим вид: продавач, купувач, редове, ДДС и суми, с проверка по основните"
+" правила. Файлът не се записва и не се изпраща никъде."
+msgstr ""
+"Yapılandırılmış fatura bir XML dosyasıdır (UBL 2.1 veya CII) — burada "
+"okunabilir biçimde gösterilir: satıcı, alıcı, satırlar, KDV ve tutarlar, "
+"temel kurallara göre denetimle. Dosya kaydedilmez ve hiçbir yere "
+"gönderilmez."
+
+#: templates/einvoice_ready.html:120
+msgid "XML файл"
+msgstr "XML dosyası"
+
+#: templates/einvoice_ready.html:122
+msgid "Покажи фактурата"
+msgstr "Faturayı göster"
+
+#: templates/einvoice_view.html:2
+msgid "Е-фактура"
+msgstr "E-fatura"
+
+#: templates/einvoice_view.html:14
+msgid "Рег. № / ЕИК"
+msgstr "Sicil No / UIC"
+
+#: templates/einvoice_view.html:15
+msgid "Електронен адрес"
+msgstr "Elektronik adres"
+
+#: templates/einvoice_view.html:22 templates/load_plan.html:67
+msgid "Печат"
+msgstr "Yazdır"
+
+#: templates/einvoice_view.html:27
+msgid "Проверката по основните правила на EN 16931 минава."
+msgstr "EN 16931'in temel kurallarına göre denetim geçiyor."
+
+#: templates/einvoice_view.html:27
+#, python-format
+msgid "Бележки: %(n)d."
+msgstr "Notlar: %(n)d."
+
+#: templates/einvoice_view.html:28
+#, python-format
+msgid "Проверката намери %(n)d грешки по правилата на EN 16931."
+msgstr "Denetim, EN 16931 kurallarına göre %(n)d hata buldu."
+
+#: templates/einvoice_view.html:29
+msgid "Не е официалният валидатор на НАП."
+msgstr "Resmî NRA doğrulayıcısı değildir."
+
+#: templates/einvoice_view.html:41
+msgid "Структурирана електронна фактура"
+msgstr "Yapılandırılmış elektronik fatura"
+
+#: templates/einvoice_view.html:41
+msgid "вид"
+msgstr "tür"
+
+#: templates/einvoice_view.html:45
+msgid "Дата на издаване"
+msgstr "Düzenleme tarihi"
+
+#: templates/einvoice_view.html:48
+msgid "Поръчка / референция"
+msgstr "Sipariş / referans"
+
+#: templates/einvoice_view.html:49
+msgid "Към фактура №"
+msgstr "İlgili fatura No"
+
+#: templates/einvoice_view.html:58
+msgid "Доставка"
+msgstr "Teslimat"
+
+#: templates/einvoice_view.html:68
+msgid "Стока / услуга"
+msgstr "Mal / hizmet"
+
+#: templates/einvoice_view.html:68
+msgid "Мярка"
+msgstr "Birim"
+
+#: templates/einvoice_view.html:69
+msgid "Ед. цена"
+msgstr "Birim fiyat"
+
+#: templates/einvoice_view.html:83
+msgid "Няма редове."
+msgstr "Satır yok."
+
+#: templates/einvoice_view.html:91
+msgid "ДДС по категории"
+msgstr "Kategorilere göre KDV"
+
+#: templates/einvoice_view.html:94
+msgid "основа"
+msgstr "matrah"
+
+#: templates/einvoice_view.html:96
+msgid "Няма разбивка на ДДС."
+msgstr "KDV dökümü yok."
+
+#: templates/einvoice_view.html:99
+msgid "Плащане"
+msgstr "Ödeme"
+
+#: templates/einvoice_view.html:106
+msgid "Сбор на редовете"
+msgstr "Satırların toplamı"
+
+#: templates/einvoice_view.html:107
+msgid "Отстъпки"
+msgstr "İndirimler"
+
+#: templates/einvoice_view.html:108
+msgid "Надбавки"
+msgstr "Ek ücretler"
+
+#: templates/einvoice_view.html:111
+msgid "Сума с ДДС"
+msgstr "KDV dahil toplam"
+
+#: templates/einvoice_view.html:112
+msgid "Платено авансово"
+msgstr "Peşin ödenen"
+
+#: templates/einvoice_view.html:113
+msgid "За плащане"
+msgstr "Ödenecek tutar"
+
 #: templates/email_compose.html:6 templates/email_compose.html:8
 msgid "Изпращане по имейл"
 msgstr "E-posta ile gönder"
@@ -7963,10 +8716,6 @@ msgstr ""
 "Faturaların Microinvest'e aktarımı, e-fatura (UBL) ve belgelerin "
 "e-postayla gönderimi. Satıcı bilgileri (ad, KDV No., adres, IBAN/BIC) "
 "\"Gönderici firma\"dan alınır."
-
-#: templates/finance_settings.html:8
-msgid "Към „Фирма изпращач“"
-msgstr "\"Gönderici firma\"ya git"
 
 #: templates/finance_settings.html:14
 msgid "Microinvest Delta Pro — файл за импорт"
@@ -8407,10 +9156,6 @@ msgstr ""
 #: templates/load_plan.html:66
 msgid "Подреди"
 msgstr "Yerleştir"
-
-#: templates/load_plan.html:67
-msgid "Печат"
-msgstr "Yazdır"
 
 #: templates/load_plan.html:75
 msgid "Резултат"
@@ -10063,10 +10808,6 @@ msgstr ""
 #: templates/settings.html:7
 msgid "Данни на фирмата (БГ)"
 msgstr "Şirket bilgileri (BG)"
-
-#: templates/settings.html:16
-msgid "Име на фирмата"
-msgstr "Şirket adı"
 
 #: templates/settings.html:37
 msgid "Английска версия (по избор)"

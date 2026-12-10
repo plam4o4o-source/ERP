@@ -28,7 +28,7 @@ SECTIONS = {
     "settings": (N_("Настройки"), "my_settings"),
 }
 _SECTION_BY_PREFIX = (
-    ("invoice", "invoices"), ("finance", "invoices"), ("email_", "docs"),
+    ("invoice", "invoices"), ("einvoice", "invoices"), ("finance", "invoices"), ("email_", "docs"),
     ("customs", "docs"), ("load_plan", "docs"), ("shipment", "docs"), ("reports", "docs"),
     ("cmr", "docs"), ("packing", "docs"), ("pallet_account", "manage"), ("pallet", "docs"),
     ("waybill", "docs"), ("dualuse", "docs"), ("export_it", "docs"), ("documents", "docs"),

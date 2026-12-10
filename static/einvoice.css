@@ -1,0 +1,69 @@
+/* Заявка (10.12.2026): „Е-фактури 2028“ и преглед на структурирана фактура
+   (einvoice_ready.py, templates/einvoice_ready.html, einvoice_view.html).
+   Нови класове ei-* — еднакво в Classic и в PH Logistics Modern. */
+.ei-note { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 16px; }
+.ei-note svg { flex: none; margin-top: 2px; }
+.ei-muted { color: var(--fg-soft); font-size: 12.5px; }
+.ei-verdict { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: var(--radius-sm);
+  border: 1px solid; margin: 0 0 12px; }
+.ei-verdict svg { flex: none; margin-top: 2px; }
+.ei-verdict--ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
+.ei-verdict--warn { background: var(--flash-bg); border-color: var(--flash-border); color: var(--flash-fg); }
+.ei-tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 8px; }
+.ei-tile-warn { border-color: var(--flash-border); background: var(--flash-bg); }
+.ei-list { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--fg-soft); font-size: 13.5px; }
+.ei-timeline td { vertical-align: top; }
+.ei-timeline td:first-child { width: 110px; }
+.ei-badge-ok, .ei-badge-bad { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+.ei-badge-ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-border); }
+.ei-badge-bad { background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--err-border); }
+.ei-checks td.mark { width: 34px; text-align: center; font-weight: 700; }
+.ei-checks tr.ok td.mark { color: var(--success); }
+.ei-checks tr.bad td.mark, .ei-checks tr.bad td:nth-child(2) { color: var(--danger-text); font-weight: 600; }
+.ei-checks tr.opt td.mark { color: var(--muted); }
+.ei-checks .field-hint { margin: 2px 0 0; }
+.ei-scope { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--table-head); white-space: nowrap; }
+.ei-scope--bg { background: var(--flash-bg); border-color: var(--flash-border); color: var(--flash-fg); }
+.ei-scope--eu { background: var(--info-bg); border-color: var(--info-border); color: var(--info-fg); }
+.ei-scope--third { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
+.ei-scope--unknown { background: var(--err-bg); border-color: var(--err-border); color: var(--err-fg); }
+
+/* --- преглед на структурирана фактура */
+.ei-check { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 10px 12px; border: 1px solid;
+  border-radius: var(--radius-sm); font-weight: 600; margin: 0 0 10px; }
+.ei-check .ei-muted { font-weight: 400; margin-left: auto; }
+.ei-check.is-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
+.ei-check.is-bad { background: var(--err-bg); border-color: var(--err-border); color: var(--err-fg); }
+.ei-findings { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+.ei-findings li { padding: 5px 10px; border-radius: var(--radius-sm); background: var(--err-bg); color: var(--err-fg); }
+.ei-findings li.warning { background: var(--flash-bg); color: var(--flash-fg); }
+.ei-findings li b { font-variant-numeric: tabular-nums; margin-right: 6px; }
+.ei-doc-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+.ei-doc-title { font-size: 21px; margin: 0 0 2px; }
+.ei-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
+.ei-meta dt { font-size: 11.5px; color: var(--fg-soft); text-transform: uppercase; letter-spacing: .04em; }
+.ei-meta dd { margin: 0; font-weight: 600; }
+.ei-parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.ei-party { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px;
+  overflow-wrap: anywhere; }
+.ei-party-title { font-size: 11.5px; color: var(--fg-soft); text-transform: uppercase; letter-spacing: .05em; font-weight: 700;
+  margin-bottom: 4px; }
+.ei-party-name { font-weight: 700; font-size: 15px; }
+.ei-table-wrap { overflow-x: auto; max-width: 100%; }
+.ei-lines td.n, .ei-lines th.n, .ei-totals td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ei-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 16px 24px; margin-top: 14px;
+  align-items: start; }
+.ei-vat { font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; }
+.ei-vat-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.ei-totals { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ei-totals td { padding: 5px 0; border-bottom: 1px solid var(--border); }
+.ei-totals tr.ei-pay td { font-weight: 800; font-size: 16px; border-bottom: 0; border-top: 2px solid var(--fg); }
+@media (max-width: 700px) {
+  .ei-bottom { grid-template-columns: 1fr; }
+  .ei-check .ei-muted { margin-left: 0; }
+}
+@media print {
+  .ei-doc { border: 0; box-shadow: none; padding: 0; }
+  .ei-check, .ei-findings li, .ei-scope { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

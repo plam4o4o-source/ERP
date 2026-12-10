@@ -92,6 +92,10 @@ def register(app):
     # маршрутите са във finance_export.py (регистрират се оттук, без app.py).
     import finance_export
     finance_export.register(app)
+    # Заявка (10.12.2026): готовност за задължителното е-фактуриране (ЗДДС, ДВ бр. 110/2026)
+    # — страницата „Е-фактури 2028“, проверка и преглед на структурирани фактури.
+    import einvoice_ready
+    einvoice_ready.register(app)
 
 
 @login_required

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PH Logistics VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 14:21+0000\n"
+"POT-Creation-Date: 2026-12-10 15:20+0000\n"
 "PO-Revision-Date: 2026-08-06 00:00+0000\n"
 "Last-Translator: PachoLogistic i18n\n"
 "Language: en\n"
@@ -316,11 +316,11 @@ msgid ""
 msgstr "The request contains invalid or incomplete data. Go back and try again."
 
 #: appcore.py:2059 templates/db_path_repair.html:52
-#: templates/http_error.html:15
+#: templates/einvoice_view.html:21 templates/http_error.html:15
 msgid "Назад"
 msgstr "Back"
 
-#: appcore.py:2272 templates/base.html:328 templates/my_settings.html:391
+#: appcore.py:2272 templates/base.html:331 templates/my_settings.html:391
 msgid "Сесията е изтекла — презаредете страницата и влезте отново."
 msgstr "Your session has expired — reload the page and log in again."
 
@@ -436,7 +436,7 @@ msgstr ""
 "The total size of the files attached to this document would exceed %(mb)d"
 " MB (the maximum). Delete an unneeded file or attach a smaller one."
 
-#: attachments.py:121 branding.py:76
+#: attachments.py:121 branding.py:76 einvoice_ready.py:219
 msgid "Файлът е празен."
 msgstr "The file is empty."
 
@@ -937,12 +937,12 @@ msgid "ЧМР товарителница"
 msgstr "CMR consignment note"
 
 #: db.py:327 orders_overview.py:47 templates/_topbar.html:23
-#: templates/base.html:106 templates/dashboard.html:91
+#: templates/base.html:107 templates/dashboard.html:91
 #: templates/dashboard_modern.html:214 templates/orders_overview.html:52
 msgid "Опаковъчен лист"
 msgstr "Packing list"
 
-#: db.py:328 templates/_topbar.html:24 templates/base.html:107
+#: db.py:328 templates/_topbar.html:24 templates/base.html:108
 #: templates/dashboard.html:93 templates/dashboard_modern.html:215
 #: templates/pallet_bulk_review.html:162
 msgid "Палетна карта"
@@ -960,7 +960,7 @@ msgstr "Waybill (domestic)"
 msgid "Декларация за стоки с двойна употреба"
 msgstr "Dual-use goods declaration"
 
-#: db.py:335 templates/base.html:109 templates/dashboard.html:108
+#: db.py:335 templates/base.html:110 templates/dashboard.html:108
 #: templates/dashboard_modern.html:287
 msgid "Декл. двойна употреба"
 msgstr "Dual-use declaration"
@@ -969,20 +969,20 @@ msgstr "Dual-use declaration"
 msgid "Декларация за износ (Италия)"
 msgstr "Export declaration (Italy)"
 
-#: db.py:337 templates/base.html:110 templates/dashboard.html:109
+#: db.py:337 templates/base.html:111 templates/dashboard.html:109
 #: templates/dashboard_modern.html:287
 msgid "Декл. износ Италия"
 msgstr "Italy export declaration"
 
-#: db.py:344 templates/_topbar.html:27 templates/base.html:120
+#: db.py:344 templates/_topbar.html:27 templates/base.html:121
 msgid "Фактура за Бразилия"
 msgstr "Invoice for Brazil"
 
-#: db.py:345 templates/_topbar.html:28 templates/base.html:121
+#: db.py:345 templates/_topbar.html:28 templates/base.html:122
 msgid "Фактура за Норвегия"
 msgstr "Invoice for Norway"
 
-#: db.py:351 templates/_topbar.html:29 templates/base.html:122
+#: db.py:351 templates/_topbar.html:29 templates/base.html:123
 msgid "Фактура за Дубай"
 msgstr "Invoice for Dubai"
 
@@ -1107,28 +1107,489 @@ msgstr ""
 "Another computer started writing during the rename — nothing was changed."
 " Try again when no one is writing."
 
+#: einvoice_read.py:34
+msgid "стандартна ставка"
+msgstr "standard rate"
+
+#: einvoice_read.py:34
+msgid "нулева ставка"
+msgstr "zero rate"
+
+#: einvoice_read.py:34
+msgid "освободена"
+msgstr "exempt"
+
+#: einvoice_read.py:35
+msgid "обратно начисляване"
+msgstr "reverse charge"
+
+#: einvoice_read.py:35
+msgid "вътреобщностна доставка"
+msgstr "intra-Community supply"
+
+#: einvoice_read.py:35
+msgid "износ извън ЕС"
+msgstr "export outside the EU"
+
+#: einvoice_read.py:36
+msgid "извън обхвата на ДДС"
+msgstr "outside the scope of VAT"
+
+#: einvoice_read.py:38 orders_overview.py:48 templates/einvoice_view.html:40
+#: templates/orders_overview.html:52
+msgid "Фактура"
+msgstr "Invoice"
+
+#: einvoice_read.py:38 templates/einvoice_view.html:40
+msgid "Кредитно известие"
+msgstr "Credit note"
+
+#: einvoice_read.py:38
+msgid "Дебитно известие"
+msgstr "Debit note"
+
+#: einvoice_read.py:39
+msgid "Коригираща фактура"
+msgstr "Corrective invoice"
+
+#: einvoice_read.py:39
+msgid "Фактура за аванс"
+msgstr "Advance payment invoice"
+
+#: einvoice_read.py:39
+msgid "Самофактуриране"
+msgstr "Self-billing"
+
+#: einvoice_read.py:40
+msgid "Фактура (информация за счетоводството)"
+msgstr "Invoice (information for accounting)"
+
+#: einvoice_read.py:333
+msgid "Липсва идентификатор на спецификацията (EN 16931)."
+msgstr "The specification identifier (EN 16931) is missing."
+
+#: einvoice_read.py:334
+msgid ""
+"Идентификаторът на спецификацията не сочи към EN 16931 — файлът може да е"
+" по друг стандарт."
+msgstr ""
+"The specification identifier does not point to EN 16931 — the file may "
+"follow another standard."
+
+#: einvoice_read.py:335
+msgid "Липсва номер на фактурата."
+msgstr "The invoice number is missing."
+
+#: einvoice_read.py:336
+msgid "Липсва или е невалидна датата на издаване."
+msgstr "The issue date is missing or invalid."
+
+#: einvoice_read.py:337
+msgid "Липсва код за вида на документа."
+msgstr "The document type code is missing."
+
+#: einvoice_read.py:338
+msgid "Липсва валута на фактурата."
+msgstr "The invoice currency is missing."
+
+#: einvoice_read.py:339
+msgid "Липсва име на продавача."
+msgstr "The seller name is missing."
+
+#: einvoice_read.py:340
+msgid "Липсва име на купувача."
+msgstr "The buyer name is missing."
+
+#: einvoice_read.py:341
+msgid "Липсва държава в адреса на продавача."
+msgstr "The country is missing in the seller address."
+
+#: einvoice_read.py:342
+msgid "Липсва държава в адреса на купувача."
+msgstr "The country is missing in the buyer address."
+
+#: einvoice_read.py:343
+msgid "Липсва сборът на редовете (без ДДС)."
+msgstr "The sum of the lines (without VAT) is missing."
+
+#: einvoice_read.py:344
+msgid "Липсва общата сума без ДДС."
+msgstr "The total without VAT is missing."
+
+#: einvoice_read.py:345
+msgid "Липсва общата сума с ДДС."
+msgstr "The total with VAT is missing."
+
+#: einvoice_read.py:346
+msgid "Липсва сумата за плащане."
+msgstr "The amount due is missing."
+
+#: einvoice_read.py:347
+msgid "Фактурата няма нито един ред."
+msgstr "The invoice has no lines."
+
+#: einvoice_read.py:348
+msgid "Ред без идентификатор."
+msgstr "Line without an identifier."
+
+#: einvoice_read.py:349
+msgid "Ред без количество."
+msgstr "Line without a quantity."
+
+#: einvoice_read.py:350
+msgid "Ред без код на мерната единица."
+msgstr "Line without a unit of measure code."
+
+#: einvoice_read.py:351
+msgid "Ред без нетна сума."
+msgstr "Line without a net amount."
+
+#: einvoice_read.py:352
+msgid "Ред без наименование на стоката/услугата."
+msgstr "Line without a name of the goods/service."
+
+#: einvoice_read.py:353
+msgid "Ред без единична цена."
+msgstr "Line without a unit price."
+
+#: einvoice_read.py:354
+msgid "Ред с отрицателна единична цена."
+msgstr "Line with a negative unit price."
+
+#: einvoice_read.py:355
+msgid "Ред без ДДС категория."
+msgstr "Line without a VAT category."
+
+#: einvoice_read.py:356
+msgid "ДДС номерът не започва с код на държава (две букви)."
+msgstr "The VAT number does not start with a country code (two letters)."
+
+#: einvoice_read.py:357
+msgid "Сборът на редовете не е равен на сумата от нетните суми на редовете."
+msgstr "The sum of the lines does not equal the total of the line net amounts."
+
+#: einvoice_read.py:358
+msgid "Сумата без ДДС не е равна на сбора на редовете − отстъпки + надбавки."
+msgstr ""
+"The total without VAT does not equal the sum of the lines − allowances + "
+"charges."
+
+#: einvoice_read.py:359
+msgid "Общият ДДС не е равен на сбора на ДДС по категории."
+msgstr "The total VAT does not equal the sum of VAT by category."
+
+#: einvoice_read.py:360
+msgid "Сумата с ДДС не е равна на сумата без ДДС + ДДС."
+msgstr "The total with VAT does not equal the total without VAT + VAT."
+
+#: einvoice_read.py:361
+msgid ""
+"Сумата за плащане не е равна на сумата с ДДС − платено авансово + "
+"закръгляване."
+msgstr ""
+"The amount due does not equal the total with VAT − prepaid amount + "
+"rounding."
+
+#: einvoice_read.py:362
+msgid "ДДС по категория не е равен на основата × ставката."
+msgstr "The VAT of a category does not equal the taxable amount × the rate."
+
+#: einvoice_read.py:363
+msgid "Липсва разбивка на ДДС по категории."
+msgstr "The VAT breakdown by category is missing."
+
+#: einvoice_read.py:364
+msgid "Продавачът няма нито ДДС номер, нито регистрационен номер (ЕИК)."
+msgstr "The seller has neither a VAT number nor a registration number (UIC)."
+
+#: einvoice_read.py:365
+msgid "Нетната сума на реда не е равна на количество × цена (ред без отстъпки)."
+msgstr ""
+"The line net amount does not equal quantity × price (line without "
+"allowances)."
+
+#: einvoice_read.py:366
+msgid "При стандартна ставка процентът на ДДС трябва да е по-голям от 0."
+msgstr "With the standard rate the VAT percentage must be greater than 0."
+
+#: einvoice_read.py:367
+msgid "При тази категория ставката на ДДС трябва да е 0."
+msgstr "With this category the VAT rate must be 0."
+
+#: einvoice_read.py:368
+msgid "Липсва основание за неначисляване на ДДС (код или текст)."
+msgstr "The reason for not charging VAT (code or text) is missing."
+
+#: einvoice_read.py:369
+msgid "При тази категория продавачът трябва да има ДДС номер."
+msgstr "With this category the seller must have a VAT number."
+
+#: einvoice_read.py:370
+msgid "При вътреобщностна доставка купувачът трябва да има ДДС номер."
+msgstr "For an intra-Community supply the buyer must have a VAT number."
+
+#: einvoice_read.py:371
+msgid "При вътреобщностна доставка липсва дата на доставката."
+msgstr "For an intra-Community supply the delivery date is missing."
+
+#: einvoice_read.py:372
+msgid "При вътреобщностна доставка липсва държава на доставката."
+msgstr "For an intra-Community supply the delivery country is missing."
+
+#: einvoice_read.py:373
+msgid ""
+"Основата по ДДС категория не е равна на сбора на редовете от тази "
+"категория."
+msgstr ""
+"The taxable amount of a VAT category does not equal the sum of the lines "
+"in that category."
+
+#: einvoice_read.py:374
+msgid "Валутата не е трибуквен код по ISO 4217."
+msgstr "The currency is not a three-letter ISO 4217 code."
+
+#: einvoice_ready.py:39
+msgid "България — задължителна структурирана фактура от 01.07.2028 г."
+msgstr "Bulgaria — structured invoice mandatory from 01.07.2028"
+
+#: einvoice_ready.py:40
+msgid ""
+"Друга държава от ЕС (ВОД) — извън задължението; европейските правила "
+"(ViDA) — от 01.07.2030 г."
+msgstr ""
+"Another EU country (intra-Community supply) — outside the obligation; the"
+" European rules (ViDA) apply from 01.07.2030"
+
+#: einvoice_ready.py:41
+msgid "Извън ЕС (износ) — извън задължението"
+msgstr "Outside the EU (export) — outside the obligation"
+
+#: einvoice_ready.py:42
+msgid "Държавата не е разпозната"
+msgstr "The country is not recognised"
+
+#: einvoice_ready.py:44
+msgid "България"
+msgstr "Bulgaria"
+
+#: einvoice_ready.py:44
+msgid "ЕС (ВОД)"
+msgstr "EU (ICS)"
+
+#: einvoice_ready.py:44
+msgid "Извън ЕС"
+msgstr "Outside EU"
+
+#: einvoice_ready.py:45
+msgid "Неясно"
+msgstr "Unclear"
+
+#: einvoice_ready.py:50
+msgid ""
+"Народното събрание приема промените в ЗДДС (обн. ДВ бр. 110 от 08.12.2026"
+" г.)."
+msgstr ""
+"The National Assembly adopts the amendments to the VAT Act (promulgated "
+"in State Gazette No. 110 of 08.12.2026)."
+
+#: einvoice_ready.py:51
+msgid ""
+"Законът влиза в сила. Прагът за регистрация по ДДС става 60 000 евро (70 "
+"000 от 2028 г., 75 000 от 2029 г.)."
+msgstr ""
+"The law enters into force. The VAT registration threshold becomes EUR "
+"60,000 (70,000 from 2028, 75,000 from 2029)."
+
+#: einvoice_ready.py:53
+msgid ""
+"Срок за наредбата с техническите изисквания: данните по БДС EN 16931, "
+"връзката с НАП, сертифицирането на софтуера и акредитацията на "
+"доставчиците."
+msgstr ""
+"Deadline for the ordinance with the technical requirements: the data per "
+"BDS EN 16931, the connection with the NRA, software certification and "
+"accreditation of providers."
+
+#: einvoice_ready.py:55
+msgid ""
+"Тестова среда на НАП и национален регистър на електронните адреси за "
+"получаване на фактури (до 30.06.2028 г. — пробен период)."
+msgstr ""
+"NRA test environment and a national register of electronic addresses for "
+"receiving invoices (trial period until 30.06.2028)."
+
+#: einvoice_ready.py:57
+msgid ""
+"Задължителни структурирани електронни фактури (EN 16931, XML UBL 2.1 или "
+"CII) за доставки с място на изпълнение в България към получатели, "
+"установени в България; данните отиват към НАП при издаването. PDF и "
+"хартия не са фактура за тези доставки."
+msgstr ""
+"Mandatory structured electronic invoices (EN 16931, XML UBL 2.1 or CII) "
+"for supplies with place of supply in Bulgaria to recipients established "
+"in Bulgaria; the data goes to the NRA at issuance. PDF and paper are not "
+"an invoice for these supplies."
+
+#: einvoice_ready.py:61
+msgid ""
+"Европейските правила ViDA: структурирани фактури и отчитане и за "
+"вътреобщностните доставки между фирми."
+msgstr ""
+"The European ViDA rules: structured invoices and reporting also for "
+"intra-Community supplies between businesses."
+
+#: einvoice_ready.py:88 templates/settings.html:16
+msgid "Име на фирмата"
+msgstr "Company name"
+
+#: einvoice_ready.py:89
+msgid "ДДС номер (с код на държавата)"
+msgstr "VAT number (with country code)"
+
+#: einvoice_ready.py:90
+msgid ""
+"Напр. BG123456789 — идентификаторът на продавача в структурираната "
+"фактура."
+msgstr "E.g. BG123456789 — the seller identifier in the structured invoice."
+
+#: einvoice_ready.py:91 global_search.py:81 global_search.py:94
+#: templates/clients.html:42 templates/clients.html:47
+msgid "ЕИК"
+msgstr "Company ID (EIK)"
+
+#: einvoice_ready.py:92 invoice_clients_module.py:164
+#: invoice_clients_module.py:167 templates/_invoice_macros.html:32
+#: templates/_parties.html:103 templates/client_form.html:91
+#: templates/clients.html:42 templates/clients.html:47
+#: templates/cmr_form.html:37 templates/cmr_form.html:59
+#: templates/packing_form.html:32 templates/packing_form.html:62
+#: templates/pallet_bulk_review.html:99 templates/pallet_form.html:130
+#: templates/waybill_form.html:29 templates/waybill_form.html:37
+#: templates/waybill_form.html:50
+msgid "Адрес"
+msgstr "Address"
+
+#: einvoice_ready.py:93 routes_clients.py:248 templates/_parties.html:104
+#: templates/carrier_form.html:30 templates/client_form.html:50
+#: templates/client_form.html:93 templates/clients.html:42
+#: templates/clients.html:47 templates/cmr_form.html:40
+#: templates/cmr_form.html:62 templates/packing_form.html:65
+#: templates/pallet_bulk_review.html:102 templates/pallet_form.html:133
+#: templates/settings.html:26 templates/waybill_form.html:53
+msgid "Град"
+msgstr "City"
+
+#: einvoice_ready.py:94 routes_clients.py:248 templates/carrier_form.html:29
+#: templates/client_form.html:46 templates/settings.html:22
+msgid "Пощенски код"
+msgstr "Postal code"
+
+#: einvoice_ready.py:95 routes_clients.py:248 templates/_parties.html:105
+#: templates/carrier_form.html:31 templates/client_form.html:54
+#: templates/client_form.html:94 templates/clients.html:42
+#: templates/clients.html:47 templates/cmr_form.html:35
+#: templates/cmr_form.html:57 templates/einvoice_ready.html:99
+#: templates/einvoice_ready.html:104 templates/packing_form.html:66
+#: templates/pallet_bulk_review.html:103 templates/pallet_form.html:134
+#: templates/settings.html:30 templates/waybill_form.html:54
+msgid "Държава"
+msgstr "Country"
+
+#: einvoice_ready.py:96
+msgid "IBAN"
+msgstr "IBAN"
+
+#: einvoice_ready.py:97
+msgid "При плащане по банков път сметката се вписва в структурираната фактура."
+msgstr ""
+"For payment by bank transfer the account is written in the structured "
+"invoice."
+
+#: einvoice_ready.py:98
+msgid "Имейл на фирмата"
+msgstr "Company email"
+
+#: einvoice_ready.py:99
+msgid ""
+"Електронният адрес за получаване на фактури ще се вписва в националния "
+"регистър — форматът му ще е в наредбата (до 01.07.2027 г.)."
+msgstr ""
+"The electronic address for receiving invoices will be entered in the "
+"national register — its format will be in the ordinance (by 01.07.2027)."
+
+#: einvoice_ready.py:129 global_search.py:71 global_search.py:75
+#: global_search.py:79 global_search.py:93
+msgid "адрес"
+msgstr "address"
+
+#: einvoice_ready.py:131
+msgid "държава (последен ред на адреса)"
+msgstr "country (last line of the address)"
+
+#: einvoice_ready.py:133 routes_clients.py:249 templates/_parties.html:99
+#: templates/carrier_form.html:20 templates/client_form.html:64
+#: templates/settings.html:64
+msgid "ДДС номер"
+msgstr "VAT number"
+
+#: einvoice_ready.py:220
+msgid "Файлът е твърде голям (над 5 MB)."
+msgstr "The file is too large (over 5 MB)."
+
+#: einvoice_ready.py:221
+msgid ""
+"Файлът съдържа DTD/ENTITY декларации — по съображения за сигурност не се "
+"отваря."
+msgstr ""
+"The file contains DTD/ENTITY declarations — it is not opened for security"
+" reasons."
+
+#: einvoice_ready.py:222
+msgid "Файлът не е валиден XML."
+msgstr "The file is not valid XML."
+
+#: einvoice_ready.py:223
+msgid ""
+"Файлът не е структурирана фактура (очаква се UBL Invoice/CreditNote или "
+"CII CrossIndustryInvoice)."
+msgstr ""
+"The file is not a structured invoice (a UBL Invoice/CreditNote or CII "
+"CrossIndustryInvoice is expected)."
+
+#: einvoice_ready.py:242
+msgid "Изберете XML файл със структурирана фактура."
+msgstr "Choose an XML file with a structured invoice."
+
+#: einvoice_ready.py:267 finance_export.py:415
+#, python-format
+msgid "Е-фактурата не е създадена: %(reason)s"
+msgstr "The e-invoice was not created: %(reason)s"
+
 #: finance_export.py:128 finance_export.py:159 routes_documents.py:457
 #: routes_documents.py:1034 routes_documents.py:1072 routes_documents.py:1087
-#: routes_documents.py:1117 routes_documents.py:1131 routes_invoices.py:702
+#: routes_documents.py:1117 routes_documents.py:1131 routes_invoices.py:706
 #: routes_parties.py:627 templates/_invoice_macros.html:119
-#: templates/_macros.html:217 templates/_shipment_status_bar.html:40
+#: templates/_macros.html:219 templates/_shipment_status_bar.html:40
 #: templates/client_form.html:121 templates/cmr_form.html:161
 #: templates/dashboard.html:187 templates/dashboard.html:191
 #: templates/dashboard_modern.html:298 templates/dashboard_modern.html:300
 #: templates/documents.html:109 templates/documents.html:115
-#: templates/dualuse_form.html:90 templates/export_it_form.html:63
-#: templates/invoices.html:95 templates/invoices.html:100
-#: templates/my_settings.html:325 templates/packing_form.html:86
-#: templates/pallet_accounts.html:68 templates/pallet_bulk_review.html:110
-#: templates/pallet_form.html:141 templates/pallet_party.html:30
-#: templates/pallet_party.html:70 templates/scan_choose.html:11
-#: templates/scan_choose.html:18 templates/waybill_form.html:153
+#: templates/dualuse_form.html:90 templates/einvoice_ready.html:75
+#: templates/einvoice_ready.html:80 templates/einvoice_view.html:61
+#: templates/export_it_form.html:63 templates/invoices.html:95
+#: templates/invoices.html:100 templates/my_settings.html:325
+#: templates/packing_form.html:86 templates/pallet_accounts.html:68
+#: templates/pallet_bulk_review.html:110 templates/pallet_form.html:141
+#: templates/pallet_party.html:30 templates/pallet_party.html:70
+#: templates/scan_choose.html:11 templates/scan_choose.html:18
+#: templates/waybill_form.html:153
 msgid "Дата"
 msgstr "Date"
 
 #: finance_export.py:129 finance_export.py:158 routes_documents.py:457
-#: routes_documents.py:1079 routes_documents.py:1132 routes_invoices.py:702
-#: templates/_invoice_macros.html:115 templates/export_it_form.html:50
+#: routes_documents.py:1079 routes_documents.py:1132 routes_invoices.py:706
+#: templates/_invoice_macros.html:115 templates/einvoice_ready.html:75
+#: templates/einvoice_ready.html:79 templates/export_it_form.html:50
 #: templates/invoices.html:94 templates/invoices.html:100
 #: templates/packing_form.html:87
 msgid "Фактура №"
@@ -1142,7 +1603,8 @@ msgstr "Document code"
 msgid "Вид фактура"
 msgstr "Invoice type"
 
-#: finance_export.py:132 finance_export.py:160
+#: finance_export.py:132 finance_export.py:160 templates/einvoice_ready.html:75
+#: templates/einvoice_ready.html:81 templates/einvoice_view.html:55
 msgid "Купувач"
 msgstr "Buyer"
 
@@ -1168,14 +1630,14 @@ msgstr "Delivery country"
 
 #: finance_export.py:138 routes_documents.py:1041 routes_documents.py:1057
 #: routes_documents.py:1075 routes_documents.py:1099 routes_documents.py:1133
-#: routes_invoices.py:702 templates/_invoice_macros.html:46
+#: routes_invoices.py:706 templates/_invoice_macros.html:46
 #: templates/cmr_form.html:46 templates/invoices.html:94
 #: templates/invoices.html:100 templates/packing_form.html:51
 #: templates/waybill_form.html:42
 msgid "Получател"
 msgstr "Consignee"
 
-#: finance_export.py:139
+#: finance_export.py:139 templates/einvoice_view.html:54
 msgid "Продавач"
 msgstr "Seller"
 
@@ -1184,15 +1646,17 @@ msgid "ДДС № на продавача"
 msgstr "Seller VAT No."
 
 #: finance_export.py:141 finance_export.py:173 routes_documents.py:1036
-#: templates/_invoice_macros.html:142
+#: templates/_invoice_macros.html:142 templates/einvoice_view.html:47
 msgid "Валута"
 msgstr "Currency"
 
-#: finance_export.py:142
+#: finance_export.py:142 templates/einvoice_view.html:69
+#: templates/einvoice_view.html:109
 msgid "Сума без ДДС"
 msgstr "Amount excl. VAT"
 
-#: finance_export.py:143
+#: finance_export.py:143 templates/einvoice_view.html:69
+#: templates/einvoice_view.html:94 templates/einvoice_view.html:110
 msgid "ДДС"
 msgstr "VAT"
 
@@ -1213,7 +1677,7 @@ msgstr "Reason for 0% VAT"
 msgid "Условия на плащане"
 msgstr "Terms of payment"
 
-#: finance_export.py:148
+#: finance_export.py:148 templates/einvoice_view.html:46
 msgid "Падеж"
 msgstr "Due date"
 
@@ -1230,7 +1694,7 @@ msgstr "Order No. (PO)"
 msgid "Брой редове"
 msgstr "Number of lines"
 
-#: finance_export.py:152 routes_invoices.py:703 templates/invoices.html:95
+#: finance_export.py:152 routes_invoices.py:707 templates/invoices.html:95
 #: templates/invoices.html:100
 msgid "Издал"
 msgstr "Issued by"
@@ -1262,7 +1726,8 @@ msgstr "Description"
 msgid "Позиция"
 msgstr "Position"
 
-#: finance_export.py:169 routes_invoices.py:703 templates/pallet_form.html:234
+#: finance_export.py:169 routes_invoices.py:707 templates/einvoice_view.html:68
+#: templates/pallet_form.html:234
 msgid "Количество"
 msgstr "Quantity"
 
@@ -1282,19 +1747,19 @@ msgstr "Amount"
 msgid "Няма фактури за износ при този филтър."
 msgstr "No invoices to export for this filter."
 
-#: finance_export.py:277 global_search.py:103 routes_invoices.py:708
-#: routes_reports.py:506 templates/base.html:119
+#: finance_export.py:277 global_search.py:103 routes_invoices.py:712
+#: routes_reports.py:506 templates/base.html:120
 #: templates/customs_intrastat.html:20 templates/orders_overview.html:53
 #: templates/reports.html:62 ui_modern.py:25
 msgid "Фактури"
 msgstr "Invoices"
 
-#: finance_export.py:284 templates/base.html:370
+#: finance_export.py:284 templates/base.html:373
 #: templates/customs_intrastat.html:24
 msgid "Редове"
 msgstr "Lines"
 
-#: finance_export.py:291 routes_documents.py:530 routes_invoices.py:744
+#: finance_export.py:291 routes_documents.py:530 routes_invoices.py:748
 #, python-format
 msgid ""
 "Показани са първите %(count)d документа — стеснете филтъра, за да "
@@ -1305,8 +1770,8 @@ msgstr ""
 
 #: finance_export.py:353 routes_parties.py:628 templates/_parties.html:165
 #: templates/carrier_form.html:42 templates/carrier_form.html:43
-#: templates/carrier_form.html:44 templates/fleet.html:87
-#: templates/pallet_party.html:30
+#: templates/carrier_form.html:44 templates/einvoice_view.html:103
+#: templates/fleet.html:87 templates/pallet_party.html:30
 msgid "Бележка"
 msgstr "Note"
 
@@ -1385,11 +1850,6 @@ msgstr "no IBAN of the sender company"
 #: finance_export.py:388
 msgid "редове без количество или цена са пропуснати"
 msgstr "lines without quantity or price were skipped"
-
-#: finance_export.py:415
-#, python-format
-msgid "Е-фактурата не е създадена: %(reason)s"
-msgstr "The e-invoice was not created: %(reason)s"
 
 #: finance_export.py:453
 #, python-format
@@ -1642,11 +2102,6 @@ msgstr "packing"
 msgid "бележка"
 msgstr "note"
 
-#: global_search.py:71 global_search.py:75 global_search.py:79
-#: global_search.py:93
-msgid "адрес"
-msgstr "address"
-
 #: global_search.py:72 global_search.py:80 global_search.py:94
 msgid "град"
 msgstr "city"
@@ -1679,13 +2134,10 @@ msgstr "company"
 msgid "псевдоним"
 msgstr "alias"
 
-#: global_search.py:81 global_search.py:94 templates/clients.html:42
-#: templates/clients.html:47
-msgid "ЕИК"
-msgstr "Company ID (EIK)"
-
 #: global_search.py:81 global_search.py:95 templates/_invoice_macros.html:29
 #: templates/clients.html:42 templates/clients.html:47
+#: templates/einvoice_ready.html:99 templates/einvoice_ready.html:105
+#: templates/einvoice_view.html:13
 msgid "ДДС №"
 msgstr "VAT No."
 
@@ -1734,25 +2186,25 @@ msgstr "code"
 msgid "EORI"
 msgstr "EORI"
 
-#: global_search.py:102 routes_documents.py:463 templates/base.html:104
+#: global_search.py:102 routes_documents.py:463 templates/base.html:105
 #: templates/documents.html:3 ui_modern.py:24
 msgid "Документи"
 msgstr "Documents"
 
-#: global_search.py:104 templates/base.html:127 templates/clients.html:3
+#: global_search.py:104 templates/base.html:130 templates/clients.html:3
 #: templates/clients.html:5
 msgid "Адресна книга"
 msgstr "Address book"
 
-#: global_search.py:105 templates/base.html:124
+#: global_search.py:105 templates/base.html:127
 msgid "Адресна книга (фактури)"
 msgstr "Address book (invoices)"
 
-#: global_search.py:106 templates/base.html:133 templates/materials.html:3
+#: global_search.py:106 templates/base.html:136 templates/materials.html:3
 msgid "Материали"
 msgstr "Materials"
 
-#: global_search.py:107 templates/base.html:129 templates/carriers.html:4
+#: global_search.py:107 templates/base.html:132 templates/carriers.html:4
 msgid "Превозвачи"
 msgstr "Carriers"
 
@@ -1797,17 +2249,6 @@ msgstr "Company"
 #: templates/settings.html:70
 msgid "Телефон"
 msgstr "Phone"
-
-#: invoice_clients_module.py:164 invoice_clients_module.py:167
-#: templates/_invoice_macros.html:32 templates/_parties.html:103
-#: templates/client_form.html:91 templates/clients.html:42
-#: templates/clients.html:47 templates/cmr_form.html:37
-#: templates/cmr_form.html:59 templates/packing_form.html:32
-#: templates/packing_form.html:62 templates/pallet_bulk_review.html:99
-#: templates/pallet_form.html:130 templates/waybill_form.html:29
-#: templates/waybill_form.html:37 templates/waybill_form.html:50
-msgid "Адрес"
-msgstr "Address"
 
 #: invoice_clients_module.py:165 invoice_clients_module.py:166
 #: invoice_clients_module.py:167 templates/invoice_client_form.html:61
@@ -1997,10 +2438,6 @@ msgstr ""
 #: templates/orders_overview.html:53
 msgid "Палетни карти"
 msgstr "Pallet cards"
-
-#: orders_overview.py:48 templates/orders_overview.html:52
-msgid "Фактура"
-msgstr "Invoice"
 
 #: orders_overview.py:49 shipment_status.py:49
 msgid "Доставена"
@@ -2494,41 +2931,10 @@ msgstr "Alias"
 msgid "Адрес (улица, №)"
 msgstr "Address (street, no.)"
 
-#: routes_clients.py:248 templates/_parties.html:104
-#: templates/carrier_form.html:30 templates/client_form.html:50
-#: templates/client_form.html:93 templates/clients.html:42
-#: templates/clients.html:47 templates/cmr_form.html:40
-#: templates/cmr_form.html:62 templates/packing_form.html:65
-#: templates/pallet_bulk_review.html:102 templates/pallet_form.html:133
-#: templates/settings.html:26 templates/waybill_form.html:53
-msgid "Град"
-msgstr "City"
-
-#: routes_clients.py:248 templates/carrier_form.html:29
-#: templates/client_form.html:46 templates/settings.html:22
-msgid "Пощенски код"
-msgstr "Postal code"
-
-#: routes_clients.py:248 templates/_parties.html:105
-#: templates/carrier_form.html:31 templates/client_form.html:54
-#: templates/client_form.html:94 templates/clients.html:42
-#: templates/clients.html:47 templates/cmr_form.html:35
-#: templates/cmr_form.html:57 templates/packing_form.html:66
-#: templates/pallet_bulk_review.html:103 templates/pallet_form.html:134
-#: templates/settings.html:30 templates/waybill_form.html:54
-msgid "Държава"
-msgstr "Country"
-
 #: routes_clients.py:249 templates/client_form.html:60
 #: templates/settings.html:60
 msgid "ЕИК / Булстат"
 msgstr "Company ID (EIK)"
-
-#: routes_clients.py:249 templates/_parties.html:99
-#: templates/carrier_form.html:20 templates/client_form.html:64
-#: templates/settings.html:64
-msgid "ДДС номер"
-msgstr "VAT number"
 
 #: routes_clients.py:250 templates/carrier_form.html:35
 #: templates/client_form.html:76 templates/packing_form.html:45
@@ -2616,13 +3022,14 @@ msgstr "Type"
 
 #: routes_documents.py:457 routes_documents.py:1088 routes_parties.py:53
 #: routes_reports.py:502 routes_reports.py:607 templates/dashboard.html:169
-#: templates/documents.html:88 templates/invoices.html:80
+#: templates/documents.html:88 templates/einvoice_ready.html:99
+#: templates/einvoice_ready.html:103 templates/invoices.html:80
 #: templates/pallet_accounts.html:66 templates/pallet_bulk_result.html:30
 #: templates/reports.html:27 templates/reports.html:61
 msgid "Клиент"
 msgstr "Customer"
 
-#: routes_documents.py:457 routes_documents.py:1079 routes_invoices.py:703
+#: routes_documents.py:457 routes_documents.py:1079 routes_invoices.py:707
 #: templates/packing_form.html:88 templates/pallet_bulk_review.html:220
 #: templates/pallet_form.html:237 templates/pallet_form.html:315
 msgid "Поръчка №"
@@ -2650,7 +3057,7 @@ msgstr "Net, kg"
 msgid "Обем, м³"
 msgstr "Volume, m³"
 
-#: routes_documents.py:458 routes_invoices.py:703 routes_reports.py:507
+#: routes_documents.py:458 routes_invoices.py:707 routes_reports.py:507
 #: templates/reports.html:62
 msgid "Сума, EUR"
 msgstr "Amount, EUR"
@@ -2667,7 +3074,7 @@ msgstr "Yes"
 msgid "Не"
 msgstr "No"
 
-#: routes_documents.py:515 routes_invoices.py:741 routes_parties.py:607
+#: routes_documents.py:515 routes_invoices.py:745 routes_parties.py:607
 #: routes_reports.py:599 templates/_parties.html:53
 #: templates/pallet_accounts.html:33 templates/pallet_party.html:19
 #: templates/reports.html:99
@@ -3376,35 +3783,35 @@ msgstr "The document from this preview has already been issued/saved."
 msgid "Прегледът е изтекъл — генерирайте го отново от формата."
 msgstr "The preview has expired — generate it again from the form."
 
-#: routes_invoices.py:202 routes_pallet_extra.py:410
+#: routes_invoices.py:206 routes_pallet_extra.py:410
 msgid "Въведете номер или баркод на палетна карта."
 msgstr "Enter the number or barcode of a pallet card."
 
-#: routes_invoices.py:231
+#: routes_invoices.py:235
 #, python-format
 msgid "Палетна карта № %s няма редове за прехвърляне."
 msgstr "Pallet card No. %s has no lines to transfer."
 
-#: routes_invoices.py:243 routes_pallet_extra.py:441
+#: routes_invoices.py:247 routes_pallet_extra.py:441
 #, python-format
 msgid "Най-много %d палетни карти наведнъж — останалите не са добавени."
 msgstr "At most %d pallet cards at once — the rest were not added."
 
-#: routes_invoices.py:245 routes_pallet_extra.py:444
+#: routes_invoices.py:249 routes_pallet_extra.py:444
 msgid "Няма намерени палетни карти."
 msgstr "No pallet cards found."
 
-#: routes_invoices.py:270 routes_pallet_extra.py:387
+#: routes_invoices.py:274 routes_pallet_extra.py:387
 #, python-format
 msgid "Намереният документ не е палетна карта (%s)."
 msgstr "The document found is not a pallet card (%s)."
 
-#: routes_invoices.py:271
+#: routes_invoices.py:275
 #, python-format
 msgid "Няма документ с номер/баркод „%s“."
 msgstr "There is no document with number/barcode „%s“."
 
-#: routes_invoices.py:405 routes_materials.py:214 routes_pallet_extra.py:578
+#: routes_invoices.py:409 routes_materials.py:214 routes_pallet_extra.py:578
 #, python-format
 msgid ""
 "Файлът съдържа повече от %d реда данни — заредени са само първите %d, "
@@ -3416,39 +3823,39 @@ msgstr ""
 "upload them one after another — each upload adds to what is already "
 "loaded."
 
-#: routes_invoices.py:479
+#: routes_invoices.py:483
 msgid "Няма запомнен Excel файл — изберете файл (.xlsx)."
 msgstr "No Excel file is remembered — choose a file (.xlsx)."
 
-#: routes_invoices.py:483
+#: routes_invoices.py:487
 msgid "Изберете Excel файл (.xlsx)."
 msgstr "Select an Excel file (.xlsx)."
 
-#: routes_invoices.py:494 routes_materials.py:189 routes_pallet_extra.py:737
+#: routes_invoices.py:498 routes_materials.py:189 routes_pallet_extra.py:737
 msgid "Файлът не може да бъде прочетен. Уверете се, че е валиден .xlsx файл."
 msgstr "The file could not be read. Make sure it is a valid .xlsx file."
 
-#: routes_invoices.py:702 routes_parties.py:607 routes_parties.py:627
+#: routes_invoices.py:706 routes_parties.py:607 routes_parties.py:627
 #: templates/fleet.html:36 templates/invoices.html:81
 #: templates/invoices.html:94 templates/invoices.html:100
 #: templates/pallet_accounts.html:33
 msgid "Вид"
 msgstr "Type"
 
-#: routes_invoices.py:702 templates/invoices.html:95
+#: routes_invoices.py:706 templates/invoices.html:95
 #: templates/invoices.html:100
 msgid "Условие"
 msgstr "Terms"
 
-#: routes_invoices.py:817
+#: routes_invoices.py:821
 msgid "Въведете име на записа."
 msgstr "Enter a name for the entry."
 
-#: routes_invoices.py:834
+#: routes_invoices.py:838
 msgid "Записът в адресната книга за фактури е запазен."
 msgstr "The entry in the invoice address book has been saved."
 
-#: routes_invoices.py:866
+#: routes_invoices.py:870
 msgid "Записът е изтрит от адресната книга за фактури."
 msgstr "The entry has been deleted from the invoice address book."
 
@@ -3709,7 +4116,7 @@ msgstr "These pallet cards have already been issued — showing the result."
 msgid "Възстановени са незаписаните данни от прегледа — %d палетни карти."
 msgstr "The unsaved data from the review has been restored — %d pallet cards."
 
-#: routes_pallet_extra.py:982 templates/base.html:347
+#: routes_pallet_extra.py:982 templates/base.html:350
 #, python-brace-format
 msgid "{n} от {total}"
 msgstr "{n} of {total}"
@@ -4363,7 +4770,7 @@ msgstr "File marked as POD."
 msgid "Отметката „POD“ е махната."
 msgstr "POD mark removed."
 
-#: shipment_status.py:826 templates/_macros.html:164
+#: shipment_status.py:826 templates/_macros.html:166
 msgid "Не е избран нито един документ."
 msgstr "No document selected."
 
@@ -4391,7 +4798,7 @@ msgstr "“Repeat shipment” stopped."
 
 #: shipment_status.py:921 templates/_customs.html:47
 #: templates/_shipment_status_bar.html:31
-#: templates/_shipment_status_bar.html:34 templates/base.html:329
+#: templates/_shipment_status_bar.html:34 templates/base.html:332
 msgid "авто"
 msgstr "auto"
 
@@ -4421,15 +4828,15 @@ msgstr "%(title)s No. %(number)s of %(date)s"
 msgid "Настройката за разхода и маржа на пратките е запазена."
 msgstr "Shipment cost and margin setting saved."
 
-#: templates/base.html:126 ui_modern.py:26
+#: templates/base.html:129 ui_modern.py:26
 msgid "Управление"
 msgstr "Management"
 
-#: templates/base.html:139 ui_modern.py:27
+#: templates/base.html:142 ui_modern.py:27
 msgid "Администрация"
 msgstr "Administration"
 
-#: templates/base.html:156 templates/my_settings.html:2
+#: templates/base.html:159 templates/my_settings.html:2
 #: templates/my_settings.html:8 ui_modern.py:28
 msgid "Настройки"
 msgstr "Settings"
@@ -4786,7 +5193,7 @@ msgstr "Company, city, UIC or VAT number…"
 msgid "Клиенти по търсенето:"
 msgstr "Clients matching the search:"
 
-#: templates/_book_entry_links.html:42 templates/base.html:353
+#: templates/_book_entry_links.html:42 templates/base.html:356
 #: templates/clients.html:76
 msgid "Няма намерени клиенти по това търсене."
 msgstr "No clients match this search."
@@ -4864,7 +5271,7 @@ msgstr "The load does not fit in one 13.6 m trailer."
 msgid "Въведете брой и размери (или вид палет), за да се изчисли."
 msgstr "Enter quantity and dimensions (or pallet type) to calculate."
 
-#: templates/_customs.html:52 templates/base.html:343
+#: templates/_customs.html:52 templates/base.html:346
 #: templates/load_plan.html:22 templates/load_plan.html:31
 msgid "Премахни реда"
 msgstr "Remove the line"
@@ -4901,7 +5308,7 @@ msgstr "1 = not stackable, 2 = two pallets on top of each other"
 msgid "Етажи"
 msgstr "Tiers"
 
-#: templates/_customs.html:60 templates/_macros.html:217
+#: templates/_customs.html:60 templates/_macros.html:219
 #: templates/admin_users.html:49 templates/carriers.html:30
 #: templates/client_form.html:123 templates/clients.html:42
 #: templates/dashboard.html:169 templates/dashboard.html:187
@@ -4987,11 +5394,11 @@ msgid ""
 "товарене."
 msgstr "Norway (Digitoll): %(count)d required items are missing before loading."
 
-#: templates/_customs.html:140
+#: templates/_customs.html:140 templates/einvoice_ready.html:50
 msgid "наред"
 msgstr "OK"
 
-#: templates/_customs.html:140
+#: templates/_customs.html:140 templates/einvoice_ready.html:56
 msgid "по избор"
 msgstr "optional"
 
@@ -5016,7 +5423,7 @@ msgid "Платимо тегло"
 msgstr "Chargeable weight"
 
 #: templates/_customs.html:154 templates/_pallet_net.html:13
-#: templates/_shipment_status_bar.html:80 templates/base.html:374
+#: templates/_shipment_status_bar.html:80 templates/base.html:377
 #: templates/load_plan.html:138 templates/load_plan.html:144
 #: templates/load_plan.html:164 templates/load_plan.html:167
 #: templates/load_plan.html:175 templates/load_plan.html:183
@@ -5035,7 +5442,7 @@ msgstr "Download data (eFTI JSON)"
 msgid "Изтегли данни (eFTI XML)"
 msgstr "Download data (eFTI XML)"
 
-#: templates/_customs.html:181 templates/base.html:115
+#: templates/_customs.html:181 templates/base.html:116
 msgid "Митници и износ"
 msgstr "Customs & export"
 
@@ -5044,8 +5451,8 @@ msgstr "Customs & export"
 msgid "Калкулатор LDM"
 msgstr "LDM calculator"
 
-#: templates/_customs.html:182 templates/_macros.html:107
-#: templates/_topbar.html:31 templates/base.html:117 templates/load_plan.html:2
+#: templates/_customs.html:182 templates/_macros.html:109
+#: templates/_topbar.html:31 templates/base.html:118 templates/load_plan.html:2
 #: templates/load_plan.html:26
 msgid "Подредба в камиона"
 msgstr "Truck loading plan"
@@ -5245,8 +5652,8 @@ msgstr "Load from the file"
 msgid "Предварителен преглед (без запис)"
 msgstr "Preview (without saving)"
 
-#: templates/_invoice_macros.html:249 templates/_macros.html:189
-#: templates/_parties.html:109 templates/base.html:251
+#: templates/_invoice_macros.html:249 templates/_macros.html:191
+#: templates/_parties.html:109 templates/base.html:254
 #: templates/carrier_form.html:64 templates/change_password.html:20
 #: templates/client_delete_confirm.html:15 templates/client_form.html:107
 #: templates/cmr_form.html:176 templates/dualuse_form.html:107
@@ -5274,12 +5681,12 @@ msgstr "of"
 msgid "Следваща"
 msgstr "Next"
 
-#: templates/_macros.html:51 templates/_macros.html:190
+#: templates/_macros.html:51 templates/_macros.html:192
 #: templates/shipment_print.html:11 templates/transport_order_print.html:11
 msgid "За PDF: изберете „Save as PDF“ / „Запази като PDF“ в прозореца за печат"
 msgstr "For PDF: select \"Save as PDF\" in the print dialog"
 
-#: templates/_macros.html:51 templates/_macros.html:190
+#: templates/_macros.html:51 templates/_macros.html:192
 #: templates/customs_check.html:7 templates/shipment_print.html:11
 #: templates/transport_order_print.html:11
 msgid "Печат / PDF"
@@ -5298,7 +5705,7 @@ msgstr "Preview — the document has not been saved"
 msgid "Назад към формата"
 msgstr "Back to the form"
 
-#: templates/_macros.html:90 templates/_macros.html:145
+#: templates/_macros.html:90 templates/_macros.html:147
 msgid "Брой екземпляри"
 msgstr "Number of copies"
 
@@ -5318,86 +5725,90 @@ msgstr "Copy as new"
 msgid "Изтегли PDF"
 msgstr "Download PDF"
 
-#: templates/_macros.html:105
+#: templates/_macros.html:105 templates/einvoice_view.html:23
 msgid "Е-фактура (XML)"
 msgstr "E-invoice (XML)"
 
-#: templates/_macros.html:108 templates/shipment_print.html:14
+#: templates/_macros.html:107
+msgid "Провери е-фактурата"
+msgstr "Check the e-invoice"
+
+#: templates/_macros.html:110 templates/shipment_print.html:14
 msgid "Отвори като имейл"
 msgstr "Open as email"
 
-#: templates/_macros.html:113
+#: templates/_macros.html:115
 msgid "Към фактурите"
 msgstr "To invoices"
 
-#: templates/_macros.html:115
+#: templates/_macros.html:117
 msgid "Към документите"
 msgstr "Go to documents"
 
-#: templates/_macros.html:139
+#: templates/_macros.html:141
 msgid "Включи в печата"
 msgstr "Include in print"
 
-#: templates/_macros.html:145
+#: templates/_macros.html:147
 msgid "Брой екземпляри от всяка палетна карта"
 msgstr "Number of copies of each pallet card"
 
-#: templates/_macros.html:146
+#: templates/_macros.html:148
 #, python-format
 msgid "%(n)d екз."
 msgstr "%(n)d cop."
 
-#: templates/_macros.html:149
+#: templates/_macros.html:151
 msgid "Палетните карти се печатат по една на лист A4"
 msgstr "Pallet cards print one per A4 sheet"
 
-#: templates/_macros.html:152
+#: templates/_macros.html:154
 msgid "Премести нагоре"
 msgstr "Move up"
 
-#: templates/_macros.html:152
+#: templates/_macros.html:154
 msgid "Премести нагоре (Alt+↑)"
 msgstr "Move up (Alt+↑)"
 
-#: templates/_macros.html:153
+#: templates/_macros.html:155
 msgid "Премести надолу"
 msgstr "Move down"
 
-#: templates/_macros.html:153
+#: templates/_macros.html:155
 msgid "Премести надолу (Alt+↓)"
 msgstr "Move down (Alt+↓)"
 
-#: templates/_macros.html:155
+#: templates/_macros.html:157
 msgid "Плъзнете, за да смените подредбата"
 msgstr "Drag to change the order"
 
-#: templates/_macros.html:163
+#: templates/_macros.html:165
 msgid "заглавен лист"
 msgstr "cover sheet"
 
-#: templates/_macros.html:163
+#: templates/_macros.html:165
 msgid "Ще се отпечатат:"
 msgstr "Will be printed:"
 
-#: templates/_macros.html:165
+#: templates/_macros.html:167
 msgid "Документът вече е в списъка."
 msgstr "The document is already in the list."
 
-#: templates/_macros.html:166
+#: templates/_macros.html:168
 msgid "Търсенето не успя — проверете връзката и опитайте отново."
 msgstr "The search failed — check the connection and try again."
 
-#: templates/_macros.html:169
+#: templates/_macros.html:171
 msgid "Печат на цялата пратка"
 msgstr "Print the whole shipment"
 
-#: templates/_macros.html:170 templates/base.html:46 templates/base.html:247
-#: templates/base.html:260 templates/pallet_bulk_review.html:28
+#: templates/_macros.html:172 templates/base.html:47 templates/base.html:250
+#: templates/base.html:263 templates/pallet_bulk_review.html:28
 #: templates/pallet_form.html:19
 msgid "Затвори"
 msgstr "Close"
 
-#: templates/_macros.html:173
+#: templates/_macros.html:175
 msgid ""
 "Свързаните документи са намерени автоматично — по номер на поръчка (PO), "
 "по фактурата, посочена в ЧМР, и по „Свързано ЧМР №“ на палетните карти. "
@@ -5409,63 +5820,63 @@ msgstr ""
 "cards. Tick the ones to include; change the order by dragging or with the"
 " arrows."
 
-#: templates/_macros.html:174
+#: templates/_macros.html:176
 msgid "Документи за печат"
 msgstr "Documents to print"
 
-#: templates/_macros.html:179
+#: templates/_macros.html:181
 msgid "Добави документ по номер или баркод"
 msgstr "Add a document by number or barcode"
 
-#: templates/_macros.html:181
+#: templates/_macros.html:183
 msgid "+ добави документ по номер или баркод…"
 msgstr "+ add a document by number or barcode…"
 
-#: templates/_macros.html:182
+#: templates/_macros.html:184
 msgid "Добави"
 msgstr "Add"
 
-#: templates/_macros.html:185 templates/shipment_print.html:17
+#: templates/_macros.html:187 templates/shipment_print.html:17
 msgid "Заглавен лист със съдържание"
 msgstr "Cover sheet with contents"
 
-#: templates/_macros.html:207
+#: templates/_macros.html:209
 msgid "Прикачени снимки/сканирания"
 msgstr "Attached photos/scans"
 
-#: templates/_macros.html:211
+#: templates/_macros.html:213
 msgid "Файл за прикачване (снимка или PDF)"
 msgstr "File to attach (photo or PDF)"
 
-#: templates/_macros.html:213
+#: templates/_macros.html:215
 msgid "Прикачи"
 msgstr "Attach"
 
-#: templates/_macros.html:217
+#: templates/_macros.html:219
 msgid "Файл"
 msgstr "File"
 
-#: templates/_macros.html:217
+#: templates/_macros.html:219
 msgid "Качен от"
 msgstr "Uploaded by"
 
-#: templates/_macros.html:220 templates/_shipment_status_bar.html:69
+#: templates/_macros.html:222 templates/_shipment_status_bar.html:69
 msgid "POD — сканиран подписан документ"
 msgstr "POD — scanned signed document"
 
-#: templates/_macros.html:225
+#: templates/_macros.html:227
 msgid "Изтриване на прикачения файл?"
 msgstr "Delete the attachment?"
 
-#: templates/_macros.html:228 templates/_macros.html:229
+#: templates/_macros.html:230 templates/_macros.html:231
 msgid "Изтрий прикачения файл"
 msgstr "Delete attached file"
 
-#: templates/_macros.html:236
+#: templates/_macros.html:238
 msgid "Няма прикачени файлове."
 msgstr "There are no attachments."
 
-#: templates/_macros.html:251
+#: templates/_macros.html:253
 msgid ""
 "Коя езикова версия на данните на фирмата изпращач (виж Настройки) да се "
 "предзареди"
@@ -5473,12 +5884,12 @@ msgstr ""
 "Which language version of the sender company's data (see Settings) should"
 " be pre-loaded"
 
-#: templates/_macros.html:318 templates/clients.html:27
+#: templates/_macros.html:320 templates/clients.html:27
 #: templates/invoice_clients.html:25
 msgid "Изчисти търсенето"
 msgstr "Clear the search"
 
-#: templates/_macros.html:327
+#: templates/_macros.html:329
 msgid "Премахни този филтър"
 msgstr "Remove this filter"
 
@@ -5649,7 +6060,7 @@ msgstr ""
 "account” section) or with a manual correction."
 
 #: templates/_parties.html:62 templates/_parties.html:121
-#: templates/base.html:132 templates/pallet_accounts.html:5
+#: templates/base.html:135 templates/pallet_accounts.html:5
 #: templates/pallet_accounts.html:7
 msgid "Палетни сметки"
 msgstr "Pallet accounts"
@@ -5984,7 +6395,7 @@ msgstr "Repeat shipment"
 msgid "Път"
 msgstr "Path"
 
-#: templates/_topbar.html:7 templates/base.html:102 templates/dashboard.html:2
+#: templates/_topbar.html:7 templates/base.html:103 templates/dashboard.html:2
 #: templates/dashboard_modern.html:6
 msgid "Табло"
 msgstr "Dashboard"
@@ -5997,13 +6408,13 @@ msgstr "New"
 msgid "Бързи действия"
 msgstr "Quick actions"
 
-#: templates/_topbar.html:22 templates/base.html:105 templates/cmr_form.html:6
+#: templates/_topbar.html:22 templates/base.html:106 templates/cmr_form.html:6
 #: templates/dashboard.html:89 templates/dashboard_modern.html:103
 #: templates/dashboard_modern.html:213
 msgid "Ново ЧМР"
 msgstr "New CMR"
 
-#: templates/_topbar.html:25 templates/base.html:108
+#: templates/_topbar.html:25 templates/base.html:109
 #: templates/dashboard.html:95 templates/dashboard_modern.html:216
 msgid "Товарителница"
 msgstr "Waybill"
@@ -6028,7 +6439,7 @@ msgstr "Help"
 msgid "Клавишни комбинации"
 msgstr "Keyboard shortcuts"
 
-#: templates/_topbar.html:49 templates/base.html:89 templates/base.html:172
+#: templates/_topbar.html:49 templates/base.html:90 templates/base.html:175
 #: templates/search.html:7 templates/search.html:15
 msgid "Търсене в цялата програма"
 msgstr "Search the whole program"
@@ -6054,12 +6465,12 @@ msgid "Профил"
 msgstr "Profile"
 
 #: templates/_topbar.html:67 templates/admin_users.html:30
-#: templates/admin_users.html:54 templates/base.html:154
+#: templates/admin_users.html:54 templates/base.html:157
 msgid "Администратор"
 msgstr "Administrator"
 
 #: templates/_topbar.html:67 templates/admin_users.html:29
-#: templates/admin_users.html:54 templates/base.html:154
+#: templates/admin_users.html:54 templates/base.html:157
 msgid "Служител"
 msgstr "Employee"
 
@@ -6076,7 +6487,7 @@ msgstr "Appearance and theme"
 msgid "Системни настройки"
 msgstr "System settings"
 
-#: templates/_topbar.html:76 templates/base.html:163
+#: templates/_topbar.html:76 templates/base.html:166
 msgid "Изход"
 msgstr "Log out"
 
@@ -6140,7 +6551,7 @@ msgid "Няма записи."
 msgstr "No entries."
 
 #: templates/admin_users.html:2 templates/admin_users.html:4
-#: templates/base.html:140
+#: templates/base.html:143
 msgid "Админ панел"
 msgstr "Admin panel"
 
@@ -6223,101 +6634,105 @@ msgstr "Delete this employee?"
 msgid "Изтрий"
 msgstr "Delete"
 
-#: templates/base.html:62
+#: templates/base.html:63
 msgid "Към съдържанието"
 msgstr "Skip to content"
 
-#: templates/base.html:72
+#: templates/base.html:73
 msgid "Свий менюто"
 msgstr "Collapse the menu"
 
-#: templates/base.html:72
+#: templates/base.html:73
 msgid "Свий / разгъни менюто"
 msgstr "Collapse / expand the menu"
 
-#: templates/base.html:74
+#: templates/base.html:75
 msgid "Сканирайте баркод от всяка страница"
 msgstr "Scan the barcode from each page"
 
-#: templates/base.html:77
+#: templates/base.html:78
 msgid "Сканирай баркод…"
 msgstr "Scan barcode…"
 
-#: templates/base.html:83 templates/base.html:364 templates/search.html:23
+#: templates/base.html:84 templates/base.html:367 templates/search.html:23
 msgid "Няма намерени резултати."
 msgstr "No results found."
 
-#: templates/base.html:83 templates/base.html:88 templates/base.html:357
+#: templates/base.html:84 templates/base.html:89 templates/base.html:360
 msgid "Търсене…"
 msgstr "Searching…"
 
-#: templates/base.html:84 templates/search.html:35
+#: templates/base.html:85 templates/search.html:35
 msgid "Намерено в:"
 msgstr "Found in:"
 
-#: templates/base.html:84 templates/search.html:36
+#: templates/base.html:85 templates/search.html:36
 msgid "ред"
 msgstr "row"
 
-#: templates/base.html:85 templates/search.html:43
+#: templates/base.html:86 templates/search.html:43
 msgid "Виж всички в раздела"
 msgstr "See all in the section"
 
-#: templates/base.html:85
+#: templates/base.html:86
 #, python-brace-format
 msgid "Всички резултати за „{q}“ (Enter)"
 msgstr "All results for \"{q}\" (Enter)"
 
-#: templates/base.html:86
+#: templates/base.html:87
 msgid "Търсенето не успя — опитайте пак."
 msgstr "Search failed — please try again."
 
-#: templates/base.html:94
+#: templates/base.html:95
 msgid "Сканирай с камера"
 msgstr "Scan with camera"
 
-#: templates/base.html:111 templates/dashboard_modern.html:104
+#: templates/base.html:112 templates/dashboard_modern.html:104
 msgid "Всички документи"
 msgstr "All documents"
 
-#: templates/base.html:113 templates/reports.html:2 templates/reports.html:6
+#: templates/base.html:114 templates/reports.html:2 templates/reports.html:6
 #: templates/reports.html:69
 msgid "Справки"
 msgstr "Reports"
 
-#: templates/base.html:123 templates/invoice_clients.html:10
+#: templates/base.html:124 templates/invoice_clients.html:10
 #: templates/invoices.html:3 templates/invoices.html:5
 msgid "Издадени фактури"
 msgstr "Issued invoices"
 
-#: templates/base.html:130 templates/fleet.html:5 templates/fleet.html:9
+#: templates/base.html:126 templates/einvoice_ready.html:2
+msgid "Е-фактури 2028"
+msgstr "E-invoices 2028"
+
+#: templates/base.html:133 templates/fleet.html:5 templates/fleet.html:9
 msgid "Автопарк"
 msgstr "Fleet"
 
-#: templates/base.html:131 templates/orders_overview.html:7
+#: templates/base.html:134 templates/orders_overview.html:7
 #: templates/orders_overview.html:11
 msgid "Поръчки"
 msgstr "Orders"
 
-#: templates/base.html:135 templates/settings.html:2 templates/settings.html:4
+#: templates/base.html:138 templates/settings.html:2 templates/settings.html:4
 msgid "Фирма изпращач"
 msgstr "Sender company"
 
-#: templates/base.html:142 templates/my_settings.html:2
+#: templates/base.html:145 templates/my_settings.html:2
 #: templates/my_settings.html:5
 msgid "Система"
 msgstr "System"
 
-#: templates/base.html:147 templates/base.html:148 templates/login.html:168
+#: templates/base.html:150 templates/base.html:151 templates/login.html:168
 #: templates/login.html:169
 msgid "Създател на програмата"
 msgstr "Program creator"
 
-#: templates/base.html:173
+#: templates/base.html:176
 msgid "Меню"
 msgstr "Menu"
 
-#: templates/base.html:198
+#: templates/base.html:201
 msgid ""
 "Отдалеченият достъп е ВКЛЮЧЕН — програмата в момента е достъпна от целия "
 "интернет през публичен адрес."
@@ -6325,11 +6740,11 @@ msgstr ""
 "Remote access is ON — the program is currently reachable from the entire "
 "internet through a public address."
 
-#: templates/base.html:199
+#: templates/base.html:202
 msgid "Управление в Настройки"
 msgstr "Manage in Settings"
 
-#: templates/base.html:211
+#: templates/base.html:214
 #, python-format
 msgid ""
 "Насрочено е възстановяване на базата данни от архив (заявено на "
@@ -6343,67 +6758,67 @@ msgstr ""
 "documents issued in the meantime will not remain in the database. Do not "
 "issue new documents until the restore is completed or cancelled."
 
-#: templates/base.html:212
+#: templates/base.html:215
 msgid "Управление в „Система“"
 msgstr "Manage in “System”"
 
-#: templates/base.html:246
+#: templates/base.html:249
 msgid "Потвърждение"
 msgstr "Confirmation"
 
-#: templates/base.html:252
+#: templates/base.html:255
 msgid "Потвърди"
 msgstr "Confirm"
 
-#: templates/base.html:259
+#: templates/base.html:262
 msgid "Сканиране с камера"
 msgstr "Camera scanning"
 
-#: templates/base.html:330
+#: templates/base.html:333
 msgid "Попълнено автоматично от сбора на редовете — можете да го промените."
 msgstr "Filled in automatically from the sum of the rows — you can change it."
 
-#: templates/base.html:331
+#: templates/base.html:334
 #, python-brace-format
 msgid "Приложено към всички карти ({count} полета)."
 msgstr "Applied to all cards ({count} fields)."
 
-#: templates/base.html:332
+#: templates/base.html:335
 msgid "Попълнете поне едно от полетата отляво."
 msgstr "Fill in at least one of the fields on the left."
 
-#: templates/base.html:333
+#: templates/base.html:336
 msgid "Стойността не може да е отрицателна."
 msgstr "The value cannot be negative."
 
-#: templates/base.html:334
+#: templates/base.html:337
 msgid "Изчислено от справочника материали (количество × нето тегло) — проверете."
 msgstr "Calculated from the materials list (quantity × net weight) — please check."
 
-#: templates/base.html:335
+#: templates/base.html:338
 msgid "Нето = бруто − тара на палета (Настройки) — проверете."
 msgstr "Net = gross − pallet tare (Settings) — please check."
 
-#: templates/base.html:336
+#: templates/base.html:339
 msgid "Нето теглото е от палетната карта."
 msgstr "Net weight is taken from the pallet card."
 
-#: templates/base.html:337
+#: templates/base.html:340
 #, python-brace-format
 msgid "Заредени {count} реда от палетни карти № {number}"
 msgstr "Loaded {count} rows from pallet cards No {number}"
 
-#: templates/base.html:338
+#: templates/base.html:341
 #, python-brace-format
 msgid "Добавени {count} реда от палетни карти: {list}."
 msgstr "Added {count} rows from pallet cards: {list}."
 
-#: templates/base.html:339
+#: templates/base.html:342
 #, python-brace-format
 msgid "Добавен {count} ред от палетна карта: {list}."
 msgstr "Added {count} row from pallet card: {list}."
 
-#: templates/base.html:340
+#: templates/base.html:343
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат обем — въведете "
@@ -6412,7 +6827,7 @@ msgstr ""
 "Not calculated automatically: row(s) No. {rows} have no volume — enter "
 "the dimensions (L×W×H) or the volume."
 
-#: templates/base.html:341
+#: templates/base.html:344
 #, python-brace-format
 msgid ""
 "Не е изчислено автоматично: ред(ове) № {rows} нямат стойност в тази "
@@ -6421,39 +6836,39 @@ msgstr ""
 "Not calculated automatically: row(s) No. {rows} have no value in this "
 "column."
 
-#: templates/base.html:342
+#: templates/base.html:345
 #, python-brace-format
 msgid "Вече са в листа и са пропуснати: {list}."
 msgstr "Already in the list and skipped: {list}."
 
-#: templates/base.html:344
+#: templates/base.html:347
 #, python-brace-format
 msgid "Сбор от редовете: {sum}"
 msgstr "Sum of the lines: {sum}"
 
-#: templates/base.html:345
+#: templates/base.html:348
 msgid "Кликнете, за да попълните полето с тази стойност."
 msgstr "Click to fill the field with this value."
 
-#: templates/base.html:346
+#: templates/base.html:349
 #, python-brace-format
 msgid "Карта {n} / Card {n}"
 msgstr "Card {n}"
 
-#: templates/base.html:348 templates/cmr_form.html:75
+#: templates/base.html:351 templates/cmr_form.html:75
 msgid "— избери пункт за разтоварване (по клиента получател) —"
 msgstr "— select unloading point (based on the consignee) —"
 
-#: templates/base.html:349
+#: templates/base.html:352
 #, python-brace-format
 msgid "Централен адрес — {addr}"
 msgstr "Head office address — {addr}"
 
-#: templates/base.html:350
+#: templates/base.html:353
 msgid "Търсене на клиент (фирма, град, ЕИК)…"
 msgstr "Search for a client (company, city, company ID)…"
 
-#: templates/base.html:351
+#: templates/base.html:354
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} клиента — напишете няколко букви, "
@@ -6462,22 +6877,22 @@ msgstr ""
 "Showing the first {shown} of {total} clients — type a few letters to find"
 " the rest."
 
-#: templates/base.html:352
+#: templates/base.html:355
 #, python-brace-format
 msgid "Показани са всички {total} клиента — филтрирайте по въведеното."
 msgstr "Showing all {total} clients — filter by what you type."
 
-#: templates/base.html:354
+#: templates/base.html:357
 #, python-brace-format
 msgid "Показани са първите {count} съвпадения — уточнете търсенето."
 msgstr "Showing the first {count} matches — refine the search."
 
-#: templates/base.html:355
+#: templates/base.html:358
 #, python-brace-format
 msgid "Намерени: {count}"
 msgstr "Found: {count}"
 
-#: templates/base.html:356
+#: templates/base.html:359
 msgid ""
 "Търсенето не успя (бавна или прекъсната връзка) — опитайте пак или "
 "изберете от показаните клиенти."
@@ -6485,25 +6900,25 @@ msgstr ""
 "The search failed (slow or interrupted connection) — try again or pick "
 "one of the clients shown."
 
-#: templates/base.html:358
+#: templates/base.html:361
 msgid "Зареждане…"
 msgstr "Loading…"
 
-#: templates/base.html:359
+#: templates/base.html:362
 #, python-brace-format
 msgid "Намерени {count} резултата."
 msgstr "Found {count} results."
 
-#: templates/base.html:360
+#: templates/base.html:363
 #, python-brace-format
 msgid "Намерен {count} резултат."
 msgstr "Found {count} result."
 
-#: templates/base.html:361
+#: templates/base.html:364
 msgid "Търсене в адресната книга за фактури…"
 msgstr "Search the invoice address book…"
 
-#: templates/base.html:362
+#: templates/base.html:365
 #, python-brace-format
 msgid ""
 "Показани са първите {shown} от {total} записа — напишете няколко букви, "
@@ -6512,28 +6927,28 @@ msgstr ""
 "Showing the first {shown} of {total} entries — type a few letters to find"
 " the rest."
 
-#: templates/base.html:363 templates/invoice_clients.html:74
+#: templates/base.html:366 templates/invoice_clients.html:74
 msgid "Няма намерени записи по това търсене."
 msgstr "No entries found for this search."
 
-#: templates/base.html:365
+#: templates/base.html:368
 msgid "Резултатите са обновени."
 msgstr "Results updated."
 
-#: templates/base.html:366
+#: templates/base.html:369
 #, python-brace-format
 msgid "Добавен ред от палетна карта № {number}."
 msgstr "A line from pallet card No. {number} has been added."
 
-#: templates/base.html:367
+#: templates/base.html:370
 msgid "Грешка."
 msgstr "Error."
 
-#: templates/base.html:368
+#: templates/base.html:371
 msgid "Грешка при заявката."
 msgstr "Request error."
 
-#: templates/base.html:369
+#: templates/base.html:372
 msgid ""
 "Проверката в справочника материали не бе успешна (мрежова грешка или "
 "изтекла сесия) — попълнете стойността ръчно."
@@ -6541,23 +6956,23 @@ msgstr ""
 "The lookup in the material catalogue failed (network error or expired "
 "session) — enter the value manually."
 
-#: templates/base.html:371
+#: templates/base.html:374
 msgid "Общо количество"
 msgstr "Total quantity"
 
-#: templates/base.html:372
+#: templates/base.html:375
 msgid "Обща стойност"
 msgstr "Total value"
 
-#: templates/base.html:373
+#: templates/base.html:376
 msgid "Общо нето тегло"
 msgstr "Total net weight"
 
-#: templates/base.html:375
+#: templates/base.html:378
 msgid "(редове без поръчка №)"
 msgstr "(lines without an order No.)"
 
-#: templates/base.html:376
+#: templates/base.html:379
 #, python-brace-format
 msgid ""
 "Източникът съдържа {count} различни поръчки — една фактура се издава за "
@@ -6568,21 +6983,21 @@ msgstr ""
 "ONE order. Choose which one to load here; issue separate invoices for the"
 " rest:"
 
-#: templates/base.html:377
+#: templates/base.html:380
 #, python-brace-format
 msgid "{count} реда"
 msgstr "{count} lines"
 
-#: templates/base.html:378
+#: templates/base.html:381
 #, python-brace-format
 msgid "{count} ред"
 msgstr "{count} row"
 
-#: templates/base.html:379
+#: templates/base.html:382
 msgid "Зареди тази поръчка"
 msgstr "Load this order"
 
-#: templates/base.html:380
+#: templates/base.html:383
 #, python-brace-format
 msgid ""
 "Тегло/описание от справочника е намерено за {matched} от тях — останалите"
@@ -6591,41 +7006,41 @@ msgstr ""
 "A weight/description from the catalogue was found for {matched} of them —"
 " enter the rest manually."
 
-#: templates/base.html:381
+#: templates/base.html:384
 #, python-brace-format
 msgid "ОСТАВАТ ЗА ОТДЕЛНИ ФАКТУРИ: {list}."
 msgstr "REMAINING FOR SEPARATE INVOICES: {list}."
 
-#: templates/base.html:382
+#: templates/base.html:385
 #, python-brace-format
 msgid "Заредени {count} реда от палетна карта № {number}"
 msgstr "{count} lines were loaded from pallet card No. {number}"
 
-#: templates/base.html:383
+#: templates/base.html:386
 #, python-brace-format
 msgid "Зареден {count} ред от палетна карта № {number}"
 msgstr "Loaded {count} row from pallet card No. {number}"
 
-#: templates/base.html:384
+#: templates/base.html:387
 #, python-brace-format
 msgid "за поръчка {po}"
 msgstr "for order {po}"
 
-#: templates/base.html:385
+#: templates/base.html:388
 #, python-brace-format
 msgid "Заредени {count} реда от „{filename}“"
 msgstr "{count} lines were loaded from „{filename}“"
 
-#: templates/base.html:386
+#: templates/base.html:389
 #, python-brace-format
 msgid "Зареден {count} ред от „{filename}“"
 msgstr "Loaded {count} row from “{filename}”"
 
-#: templates/base.html:387
+#: templates/base.html:390
 msgid "Първо изберете .xlsx файл."
 msgstr "Select an .xlsx file first."
 
-#: templates/base.html:388
+#: templates/base.html:391
 #, python-brace-format
 msgid ""
 "Програмата ще се рестартира автоматично след {seconds} сек. поради "
@@ -6634,7 +7049,7 @@ msgstr ""
 "The program will restart automatically in {seconds} sec. because of an "
 "update — save your current work."
 
-#: templates/base.html:389
+#: templates/base.html:392
 msgid ""
 "Камерата изисква сигурна връзка (https://). Ако сканирате от телефон "
 "извън офиса, използвайте отдалечения адрес от „⚙ Настройки“ (само за "
@@ -6644,11 +7059,11 @@ msgstr ""
 "from a phone outside the office, use the remote address from „⚙ Settings“"
 " (administrators only)."
 
-#: templates/base.html:390
+#: templates/base.html:393
 msgid "Този браузър не поддържа достъп до камера."
 msgstr "This browser does not support camera access."
 
-#: templates/base.html:391
+#: templates/base.html:394
 msgid ""
 "Този браузър не поддържа вградено разпознаване на баркод (напр. Safari на"
 " по-стар iPhone). Използвайте физически скенер или полето за въвеждане."
@@ -6656,12 +7071,12 @@ msgstr ""
 "This browser does not support built-in barcode detection (e.g. Safari on "
 "an older iPhone). Use a physical scanner or the input field."
 
-#: templates/base.html:392
+#: templates/base.html:395
 #, python-brace-format
 msgid "Достъпът до камерата е отказан или неуспешен: {error}"
 msgstr "Camera access was denied or failed: {error}"
 
-#: templates/base.html:393
+#: templates/base.html:396
 msgid ""
 "Още не откривам код — доближете телефона на 10–20 см от кода, задръжте "
 "неподвижно и се уверете, че е добре осветен."
@@ -6669,16 +7084,16 @@ msgstr ""
 "Still no code detected — hold the phone 10–20 cm from the code, keep it "
 "steady and make sure it is well lit."
 
-#: templates/base.html:394
+#: templates/base.html:397
 msgid "Сканираният код не е баркод на документ от тази програма."
 msgstr "The scanned code is not a document barcode from this program."
 
-#: templates/base.html:395
+#: templates/base.html:398
 #, python-brace-format
 msgid "Издай {n} палетни карти (запазват се автоматично)"
 msgstr "Issue {n} pallet cards (saved automatically)"
 
-#: templates/base.html:396
+#: templates/base.html:399
 #, python-brace-format
 msgid ""
 "Палетна карта № {number} вече е добавена в този лист — не е добавена "
@@ -6687,7 +7102,7 @@ msgstr ""
 "Pallet card No. {number} is already added to this list — it was not added"
 " a second time."
 
-#: templates/base.html:397
+#: templates/base.html:400
 msgid "Добави въпреки това"
 msgstr "Add anyway"
 
@@ -7497,7 +7912,7 @@ msgstr "Number of documents"
 msgid "Най-активни клиенти този месец"
 msgstr "Most active customers this month"
 
-#: templates/dashboard.html:174
+#: templates/dashboard.html:174 templates/einvoice_ready.html:84
 msgid "Виж"
 msgstr "View"
 
@@ -7833,6 +8248,352 @@ msgstr "Issue declaration (saved automatically)"
 msgid "Декларация № %(number)s · издадена от %(author)s на %(date)s"
 msgstr "Declaration No. %(number)s · issued by %(author)s on %(date)s"
 
+#: templates/einvoice_ready.html:6
+msgid "Е-фактури 2028 — готовност"
+msgstr "E-invoices 2028 — readiness"
+
+#: templates/einvoice_ready.html:7
+msgid ""
+"Задължителното електронно фактуриране по ЗДДС (обн. ДВ бр. 110 от "
+"08.12.2026 г.): какво изисква законът, засяга ли вашите фактури и готови "
+"ли са данните в програмата."
+msgstr ""
+"Mandatory electronic invoicing under the VAT Act (promulgated in State "
+"Gazette No. 110 of 08.12.2026): what the law requires, whether your "
+"invoices are affected and whether the data in the program is ready."
+
+#: templates/einvoice_ready.html:10
+msgid ""
+"Сроковете и правилата по-долу са по публикациите за приетия закон — "
+"окончателният текст е в Държавен вестник, бр. 110/2026. Техническите "
+"изисквания (формат на адресите, връзка с НАП, сертифициране на софтуера) "
+"ще са в наредба, която се очаква до 01.07.2027 г. Сверете важните решения"
+" със счетоводителя."
+msgstr ""
+"The deadlines and rules below follow the publications about the adopted "
+"law — the final text is in State Gazette No. 110/2026. The technical "
+"requirements (address format, connection with the NRA, software "
+"certification) will be in an ordinance expected by 01.07.2027. Check "
+"important decisions with your accountant."
+
+#: templates/einvoice_ready.html:13
+msgid "Засяга ли ме?"
+msgstr "Does it affect me?"
+
+#: templates/einvoice_ready.html:16
+msgid ""
+"Още няма издадени фактури и клиенти за фактури — оценката ще се появи, "
+"когато има данни."
+msgstr ""
+"There are no issued invoices or invoice clients yet — the assessment will"
+" appear when there is data."
+
+#: templates/einvoice_ready.html:18
+#, python-format
+msgid ""
+"Имате получатели в България (клиенти: %(c)d, от последните фактури: "
+"%(i)d). За доставки към получатели, установени в България, от 01.07.2028 "
+"г. фактурата трябва да е структурирана (EN 16931) и с начислен ДДС. Тази "
+"програма издава фактури за износ и вътреобщностни доставки (без ДДС) — "
+"фактурите към български получатели ще трябва да се издават със "
+"счетоводния ви софтуер, акредитиран доставчик или безплатния портал на "
+"НАП."
+msgstr ""
+"You have recipients in Bulgaria (clients: %(c)d, among the latest "
+"invoices: %(i)d). For supplies to recipients established in Bulgaria, "
+"from 01.07.2028 the invoice must be structured (EN 16931) and with VAT "
+"charged. This program issues invoices for export and intra-Community "
+"supplies (without VAT) — invoices to Bulgarian recipients will have to be"
+" issued with your accounting software, an accredited provider or the free"
+" NRA portal."
+
+#: templates/einvoice_ready.html:20
+msgid ""
+"Всички разпознати получатели са извън България. Задължението от "
+"01.07.2028 г. е за доставки към получатели, установени в България — "
+"фактурите ви за износ и за други държави от ЕС (ВОД) остават извън него и"
+" може да се издават както досега."
+msgstr ""
+"All recognised recipients are outside Bulgaria. The obligation from "
+"01.07.2028 is for supplies to recipients established in Bulgaria — your "
+"invoices for export and for other EU countries (intra-Community supplies)"
+" remain outside it and can be issued as before."
+
+#: templates/einvoice_ready.html:23
+msgid "фактури извън ЕС (износ)"
+msgstr "invoices outside the EU (export)"
+
+#: templates/einvoice_ready.html:24
+msgid "фактури към ЕС (ВОД)"
+msgstr "invoices to the EU (ICS)"
+
+#: templates/einvoice_ready.html:25
+msgid "фактури към България"
+msgstr "invoices to Bulgaria"
+
+#: templates/einvoice_ready.html:26
+msgid "с неразпозната държава"
+msgstr "with an unrecognised country"
+
+#: templates/einvoice_ready.html:28
+#, python-format
+msgid ""
+"По последните %(n)d фактури; държавата е по адреса за фактуриране (Bill "
+"To), иначе по получателя."
+msgstr ""
+"Based on the latest %(n)d invoices; the country is taken from the billing"
+" address (Bill To), otherwise from the recipient."
+
+#: templates/einvoice_ready.html:30
+msgid ""
+"Вие също ще ПОЛУЧАВАТЕ структурирани фактури: от 01.07.2028 г. "
+"българските доставчици и превозвачи издават към фирми в България само "
+"такива (XML) — с „Преглед на получена е-фактура“ по-долу файлът се чете в"
+" обичаен вид."
+msgstr ""
+"You will also RECEIVE structured invoices: from 01.07.2028 Bulgarian "
+"suppliers and carriers issue only such invoices (XML) to companies in "
+"Bulgaria — with “View a received e-invoice” below the file is shown in a "
+"readable form."
+
+#: templates/einvoice_ready.html:31
+msgid ""
+"Фирмата ще има електронен адрес за получаване на фактури в национален "
+"регистър — регистрацията е при НАП / избрания доставчик, не в тази "
+"програма."
+msgstr ""
+"The company will have an electronic address for receiving invoices in a "
+"national register — registration is with the NRA / the chosen provider, "
+"not in this program."
+
+#: templates/einvoice_ready.html:32
+msgid ""
+"За вътреобщностните доставки (ЕС) европейските правила ViDA въвеждат "
+"структурирани фактури от 01.07.2030 г. — е-фактурата (XML) от тази "
+"програма вече е по същия стандарт EN 16931."
+msgstr ""
+"For intra-Community supplies (EU) the European ViDA rules introduce "
+"structured invoices from 01.07.2030 — the e-invoice (XML) from this "
+"program already follows the same EN 16931 standard."
+
+#: templates/einvoice_ready.html:37
+msgid "Срокове по закона"
+msgstr "Deadlines under the law"
+
+#: templates/einvoice_ready.html:45
+msgid ""
+"Начини за издаване по закона: собствен сертифициран софтуер, акредитиран "
+"доставчик или безплатният портал на НАП. Глобите за неиздадена "
+"структурирана фактура според публикациите започват от 750–1 500 евро — "
+"проверете в закона."
+msgstr ""
+"Ways to issue under the law: own certified software, an accredited "
+"provider or the free NRA portal. According to the publications, fines for"
+" not issuing a structured invoice start from EUR 750–1,500 — check the "
+"law."
+
+#: templates/einvoice_ready.html:49
+msgid "Данни на фирмата за структурирана фактура"
+msgstr "Company data for a structured invoice"
+
+#: templates/einvoice_ready.html:50
+#, python-format
+msgid "липсват %(n)d"
+msgstr "missing: %(n)d"
+
+#: templates/einvoice_ready.html:62 templates/finance_settings.html:8
+msgid "Към „Фирма изпращач“"
+msgstr "To \"Sender company\""
+
+#: templates/einvoice_ready.html:66
+msgid "Самопроверка на последните фактури"
+msgstr "Self-check of the latest invoices"
+
+#: templates/einvoice_ready.html:68
+msgid ""
+"За всяка фактура програмата създава структурираната версия (UBL 2.1 по EN"
+" 16931) и я проверява по основните правила на стандарта — задължителни "
+"полета и суми. Това не е официалният валидатор на НАП."
+msgstr ""
+"For each invoice the program builds the structured version (UBL 2.1 per "
+"EN 16931) and checks it against the core rules of the standard — "
+"mandatory fields and totals. This is not the official NRA validator."
+
+#: templates/einvoice_ready.html:70
+msgid "Още няма издадени фактури."
+msgstr "No invoices have been issued yet."
+
+#: templates/einvoice_ready.html:72
+#, python-format
+msgid "Всички %(n)d проверени фактури минават проверката."
+msgstr "All %(n)d checked invoices pass the check."
+
+#: templates/einvoice_ready.html:75 templates/einvoice_ready.html:82
+#: templates/einvoice_ready.html:99 templates/einvoice_ready.html:106
+msgid "Обхват"
+msgstr "Scope"
+
+#: templates/einvoice_ready.html:75 templates/einvoice_ready.html:83
+msgid "Проблем"
+msgstr "Problem"
+
+#: templates/einvoice_ready.html:93
+msgid "Клиенти за фактури — обхват и липсващи данни"
+msgstr "Invoice clients — scope and missing data"
+
+#: templates/einvoice_ready.html:95
+msgid "Адресната книга за фактури е празна."
+msgstr "The invoice address book is empty."
+
+#: templates/einvoice_ready.html:97
+#, python-format
+msgid ""
+"В България: %(bg)d · ЕС (ВОД): %(eu)d · извън ЕС: %(third)d · неясно: "
+"%(unknown)d"
+msgstr ""
+"In Bulgaria: %(bg)d · EU (ICS): %(eu)d · outside the EU: %(third)d · "
+"unclear: %(unknown)d"
+
+#: templates/einvoice_ready.html:99 templates/einvoice_ready.html:107
+msgid "Липсва"
+msgstr "Missing"
+
+#: templates/einvoice_ready.html:116
+msgid "Преглед на получена е-фактура (XML)"
+msgstr "View a received e-invoice (XML)"
+
+#: templates/einvoice_ready.html:117
+msgid ""
+"Структурираната фактура е XML файл (UBL 2.1 или CII) — тук се показва в "
+"четим вид: продавач, купувач, редове, ДДС и суми, с проверка по основните"
+" правила. Файлът не се записва и не се изпраща никъде."
+msgstr ""
+"A structured invoice is an XML file (UBL 2.1 or CII) — here it is shown "
+"in a readable form: seller, buyer, lines, VAT and totals, with a check "
+"against the core rules. The file is not saved and is not sent anywhere."
+
+#: templates/einvoice_ready.html:120
+msgid "XML файл"
+msgstr "XML file"
+
+#: templates/einvoice_ready.html:122
+msgid "Покажи фактурата"
+msgstr "Show the invoice"
+
+#: templates/einvoice_view.html:2
+msgid "Е-фактура"
+msgstr "E-invoice"
+
+#: templates/einvoice_view.html:14
+msgid "Рег. № / ЕИК"
+msgstr "Reg. No. / UIC"
+
+#: templates/einvoice_view.html:15
+msgid "Електронен адрес"
+msgstr "Electronic address"
+
+#: templates/einvoice_view.html:22 templates/load_plan.html:67
+msgid "Печат"
+msgstr "Print"
+
+#: templates/einvoice_view.html:27
+msgid "Проверката по основните правила на EN 16931 минава."
+msgstr "The check against the core rules of EN 16931 passes."
+
+#: templates/einvoice_view.html:27
+#, python-format
+msgid "Бележки: %(n)d."
+msgstr "Notes: %(n)d."
+
+#: templates/einvoice_view.html:28
+#, python-format
+msgid "Проверката намери %(n)d грешки по правилата на EN 16931."
+msgstr "The check found %(n)d errors against the EN 16931 rules."
+
+#: templates/einvoice_view.html:29
+msgid "Не е официалният валидатор на НАП."
+msgstr "Not the official NRA validator."
+
+#: templates/einvoice_view.html:41
+msgid "Структурирана електронна фактура"
+msgstr "Structured electronic invoice"
+
+#: templates/einvoice_view.html:41
+msgid "вид"
+msgstr "type"
+
+#: templates/einvoice_view.html:45
+msgid "Дата на издаване"
+msgstr "Issue date"
+
+#: templates/einvoice_view.html:48
+msgid "Поръчка / референция"
+msgstr "Order / reference"
+
+#: templates/einvoice_view.html:49
+msgid "Към фактура №"
+msgstr "To invoice No."
+
+#: templates/einvoice_view.html:58
+msgid "Доставка"
+msgstr "Delivery"
+
+#: templates/einvoice_view.html:68
+msgid "Стока / услуга"
+msgstr "Goods / service"
+
+#: templates/einvoice_view.html:68
+msgid "Мярка"
+msgstr "Unit"
+
+#: templates/einvoice_view.html:69
+msgid "Ед. цена"
+msgstr "Unit price"
+
+#: templates/einvoice_view.html:83
+msgid "Няма редове."
+msgstr "No lines."
+
+#: templates/einvoice_view.html:91
+msgid "ДДС по категории"
+msgstr "VAT by category"
+
+#: templates/einvoice_view.html:94
+msgid "основа"
+msgstr "taxable amount"
+
+#: templates/einvoice_view.html:96
+msgid "Няма разбивка на ДДС."
+msgstr "No VAT breakdown."
+
+#: templates/einvoice_view.html:99
+msgid "Плащане"
+msgstr "Payment"
+
+#: templates/einvoice_view.html:106
+msgid "Сбор на редовете"
+msgstr "Sum of lines"
+
+#: templates/einvoice_view.html:107
+msgid "Отстъпки"
+msgstr "Allowances"
+
+#: templates/einvoice_view.html:108
+msgid "Надбавки"
+msgstr "Charges"
+
+#: templates/einvoice_view.html:111
+msgid "Сума с ДДС"
+msgstr "Total with VAT"
+
+#: templates/einvoice_view.html:112
+msgid "Платено авансово"
+msgstr "Prepaid"
+
+#: templates/einvoice_view.html:113
+msgid "За плащане"
+msgstr "Amount due"
+
 #: templates/email_compose.html:6 templates/email_compose.html:8
 msgid "Изпращане по имейл"
 msgstr "Send by email"
@@ -7982,10 +8743,6 @@ msgstr ""
 "Invoice export to Microinvest, e-invoice (UBL) and sending documents by "
 "email. Seller data (name, VAT No., address, IBAN/BIC) comes from \"Sender"
 " company\"."
-
-#: templates/finance_settings.html:8
-msgid "Към „Фирма изпращач“"
-msgstr "To \"Sender company\""
 
 #: templates/finance_settings.html:14
 msgid "Microinvest Delta Pro — файл за импорт"
@@ -8425,10 +9182,6 @@ msgstr ""
 #: templates/load_plan.html:66
 msgid "Подреди"
 msgstr "Arrange"
-
-#: templates/load_plan.html:67
-msgid "Печат"
-msgstr "Print"
 
 #: templates/load_plan.html:75
 msgid "Резултат"
@@ -10072,10 +10825,6 @@ msgstr ""
 #: templates/settings.html:7
 msgid "Данни на фирмата (БГ)"
 msgstr "Company data (BG)"
-
-#: templates/settings.html:16
-msgid "Име на фирмата"
-msgstr "Company name"
 
 #: templates/settings.html:37
 msgid "Английска версия (по избор)"
