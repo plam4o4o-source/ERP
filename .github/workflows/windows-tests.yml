@@ -7,7 +7,8 @@
 # които минат, оставят пълен лог, а увисналата група стеснява търсенето.
 #
 # Вход „files“: празно → всички тестове в 6 групи; иначе списък с файлове,
-# разделени с интервал → всеки файл в отделна задача.
+# разделени с интервал → всеки файл в отделна задача (или групи, разделени
+# с „;“, напр. „tests/x.py -k abc; tests/x.py -k def“).
 # Пуска се само ръчно (workflow_dispatch) и не публикува нищо.
 name: Windows tests (diagnostic)
 
@@ -38,7 +39,9 @@ jobs:
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import glob, json, os
-          files = os.environ.get("FILES", "").split()
+          raw = os.environ.get("FILES", "").strip()
+          # „;“ разделя групи (напр. „файл -k израз; файл -k друг“), иначе интервал.
+          files = [x.strip() for x in raw.split(";") if x.strip()] if ";" in raw else raw.split()
           if files:
               groups = files
           else:
