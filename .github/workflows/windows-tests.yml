@@ -19,6 +19,10 @@ on:
         description: "Тестови файлове (през интервал); празно = всички в 6 групи"
         required: false
         default: ""
+      pycode:
+        description: "Python код, пуснат на Windows вместо тестовете (за проверка на конкретно поведение)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -36,13 +40,16 @@ jobs:
         id: plan
         env:
           FILES: ${{ github.event.inputs.files }}
+          PYCODE: ${{ github.event.inputs.pycode }}
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import glob, json, os
           raw = os.environ.get("FILES", "").strip()
           # „;“ разделя групи (напр. „файл -k израз; файл -k друг“), иначе интервал.
           files = [x.strip() for x in raw.split(";") if x.strip()] if ";" in raw else raw.split()
-          if files:
+          if os.environ.get("PYCODE", "").strip():
+              groups = ["pycode"]
+          elif files:
               groups = files
           else:
               f = sorted(glob.glob("tests/test_*.py"))
@@ -72,7 +79,16 @@ jobs:
           pip install -r requirements.txt -c constraints-release.txt
           pip install "pytest>=8.0" pytest-timeout -c constraints-release.txt
 
+      - name: Run Python snippet
+        if: github.event.inputs.pycode != ''
+        shell: bash
+        timeout-minutes: 5
+        env:
+          PYCODE: ${{ github.event.inputs.pycode }}
+        run: python -c "$PYCODE"
+
       - name: Run tests
+        if: github.event.inputs.pycode == ''
         shell: bash
         timeout-minutes: 20
         env:

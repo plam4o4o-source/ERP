@@ -125,13 +125,26 @@ def test_zero_rated_category_needs_a_reason_and_zero_percent(admin_client, db_mo
 @pytest.mark.parametrize("data,code", [
     (b"", "empty"), (b"   ", "empty"), (b"<a><b></a>", "xml"), (b"<Order/>", "unknown_root"),
     (b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><Invoice/>', "dtd"),
-    (b"<Invoice>" + b"x" * (5 * 1024 * 1024) + b"</Invoice>", "too_big"),
-])
+], ids=["empty", "blank", "broken", "unknown_root", "dtd"])
 def test_reader_rejects_unsafe_or_foreign_files(data, code):
     import einvoice_read
     with pytest.raises(einvoice_read.EInvoiceReadError) as exc:
         einvoice_read.parse(data)
     assert exc.value.code == code
+
+
+def test_reader_rejects_a_file_over_the_size_limit(monkeypatch):
+    """Заявка (10.12.2026): границата се проверява с намален таван, не с
+    5-мегабайтов параметър — тестът с такъв параметър увисваше машината на
+    Windows в GitHub Actions (изданията 3.91.0 и 3.92.0 не се изграждаха)."""
+    import einvoice_read
+    monkeypatch.setattr(einvoice_read, "MAX_BYTES", 1000)
+    with pytest.raises(einvoice_read.EInvoiceReadError) as exc:
+        einvoice_read.parse(b"<Invoice>" + b"x" * 1000 + b"</Invoice>")
+    assert exc.value.code == "too_big"
+    with pytest.raises(einvoice_read.EInvoiceReadError) as exc:
+        einvoice_read.parse(b"<Order>" + b"x" * 900 + b"</Order>")
+    assert exc.value.code == "unknown_root", "под тавана файлът стига до разбора"
 
 
 def test_ubl_credit_note_is_read():
