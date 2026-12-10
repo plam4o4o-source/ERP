@@ -1,0 +1,45 @@
+# Диагностика (10.12.2026): тестовете на Windows, разделени на 6 групи.
+#
+# Изданията 3.91.0 и 3.92.0 увиснаха в стъпката с тестовете на Windows
+# (release.yml) — машината губеше връзка с GitHub и не оставяше лог, така че
+# не се вижда кой тест е виновен. Тук същите тестове (Python 3.12, същите
+# заключени версии) текат в 6 отделни задачи с подробен изход (-v): групите,
+# които минат, оставят пълен лог, а увисналата група стеснява търсенето.
+# Пуска се само ръчно (workflow_dispatch) и не публикува нищо.
+name: Windows tests (diagnostic)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shard:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt -c constraints-release.txt
+          pip install "pytest>=8.0" pytest-timeout -c constraints-release.txt
+
+      - name: Run test group ${{ matrix.shard }} of 6
+        shell: bash
+        timeout-minutes: 20
+        run: |
+          files=$(python -c "import glob; f = sorted(glob.glob('tests/test_*.py')); print(' '.join(x for i, x in enumerate(f) if i % 6 == ${{ matrix.shard }}))")
+          echo "Files: $files"
+          python -m pytest -v -m "not e2e" -p no:cacheprovider --timeout=300 --timeout-method=thread --durations=15 $files
