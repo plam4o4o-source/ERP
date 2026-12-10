@@ -32,6 +32,9 @@ from datetime import date, timedelta
 
 from flask import render_template, request
 from flask_babel import gettext as _
+# Преводи на низове, които идват от променлива (заглавия на документи от
+# db.DOC_TYPES) — под друго име, за да не ги взима `pybabel extract` за литерали.
+from flask_babel import gettext as _dyn
 
 import db
 from appcore import _parse_decimal, get_db, login_required, read_snapshot
@@ -303,4 +306,4 @@ def orders_view():
         capped=capped, scanned=scanned, scan_limit=SCAN_LIMIT, stages=STAGES,
         stage_labels={k: _(v) for k, v in STAGE_LABELS.items()},
         periods=[(k, _(PERIOD_LABELS[k])) for k in PERIODS],
-        doc_titles={k: _(v["title"]) for k, v in db.DOC_TYPES.items()})
+        doc_titles={k: _dyn(v["title"]) for k, v in db.DOC_TYPES.items()})
