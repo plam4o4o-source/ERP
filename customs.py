@@ -814,7 +814,7 @@ INTRASTAT_COLUMNS = (
 #: Датата на документа по тип (иначе — датата на издаване).
 _DATE_KEYS = {"packing": ("doc_date",), "cmr": ("date_loading", "established_date"),
               "invoice_br": ("doc_date",), "invoice_no": ("doc_date",),
-              "invoice_dubai": ("doc_date",)}
+              "invoice_dubai": ("doc_date",), "invoice_bg": ("doc_date",)}
 
 
 def parse_month(text):
@@ -973,8 +973,9 @@ def intrastat_lines(con, month, sources=INTRASTAT_DEFAULT_SOURCES, aggregate=Tru
             value, origin = None, default_origin
             if inv_no:
                 inv = con.execute(
-                    "SELECT data FROM documents WHERE doc_type IN (?, ?, ?) AND UPPER(number) = ?"
-                    " ORDER BY id DESC LIMIT 1", tuple(db.INVOICE_DOC_TYPES) + (inv_no,)).fetchone()
+                    "SELECT data FROM documents WHERE doc_type IN (%s) AND UPPER(number) = ?"  # nosec B608 -- само „?“ по брой
+                    " ORDER BY id DESC LIMIT 1" % ",".join("?" for _t in db.INVOICE_DOC_TYPES),
+                    tuple(db.INVOICE_DOC_TYPES) + (inv_no,)).fetchone()
                 if inv is not None:
                     inv_data = safe_json_data(inv["data"])
                     value = _dec(invoice_totals(inv_data.get("items") or []).get("price") or None)

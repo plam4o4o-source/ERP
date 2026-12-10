@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Фактура № {{ doc.number }} — {{ APP_NAME }}{% endblock %}
+{% block main_class %}container-print{% endblock %}
+{% block content %}
+{% import "_macros.html" as m %}
+{% import "_invoice_print_macros.html" as inv with context %}
+{# Заявка (10.12.2026): фактура с ДДС към получател в България. Реквизитите по
+   чл. 114 ЗДДС: наименование, 10-цифрен номер, дата на издаване, доставчик и
+   получател (име, адрес, ЕИК, ДДС №), вид и количество, дата на данъчното
+   събитие, ед. цена без ДДС, данъчна основа по ставки, ставка, размер на ДДС,
+   основание при неначисляване. При обратно начисляване ставка и ДДС не се
+   посочват (чл. 114, ал. 4 ЗДДС). Бланката е винаги на български. #}
+{% if not bundle %}
+{{ m.doc_toolbar(doc, preview, _('Фактура с ДДС № %(number)s · издадена от %(author)s на %(date)s', number=doc.number, author=doc.author or '—', date=format_date(doc.created_at)), back_url=(url_for('edit_document', doc_id=edit_doc_id, restore=token) if (preview and edit_doc_id) else (url_for('invoice_bg_new', restore=token) if preview else url_for('invoice_bg_new')))) }}
+{% endif %}
+{% set sm = invoice_bg_summary(d) %}
+<div class="print-page" lang="bg">
+  {{ m.draft_watermark(preview) }}
+  <div class="inv invbg">
+    <div class="invbg-head">
+      <div>
+        {% if has_logo %}<img class="doc-logo" src="{{ url_for('company_logo_image') }}" alt="">{% endif %}
+        <h2>ФАКТУРА</h2>
+        <div class="invbg-no">№ {{ doc.number }}</div>
+      </div>
+      <div class="invbg-dates">
+        <div>Дата на издаване: <b>{{ format_date(d.doc_date) or '—' }}</b></div>
+        <div>Дата на данъчното събитие: <b>{{ format_date(d.tax_date or d.doc_date) or '—' }}</b></div>
+        {% if d.place %}<div>Място на сделката: <b>{{ d.place }}</b></div>{% endif %}
+      </div>
+    </div>
+
+    <div class="invbg-parties">
+      <div class="party">
+        <div class="cap">ДОСТАВЧИК</div>
+        <div class="name">{{ d.sender_name }}</div>
+        <div>Адрес: {{ d.sender_address or '—' }}</div>
+        <div>ЕИК: <b>{{ d.sender_eik or '—' }}</b></div>
+        <div>ДДС №: <b>{{ d.sender_vat or '—' }}</b></div>
+        {% if d.sender_mol %}<div>МОЛ: {{ d.sender_mol }}</div>{% endif %}
+      </div>
+      <div class="party">
+        <div class="cap">ПОЛУЧАТЕЛ</div>
+        <div class="name">{{ d.consignee_name }}</div>
+        <div>Адрес: {{ [d.consignee_address, d.consignee_city]|select|join(', ') or '—' }}</div>
+        <div>ЕИК: <b>{{ d.consignee_eik or '—' }}</b></div>
+        {% if d.consignee_vat %}<div>ДДС №: <b>{{ d.consignee_vat }}</b></div>{% endif %}
+        {% if d.consignee_contact %}<div>МОЛ: {{ d.consignee_contact }}</div>{% endif %}
+      </div>
+    </div>
+
+    <table class="goods invbg-goods">
+      <thead>
+      <tr>
+        <th class="rn" style="width:24px">№</th>
+        <th>Наименование на стоката/услугата</th>
+        <th style="width:52px">Мярка</th>
+        <th class="n" style="width:66px">Количество</th>
+        <th class="n" style="width:86px">Ед. цена без ДДС</th>
+        <th class="n" style="width:62px">ДДС</th>
+        <th class="n" style="width:92px">Стойност без ДДС</th>
+      </tr>
+      </thead>
+      {{ m.print_table_ident('Фактура № ' ~ doc.number, 7) }}
+      <tbody>
+      {% for it in (d.get('items') or []) %}
+      <tr>
+        <td class="c rn">{{ loop.index }}</td>
+        <td>{{ it.description }}</td>
+        <td class="c">{{ it.unit }}</td>
+        <td class="n">{{ fmt_num(it.qty) }}</td>
+        <td class="r">{{ inv.unit_price(it.unit_price) }}</td>
+        {% set k = it.vat if it.vat in ('20', '9', '0', 'exempt', 'reverse') else '20' %}
+        <td class="r">{{ {'20': '20 %', '9': '9 %', '0': '0 %', 'exempt': 'освоб.', 'reverse': '—'}[k] }}</td>
+        <td class="r">{{ invoice_row_total(it) }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="invbg-bottom">
+      <div class="invbg-left">
+        {% if sm.needs_basis %}
+        <div class="invbg-basis"><b>Основание за неначисляване на ДДС:</b> {{ d.vat_basis or '—' }}</div>
+        {% endif %}
+        <div class="invbg-pay">
+          <div>Начин на плащане: <b>{{ d.payment_method or '—' }}</b></div>
+          {% if d.payment_due %}<div>Срок за плащане: <b>{{ format_date(d.payment_due) }}</b></div>{% endif %}
+          {% if d.sender_iban %}<div>IBAN: <b>{{ d.sender_iban }}</b>{% if d.sender_bic %} · BIC: <b>{{ d.sender_bic }}</b>{% endif %}</div>{% endif %}
+          {% if d.sender_bank %}<div>Банка: {{ d.sender_bank }}</div>{% endif %}
+        </div>
+        {% if d.notes %}<div class="invbg-notes"><b>Забележки:</b> {{ d.notes }}</div>{% endif %}
+      </div>
+      <table class="invbg-totals">
+        {% for g in sm.groups %}
+        {% if g.category == 'S' %}
+        <tr><td>Данъчна основа {{ g.rate }} %</td><td class="r">{{ g.base_text }}</td></tr>
+        <tr><td>ДДС {{ g.rate }} %</td><td class="r">{{ g.vat_text }}</td></tr>
+        {% elif g.category == 'AE' %}
+        <tr><td>Данъчна основа — обратно начисляване</td><td class="r">{{ g.base_text }}</td></tr>
+        {% elif g.category == 'E' %}
+        <tr><td>Данъчна основа — освободена доставка</td><td class="r">{{ g.base_text }}</td></tr>
+        {% else %}
+        <tr><td>Данъчна основа 0 %</td><td class="r">{{ g.base_text }}</td></tr>
+        {% endif %}
+        {% endfor %}
+        <tr class="sum"><td>Общо данъчна основа</td><td class="r">{{ sm.net_text }}</td></tr>
+        <tr class="sum"><td>Общо ДДС</td><td class="r">{{ sm.vat_text }}</td></tr>
+        <tr class="pay"><td>Сума за плащане</td><td class="r">{{ sm.total_text }} EUR</td></tr>
+      </table>
+    </div>
+
+    <div class="invbg-sign">
+      <div>Получил: ............................</div>
+      <div>Съставил: {{ d.compiled_by or '............................' }}</div>
+      <div class="inv-tail-ident">Фактура № {{ doc.number }}</div>
+    </div>
+  </div>
+</div>
+{% if not bundle %}
+{{ m.doc_attachments(doc, doc_attachments|default([]), preview) }}
+{% endif %}
+{% endblock %}

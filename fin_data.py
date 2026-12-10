@@ -15,6 +15,7 @@ import re
 import unicodedata
 
 import db
+import invoice_bg
 from appcore import _parse_decimal_exact, invoice_row_total, safe_json_data
 
 CURRENCY = "EUR"
@@ -26,7 +27,8 @@ EU_COUNTRIES = frozenset((
 _VAT_PREFIX_TO_COUNTRY = {"EL": "GR"}
 
 #: Подразбираща се държава на получателя по вида фактура (бланките са за тези държави).
-DOC_TYPE_COUNTRY = {"invoice_br": "BR", "invoice_no": "NO", "invoice_dubai": "AE"}
+DOC_TYPE_COUNTRY = {"invoice_br": "BR", "invoice_no": "NO", "invoice_dubai": "AE",
+                    "invoice_bg": "BG"}
 
 #: Имена на държави (EN/BG/местно, без ударения, малки букви) → ISO 3166-1 alpha-2.
 _COUNTRY_NAMES = {
@@ -366,6 +368,8 @@ def parties(con, row, data, cache=None):
     (свободен текст) → префиксът на ДДС номера → подразбиращата се по вида
     фактура (Бразилия/Норвегия/Дубай)."""
     doc_type = row["doc_type"]
+    if doc_type == invoice_bg.DOC_TYPE:
+        return _parties_bg(con, data, cache)
     cons_name = _first(data.get("consignee_name"))
     cons_addr = str(data.get("consignee_address") or "")
     buyer_name = _first(data.get("billto_name"), cons_name)
@@ -386,6 +390,32 @@ def parties(con, row, data, cache=None):
     buyer.update(split_address(buyer_addr, buyer_country))
     consignee = {"name": cons_name, "address": cons_addr, "country": cons_country}
     consignee.update(split_address(cons_addr, cons_country))
+    return buyer, consignee
+
+
+def _parties_bg(con, data, cache=None):
+    """Заявка (10.12.2026): фактура с ДДС (България) — купувачът е самият
+    получател; ЕИК и ДДС № са отделни полета на фактурата (общата адресна
+    книга е резерва). Държавата е България, освен ако ДДС № сочи друга."""
+    name = _first(data.get("consignee_name"))
+    street = _first(data.get("consignee_address"))
+    city_line = _first(data.get("consignee_city"))
+    book = _book_lookup(con, [name], cache)
+    vat = normalize_vat(_first(data.get("consignee_vat"), book["vat"]))
+    if vat and vat.isdigit():
+        vat = "BG" + vat
+    country = vat_country(vat) or "BG"
+    postcode = ""
+    m = _POSTCODE_RE.search(city_line)
+    if m:
+        postcode = m.group(0)
+        city_line = (city_line[:m.start()] + city_line[m.end():]).strip(" ,-")
+    buyer = {"name": name, "address": "\n".join(p for p in (street, data.get("consignee_city")) if p),
+             "country": country, "vat": vat,
+             "eik": _first(data.get("consignee_eik"), book["eik"]),
+             "email": _first(data.get("consignee_email"), book["email"]),
+             "street": street, "additional": "", "city": city_line, "postcode": postcode}
+    consignee = dict(buyer)
     return buyer, consignee
 
 
@@ -479,6 +509,10 @@ def invoice_lines(data):
             "unit_code": unit_code(it.get("unit")),
             "price": price, "price_text": _plain(price),
             "total": decimal.Decimal(total), "total_text": total,
+            # Заявка (10.12.2026): ставката на реда (само фактурата с ДДС я има).
+            "vat_key": invoice_bg.vat_key(it),
+            "vat_cat": invoice_bg.vat_category(invoice_bg.vat_key(it)),
+            "vat_rate": invoice_bg.vat_rate(invoice_bg.vat_key(it)),
         })
     return lines, skipped
 
@@ -510,6 +544,8 @@ def invoice_record(con, row, settings=None, data=None, cache=None):
     """Един речник с всичко нужно за износа/е-фактурата на ЕДНА фактура."""
     data = safe_json_data(row["data"]) if data is None else data
     settings = db.get_settings(con) if settings is None else settings
+    if row["doc_type"] == invoice_bg.DOC_TYPE:
+        return _invoice_record_bg(con, row, settings, data, cache)
     buyer, consignee = parties(con, row, data, cache)
     category, problem = vat_category(buyer, consignee)
     lines, skipped = invoice_lines(data)
@@ -531,5 +567,50 @@ def invoice_record(con, row, settings=None, data=None, cache=None):
         "lc_number": _first(data.get("lc_number")),
         "orders": order_numbers(data), "lines": lines, "skipped_lines": skipped,
         "description": _first(data.get("description")),
+        "author": row["author"] if "author" in row.keys() else "",
+    }
+
+
+def _invoice_record_bg(con, row, settings, data, cache=None):
+    """Заявка (10.12.2026): записът на фактура с ДДС (България) — същите
+    ключове като invoice_record, плюс ДДС по ставки (vat_groups), датата на
+    данъчното събитие, падежа и начина на плащане."""
+    buyer, consignee = parties(con, row, data, cache)
+    lines, skipped = invoice_lines(data)
+    s = invoice_bg.summary_for(data)
+    cats = []
+    for g in s["groups"]:
+        if g["category"] not in cats:
+            cats.append(g["category"])
+    seller = seller_info(settings, data)
+    # Продавачът — от самата фактура (български данни), резерва Настройки.
+    for key, field in (("legal_name", "sender_name"), ("name", "sender_name"),
+                       ("street", "sender_address"), ("eik", "sender_eik")):
+        if _first(data.get(field)):
+            seller[key] = _first(data.get(field))
+    vat = normalize_vat(_first(data.get("sender_vat"), seller["vat"]))
+    seller["vat"] = ("BG" + vat) if vat.isdigit() else vat
+    seller["iban"] = normalize_vat(_first(data.get("sender_iban"), seller["iban"]))
+    seller["bic"] = normalize_vat(_first(data.get("sender_bic"), seller["bic"]))
+    basis = _first(data.get("vat_basis"))
+    title = db.DOC_TYPES[invoice_bg.DOC_TYPE]["title"]
+    date = doc_date(row, data)
+    return {
+        "id": row["id"], "doc_type": row["doc_type"], "type_title": title,
+        "number": row["number"], "date": date,
+        "tax_date": _first(data.get("tax_date"))[:10] or date,
+        "payment_due": _first(data.get("payment_due"))[:10],
+        "payment_method": _first(data.get("payment_method")),
+        "seller": seller, "buyer": buyer, "consignee": consignee,
+        "currency": CURRENCY, "net": s["net"], "vat": s["vat"], "total": s["total"],
+        "vat_groups": s["groups"],
+        "vat_category": ",".join(cats), "vat_problem": "",
+        "vat_rate_text": ",".join(str(g["rate"]) for g in s["groups"]),
+        "vat_reason": basis if s["needs_basis"] else "",
+        "vat_basis": basis if s["needs_basis"] else "",
+        "terms_payment": _first(data.get("payment_method")),
+        "terms_delivery": "", "transport_way": "", "country_origin": "", "lc_number": "",
+        "orders": [], "lines": lines, "skipped_lines": skipped,
+        "description": _first(data.get("notes")),
         "author": row["author"] if "author" in row.keys() else "",
     }

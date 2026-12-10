@@ -102,7 +102,7 @@
      не даваше никакъв признак, че нещо се случва. #}
   <a class="btn btn-secondary" data-pdf-export href="{{ url_for('export_document_pdf', doc_id=doc.id) }}">{{ icon('download', 16) }} {{ _('Изтегли PDF') }}</a>
   {# Заявка (06.11.2026, FIN): е-фактура (UBL) и имейл — finance_export.py. #}
-  {% if doc.doc_type in ('invoice_br', 'invoice_no', 'invoice_dubai') %}<a class="btn btn-secondary" data-fin-einvoice href="{{ url_for('document_einvoice_xml', doc_id=doc.id) }}" title="UBL 2.1 / Peppol BIS 3.0 (EN 16931)">{{ icon('file-text', 16) }} {{ _('Е-фактура (XML)') }}</a>
+  {% if doc.doc_type in ('invoice_br', 'invoice_no', 'invoice_dubai', 'invoice_bg') %}<a class="btn btn-secondary" data-fin-einvoice href="{{ url_for('document_einvoice_xml', doc_id=doc.id) }}" title="UBL 2.1 / Peppol BIS 3.0 (EN 16931)">{{ icon('file-text', 16) }} {{ _('Е-фактура (XML)') }}</a>
   {# Заявка (10.12.2026): самопроверка по правилата на EN 16931 (einvoice_ready.py). #}
   <a class="btn btn-secondary" data-ei-check href="{{ url_for('einvoice_check_document', doc_id=doc.id) }}">{{ icon('check', 16) }} {{ _('Провери е-фактурата') }}</a>{% endif %}
   {# Заявка (09.11.2026): подредба на палетите на пратката в камиона (load_plan.py). #}
@@ -111,7 +111,7 @@
   {# Одит (15.10.2026, PALLET-8): списъкът премигва реда на този документ
      (?hl=<id>, initRowHighlight); фактурите — към своя списък /invoices.
      data-doc-list-link — паметта „последно издаден/записан“ (app.js). #}
-  {% if doc.doc_type in ('invoice_br', 'invoice_no', 'invoice_dubai') %}
+  {% if doc.doc_type in ('invoice_br', 'invoice_no', 'invoice_dubai', 'invoice_bg') %}
   <a class="btn btn-secondary" data-doc-list-link data-doc-id="{{ doc.id }}" href="{{ url_for('invoices_list', hl=doc.id) }}">{{ icon('arrow-left', 16) }} {{ _('Към фактурите') }}</a>
   {% else %}
   <a class="btn btn-secondary" data-doc-list-link data-doc-id="{{ doc.id }}" href="{{ url_for('documents', hl=doc.id) }}">{{ icon('arrow-left', 16) }} {{ _('Към документите') }}</a>

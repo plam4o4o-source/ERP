@@ -40,6 +40,7 @@ DOC_TITLES = {
     "invoice_br": ("Фактура", "Invoice"),
     "invoice_no": ("Фактура", "Commercial invoice"),
     "invoice_dubai": ("Фактура", "Commercial invoice"),
+    "invoice_bg": ("Фактура", "Invoice"),
 }
 BUNDLE_TITLES = ("Документи на пратката", "Shipment documents")
 

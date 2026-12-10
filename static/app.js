@@ -1027,6 +1027,13 @@ function initItemsTable(table, columns, initialItems, hiddenFieldName) {
   if (table.dataset.rowDefaults) {
     try { rowDefaults = JSON.parse(table.dataset.rowDefaults) || {}; } catch (e) { rowDefaults = {}; }
   }
+  // Заявка (10.12.2026): колони с избор от списък (ставката на ДДС във
+  // фактурата с ДДС) — data-select-columns='{"vat": [["20", "20 %"], …]}'.
+  // Без атрибута всички клетки си остават текстови полета, както досега.
+  var selectColumns = {};
+  if (table.dataset.selectColumns) {
+    try { selectColumns = JSON.parse(table.dataset.selectColumns) || {}; } catch (e) { selectColumns = {}; }
+  }
 
   // Редовете от първоначалното зареждане (редакция на документ) се
   // появяват без анимация — плавното появяване (.row-new в style.css) е
@@ -1052,8 +1059,18 @@ function initItemsTable(table, columns, initialItems, hiddenFieldName) {
     tr.appendChild(idxTd);
     columns.forEach(function (col, i) {
       var td = document.createElement("td");
-      var input = document.createElement("input");
-      input.type = "text";
+      var options = selectColumns[col];
+      var input = document.createElement(options ? "select" : "input");
+      if (options) {
+        options.forEach(function (opt) {
+          var o = document.createElement("option");
+          o.value = opt[0];
+          o.textContent = opt[1];
+          input.appendChild(o);
+        });
+      } else {
+        input.type = "text";
+      }
       input.dataset.field = col;
       // +1 — thead има водеща <th>№</th> преди колоните с данни.
       var headerCell = headerCells[i + 1];
@@ -1066,6 +1083,8 @@ function initItemsTable(table, columns, initialItems, hiddenFieldName) {
       // falsy — 0 е валидна стойност, не липсваща.
       input.value = (item[col] !== undefined && item[col] !== null && item[col] !== "")
         ? item[col] : (isNewRow ? (rowDefaults[col] || "") : "");
+      // Избор от списък не може да е празен/непознат — подразбиращата се стойност.
+      if (options && input.selectedIndex < 0) input.value = rowDefaults[col] || options[0][0];
       // Одит (09.09.2026, подобрение №1): Tab от последната клетка на
       // ПОСЛЕДНИЯ ред добавя нов ред и премества фокуса в първата му
       // клетка — Excel-подобно поведение. Преди това единственият начин
@@ -1129,7 +1148,7 @@ function initItemsTable(table, columns, initialItems, hiddenFieldName) {
     Array.prototype.forEach.call(tbody.querySelectorAll("tr"), function (tr) {
       var item = {};
       var empty = true;
-      Array.prototype.forEach.call(tr.querySelectorAll("input[data-field]"), function (inp) {
+      Array.prototype.forEach.call(tr.querySelectorAll("input[data-field], select[data-field]"), function (inp) {
         var field = inp.dataset.field;
         var value = inp.value.trim();
         item[field] = value;
@@ -2784,7 +2803,7 @@ function removeBlankItemRows(table) {
   var defaults = {};
   try { defaults = JSON.parse(table.dataset.rowDefaults || "{}") || {}; } catch (e) { defaults = {}; }
   Array.prototype.forEach.call(table.querySelectorAll("tbody tr"), function (tr) {
-    var blank = Array.prototype.every.call(tr.querySelectorAll("input[data-field]"), function (inp) {
+    var blank = Array.prototype.every.call(tr.querySelectorAll("input[data-field], select[data-field]"), function (inp) {
       var v = inp.value.trim();
       return !v || v === (defaults[inp.dataset.field] || "");
     });

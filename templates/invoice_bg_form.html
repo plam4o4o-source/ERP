@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% import "_invoice_macros.html" as inv with context %}
+{# Заявка (10.12.2026): фактура с ДДС към получател в България — реквизитите
+   по чл. 114 ЗДДС (виж invoice_bg.py). Получателят е от ОБЩАТА адресна книга
+   (там са ЕИК, ДДС №, МОЛ), не от адресната книга за фактури за износ. #}
+{% block title %}{{ _('Фактура с ДДС (България)') }} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<h1>{% if edit_doc %}{{ _('Редакция на фактура с ДДС №') }} {{ edit_doc.number }}{% else %}{{ _('Издаване на фактура с ДДС (България)') }}{% endif %}</h1>
+<p class="page-lead">{{ _('Фактура на български към получател, установен в България — с ДДС по ставки и реквизитите по чл. 114 ЗДДС. Валута: евро.') }}</p>
+
+<form method="post" id="main-doc-form" data-busy {% if edit_doc %}action="{{ url_for('edit_document', doc_id=edit_doc.id) }}"{% endif %}
+      data-clients='{{ clients_json|safe }}'
+      data-clients-total='{{ clients_total|default(clients|length) }}'
+      data-clients-url='{{ url_for("clients_lookup") }}'{% if edit_data %} data-edit='{{ edit_data|tojson }}'{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="items_json" value="">
+
+<div class="card">
+  <fieldset>
+    <legend>{{ _('Фактура') }}</legend>
+    <div class="grid3">
+      <div><label for="f-invoice_number">{{ _('Номер (10 цифри)') }}</label>
+        <input id="f-invoice_number" type="text" name="invoice_number" required inputmode="numeric"
+               pattern="\d{10}" maxlength="10" autocomplete="off"
+               title="{{ _('10 цифри, напр. 0000000001') }}"
+               value="{{ edit_doc.number if edit_doc else (suggested_invoice_number|default('')) }}"
+               placeholder="0000000001"></div>
+      <div><label for="f-doc_date">{{ _('Дата на издаване') }}</label>
+        <input id="f-doc_date" type="date" name="doc_date" value="{{ today }}" required></div>
+      <div><label for="f-tax_date">{{ _('Дата на данъчното събитие') }}</label>
+        <input id="f-tax_date" type="date" name="tax_date" value="{{ today }}"></div>
+    </div>
+    <p class="field-hint">{{ _('Номерацията е обща за всички фактури и не започва отначало всяка година; предложен е следващият свободен номер.') }}</p>
+    <div class="grid2">
+      <div><label for="f-place">{{ _('Място на сделката') }}</label>
+        <input id="f-place" type="text" name="place" value="{{ s.get('sender_city','') }}"></div>
+      <div><label for="f-currency">{{ _('Валута') }}</label>
+        <input id="f-currency" type="text" value="EUR" readonly></div>
+    </div>
+  </fieldset>
+</div>
+
+<div class="card">
+  <fieldset>
+    <legend>{{ _('Доставчик') }}</legend>
+    <div class="grid2">
+      <div><label for="f-sender_name">{{ _('Име на фирмата') }}</label>
+        <input id="f-sender_name" type="text" name="sender_name" value="{{ s.get('sender_name','') }}" required></div>
+      <div><label for="f-sender_address">{{ _('Адрес') }}</label>
+        <input id="f-sender_address" type="text" name="sender_address" required
+               value="{{ ([s.get('sender_address',''), ((s.get('sender_postcode','') ~ ' ' ~ s.get('sender_city','')).strip())]|select|join(', ')) }}"></div>
+    </div>
+    <div class="grid3">
+      <div><label for="f-sender_eik">{{ _('ЕИК') }}</label>
+        <input id="f-sender_eik" type="text" name="sender_eik" value="{{ s.get('sender_eik','') }}" required></div>
+      <div><label for="f-sender_vat">{{ _('ДДС №') }}</label>
+        <input id="f-sender_vat" type="text" name="sender_vat" value="{{ s.get('sender_vat','') }}" required></div>
+      <div><label for="f-sender_mol">{{ _('МОЛ') }}</label>
+        <input id="f-sender_mol" type="text" name="sender_mol" value="{{ s.get('sender_person','') }}"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{ _('Получател') }}</legend>
+    <label for="f-consignee-select">{{ _('Избор от адресната книга') }}</label>
+    <select id="f-consignee-select" class="client-select" data-target="consignee">
+      <option value="">{{ _('— изберете клиент —') }}</option>
+      {{ m.client_select_options(clients) }}
+    </select>
+    <div class="grid2">
+      <div><label for="f-consignee_name">{{ _('Име на фирмата') }}</label>
+        <input id="f-consignee_name" type="text" name="consignee_name" required></div>
+      <div><label for="f-consignee_address">{{ _('Адрес') }}</label>
+        <input id="f-consignee_address" type="text" name="consignee_address" required></div>
+    </div>
+    <div class="grid3">
+      <div><label for="f-consignee_city">{{ _('Пощенски код и град') }}</label>
+        <input id="f-consignee_city" type="text" name="consignee_city"></div>
+      <div><label for="f-consignee_eik">{{ _('ЕИК') }}</label>
+        <input id="f-consignee_eik" type="text" name="consignee_eik"></div>
+      <div><label for="f-consignee_vat">{{ _('ДДС № (ако е регистриран)') }}</label>
+        <input id="f-consignee_vat" type="text" name="consignee_vat"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="f-consignee_contact">{{ _('МОЛ') }}</label>
+        <input id="f-consignee_contact" type="text" name="consignee_contact"></div>
+      <div><label for="f-consignee_email">{{ _('Имейл за фактури') }}</label>
+        <input id="f-consignee_email" type="email" name="consignee_email"></div>
+    </div>
+  </fieldset>
+</div>
+
+<div class="card">
+  <fieldset>
+    <legend>{{ _('Стоки и услуги') }}</legend>
+    {% set vat_opts = invoice_bg_vat_options() %}
+    <table class="items invoice-items invbg-items" id="invoice-bg-items"
+           data-columns="description,unit,qty,unit_price,vat"
+           data-items='{{ items|tojson }}'
+           data-row-defaults='{{ {"unit": _("бр."), "vat": "20"}|tojson }}'
+           data-select-columns='{{ {"vat": vat_opts}|tojson }}'>
+      <thead>
+        <tr>
+          <th style="width:34px">№</th>
+          <th>{{ _('Наименование на стоката/услугата') }}</th>
+          <th style="width:80px">{{ _('Мярка') }}</th>
+          <th style="width:95px">{{ _('Количество') }}</th>
+          <th style="width:130px">{{ _('Ед. цена без ДДС (€)') }}</th>
+          <th style="width:170px">{{ _('ДДС') }}</th>
+          <th style="width:44px"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="actions">
+      <button type="button" class="btn-secondary btn-small" data-add-row="invoice-bg-items">+ {{ _('Добави ред') }}</button>
+    </div>
+    <div class="invoice-vat-totals" data-table="invoice-bg-items"
+         data-basis="f-vat_basis" data-basis-hint="vat-basis-hint"
+         data-options='{{ invoice_bg_vat_rates_list()|tojson }}'
+         data-labels='{{ {"base": _("основа"), "vat": _("ДДС"), "total": _("Общо"), "pay": _("Сума за плащане, EUR"), "empty": _("Сумите по ставки ще се появят след първия ред с количество и цена.")}|tojson }}'
+         aria-live="polite"></div>
+
+    <label for="f-vat_basis">{{ _('Основание за неначисляване на ДДС') }}</label>
+    <input id="f-vat_basis" type="text" name="vat_basis" placeholder="{{ _('член и алинея от ЗДДС') }}">
+    <p class="field-hint" id="vat-basis-hint" hidden>{{ _('Задължително: има редове с нулева ставка, освободена доставка или обратно начисляване.') }}</p>
+  </fieldset>
+</div>
+
+<div class="card">
+  <fieldset>
+    <legend>{{ _('Плащане') }}</legend>
+    <div class="grid3">
+      <div><label for="f-payment_method">{{ _('Начин на плащане') }}</label>
+        <select id="f-payment_method" name="payment_method">
+          {# Стойността (на бланката) е винаги на български; етикетът — на езика на интерфейса. #}
+          {% for val, lbl in (('По банков път', _('По банков път')), ('В брой', _('В брой')), ('С карта', _('С карта'))) %}<option value="{{ val }}">{{ lbl }}</option>{% endfor %}
+        </select></div>
+      <div><label for="f-payment_due">{{ _('Срок за плащане') }}</label>
+        <input id="f-payment_due" type="date" name="payment_due"></div>
+      <div><label for="f-compiled_by">{{ _('Съставил') }}</label>
+        <input id="f-compiled_by" type="text" name="compiled_by" value="{{ session.get('full_name') or '' }}"></div>
+    </div>
+    <div class="grid3">
+      <div><label for="f-sender_iban">IBAN</label>
+        <input id="f-sender_iban" type="text" name="sender_iban" value="{{ s.get('sender_iban','') }}"></div>
+      <div><label for="f-sender_bic">BIC</label>
+        <input id="f-sender_bic" type="text" name="sender_bic" value="{{ s.get('sender_swift','') }}"></div>
+      <div><label for="f-sender_bank">{{ _('Банка') }}</label>
+        <input id="f-sender_bank" type="text" name="sender_bank" value="{{ s.get('sender_bank','') }}"></div>
+    </div>
+    <label for="f-notes">{{ _('Забележки') }}</label>
+    <textarea id="f-notes" name="notes" rows="2"></textarea>
+  </fieldset>
+
+  {{ inv.invoice_submit_buttons(edit_doc, 'invoice_bg_preview', _('Издай фактурата (запазва се автоматично)')) }}
+</div>
+</form>
+{% endblock %}

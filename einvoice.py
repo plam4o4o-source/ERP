@@ -6,7 +6,9 @@
   * K — вътреобщностна доставка 0 % (купувач с ДДС № от ЕС, доставка до
     друга държава от ЕС; изисква се и датата на доставка, и държавата);
   * G — износ извън ЕС 0 % (Бразилия, Норвегия, ОАЕ…).
-Доставка в България (S 20 %) НЕ се поддържа — отказва се с ясна грешка.
+Доставка в България от фактурите за износ се отказва с ясна грешка; фактурата
+с ДДС (България, invoice_bg) носи ставка на всеки ред — S 20/9 %, Z, E, AE —
+и ДДС по категории (заявка от 10.12.2026).
 
 Редът на елементите следва XSD последователностите на UBL 2.1 (Invoice,
 Party, Item…) — иначе файлът не минава схемата. Никакво тегло (Бразилия е
@@ -135,13 +137,16 @@ def build_invoice(rec, endpoint_scheme=""):
     _cbc(root, "ID", rec["number"])
     _cbc(root, "IssueDate", rec["date"])
     days = fin_data.payment_days(rec["terms_payment"])
-    if days is not None:
+    if rec.get("payment_due"):
+        _cbc(root, "DueDate", rec["payment_due"])
+    elif days is not None:
         try:
             issue = datetime.date.fromisoformat(rec["date"])
             _cbc(root, "DueDate", (issue + datetime.timedelta(days=days)).isoformat())
         except ValueError:
             pass
     _cbc(root, "InvoiceTypeCode", "380")
+    groups = rec.get("vat_groups")
     notes = []
     if rec["description"]:
         notes.append(rec["description"])
@@ -153,6 +158,9 @@ def build_invoice(rec, endpoint_scheme=""):
         notes.append("Letter of credit: " + rec["lc_number"])
     if notes:
         _cbc(root, "Note", " | ".join(notes))
+    # BT-7: дата на данъчното събитие, ако е различна от датата на издаване.
+    if rec.get("tax_date") and rec["tax_date"] != rec["date"]:
+        _cbc(root, "TaxPointDate", rec["tax_date"])
     _cbc(root, "DocumentCurrencyCode", fin_data.CURRENCY)
     # PEPPOL-EN16931-R003: BuyerReference или OrderReference — подаваме и двете при PO.
     _cbc(root, "BuyerReference", rec["orders"][0] if rec["orders"] else rec["number"])
@@ -200,19 +208,25 @@ def build_invoice(rec, endpoint_scheme=""):
     _cbc(le, "RegistrationName", buyer["name"])
     if buyer["vat"] and not fin_data.vat_country(buyer["vat"]):
         _cbc(le, "CompanyID", buyer["vat"])
+    elif groups and buyer.get("eik"):
+        _cbc(le, "CompanyID", buyer["eik"])  # BT-47: ЕИК на получателя
     if buyer.get("email"):
         _cbc(_cac(bp, "Contact"), "ElectronicMail", buyer["email"])
 
     # --- доставка (BG-13): BR-IC-11/12 — дата и държава на доставката
     dl = _cac(root, "Delivery")
-    _cbc(dl, "ActualDeliveryDate", rec["date"])
+    _cbc(dl, "ActualDeliveryDate", rec.get("tax_date") or rec["date"])
     loc = _cac(dl, "DeliveryLocation")
     _address(loc, "Address", cons, cons["country"] or buyer["country"])
     if cons["name"]:
         _cbc(_cac(_cac(dl, "DeliveryParty"), "PartyName"), "Name", cons["name"])
 
     # --- плащане (BG-16/17)
-    if seller["iban"]:
+    method = fin_data._fold(rec.get("payment_method") or "")
+    if groups and ("брой" in method or "cash" in method):
+        pm = _cac(root, "PaymentMeans")
+        _cbc(pm, "PaymentMeansCode", "10", name="In cash")
+    elif seller["iban"]:
         pm = _cac(root, "PaymentMeans")
         _cbc(pm, "PaymentMeansCode", "30", name="Credit transfer")
         _cbc(pm, "PaymentID", rec["number"])
@@ -229,16 +243,34 @@ def build_invoice(rec, endpoint_scheme=""):
     # --- ДДС (BG-23) и суми (BG-22)
     cur = {"currencyID": fin_data.CURRENCY}
     tt = _cac(root, "TaxTotal")
-    _cbc(tt, "TaxAmount", "0.00", **cur)
-    sub = _cac(tt, "TaxSubtotal")
-    _cbc(sub, "TaxableAmount", _money(rec["net"]), **cur)
-    _cbc(sub, "TaxAmount", "0.00", **cur)
-    tc = _cac(sub, "TaxCategory")
-    _cbc(tc, "ID", cat)
-    _cbc(tc, "Percent", "0")
-    _cbc(tc, "TaxExemptionReasonCode", fin_data.VAT_CATEGORIES[cat]["code"])
-    _cbc(tc, "TaxExemptionReason", fin_data.VAT_CATEGORIES[cat]["reason"])
-    _tax_scheme(tc)
+    if groups:
+        # Заявка (10.12.2026): ДДС по категории/ставки (BG-23). Z не носи
+        # основание (BR-Z-10); E и AE — основанието от фактурата (BR-E-10,
+        # BR-AE-10), AE и с кода VATEX-EU-AE.
+        _cbc(tt, "TaxAmount", _money(rec["vat"]), **cur)
+        for g in groups:
+            sub = _cac(tt, "TaxSubtotal")
+            _cbc(sub, "TaxableAmount", _money(g["base"]), **cur)
+            _cbc(sub, "TaxAmount", _money(g["vat"]), **cur)
+            tc = _cac(sub, "TaxCategory")
+            _cbc(tc, "ID", g["category"])
+            _cbc(tc, "Percent", g["rate"])
+            if g["category"] == "AE":
+                _cbc(tc, "TaxExemptionReasonCode", "VATEX-EU-AE")
+            if g["category"] in ("E", "AE"):
+                _cbc(tc, "TaxExemptionReason", rec["vat_basis"] or "Reverse charge")
+            _tax_scheme(tc)
+    else:
+        _cbc(tt, "TaxAmount", "0.00", **cur)
+        sub = _cac(tt, "TaxSubtotal")
+        _cbc(sub, "TaxableAmount", _money(rec["net"]), **cur)
+        _cbc(sub, "TaxAmount", "0.00", **cur)
+        tc = _cac(sub, "TaxCategory")
+        _cbc(tc, "ID", cat)
+        _cbc(tc, "Percent", "0")
+        _cbc(tc, "TaxExemptionReasonCode", fin_data.VAT_CATEGORIES[cat]["code"])
+        _cbc(tc, "TaxExemptionReason", fin_data.VAT_CATEGORIES[cat]["reason"])
+        _tax_scheme(tc)
     lmt = _cac(root, "LegalMonetaryTotal")
     _cbc(lmt, "LineExtensionAmount", _money(rec["net"]), **cur)
     _cbc(lmt, "TaxExclusiveAmount", _money(rec["net"]), **cur)
@@ -269,8 +301,8 @@ def build_invoice(rec, endpoint_scheme=""):
             _cbc(_cac(item, "CommodityClassification"), "ItemClassificationCode",
                  ln["hs_code"], listID="HS")
         ctc = _cac(item, "ClassifiedTaxCategory")
-        _cbc(ctc, "ID", cat)
-        _cbc(ctc, "Percent", "0")
+        _cbc(ctc, "ID", ln["vat_cat"] if groups else cat)
+        _cbc(ctc, "Percent", ln["vat_rate"] if groups else "0")
         _tax_scheme(ctc)
         price = _cac(il, "Price")
         _cbc(price, "PriceAmount", ln["price_text"], **cur)

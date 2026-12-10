@@ -33,7 +33,7 @@ from appcore import (PRINT_TEMPLATES, _parse_decimal, fmt_num, format_bg_date, g
 #: Ред на типовете в диалога и в печата: ЧМР, опаковъчен лист, фактури,
 #: декларации, товарителница, палетни карти.
 TYPE_ORDER = {"cmr": 0, "packing": 1, "invoice_br": 2, "invoice_no": 2, "invoice_dubai": 2,
-              "dualuse": 3, "export_it": 3, "waybill": 4, "pallet": 5}
+              "invoice_bg": 2, "dualuse": 3, "export_it": 3, "waybill": 4, "pallet": 5}
 #: Търси се само сред документите, създадени ±толкова дни около началния.
 WINDOW_DAYS = 30
 #: Кръгове на транзитивното търсене (ЧМР → фактура → декларация…).
@@ -259,6 +259,7 @@ _MENTIONED_IN = {
     "invoice_br": ("cmr", "packing", "dualuse", "export_it", "waybill"),
     "invoice_no": ("cmr", "packing", "dualuse", "export_it", "waybill"),
     "invoice_dubai": ("cmr", "packing", "dualuse", "export_it", "waybill"),
+    "invoice_bg": ("cmr", "packing", "dualuse", "export_it", "waybill"),
 }
 #: Номер на поръчка (PO) има в опаковъчния лист, палетните карти и фактурите.
 _PO_TYPES = ("packing", "pallet") + db.INVOICE_DOC_TYPES
@@ -773,6 +774,7 @@ _COVER_TYPE_TITLES = {
     "invoice_br": "Фактура / Invoice",
     "invoice_no": "Фактура / Commercial invoice",
     "invoice_dubai": "Фактура / Commercial invoice",
+    "invoice_bg": "Фактура / Invoice",
 }
 _CMR_COPY_NOTES = {
     3: "изпращач, получател, превозвач / sender, consignee, carrier",

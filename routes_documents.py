@@ -31,6 +31,7 @@ import attachments
 import shipment_status
 import client_export
 import db
+import invoice_bg
 import invoice_clients_module
 import pallet_ledger
 import pdf_export
@@ -825,6 +826,18 @@ def _save_document_edit(con, row, data, submitted, submitted_version):
                                 % (url_for("edit_document", doc_id=doc_id), token)), None
             number = typed
         _warn_if_mixed_orders(new_data.get("items"))
+    if doc_type == invoice_bg.DOC_TYPE:
+        # Заявка (10.12.2026): същите проверки по чл. 114 ЗДДС и при редакция
+        # (номерът — само ако е сменен).
+        errors = invoice_bg.problems(con, dict(new_data, invoice_number=number),
+                                     check_number=number != row["number"],
+                                     exclude_doc_id=doc_id)
+        if errors:
+            for text in errors:
+                flash(_("Промените НЕ са записани: %s") % text, "error")
+            token = _store_preview("doc", (doc_type, new_data, doc_id, current_version))
+            return redirect("%s?restore=%s"
+                            % (url_for("edit_document", doc_id=doc_id), token)), None
     new_data["number"] = number
     new_data["barcode"] = row["barcode"]
     # Одит (04.10.2026, F10): при смяна на клиента — псевдонимът на новия;
@@ -1142,6 +1155,24 @@ _XLSX_FIELDS = {
     "invoice_br": _INVOICE_FIELDS,
     "invoice_no": _INVOICE_FIELDS,
     "invoice_dubai": _INVOICE_FIELDS,
+    # Заявка (10.12.2026): фактура с ДДС (България) — реквизитите по чл. 114
+    # ЗДДС; сумите по ставки („__bg_*“) се смятат от редовете (invoice_bg.summary).
+    "invoice_bg": [
+        (N_("Дата на издаване"), "doc_date"), (N_("Дата на данъчното събитие"), "tax_date"),
+        (N_("Място на сделката"), "place"), (N_("Валута"), "currency"),
+        (N_("Доставчик"), "sender_name"), (N_("Адрес доставчик"), "sender_address"),
+        (N_("ЕИК доставчик"), "sender_eik"), (N_("ДДС № доставчик"), "sender_vat"),
+        (N_("МОЛ доставчик"), "sender_mol"),
+        (N_("Получател"), "consignee_name"), (N_("Адрес получател"), "consignee_address"),
+        (N_("Град получател"), "consignee_city"), (N_("ЕИК получател"), "consignee_eik"),
+        (N_("ДДС № получател"), "consignee_vat"), (N_("МОЛ получател"), "consignee_contact"),
+        (N_("Данъчна основа, EUR"), "__bg_net__"), (N_("ДДС, EUR"), "__bg_vat__"),
+        (N_("Сума за плащане, EUR"), "__bg_total__"),
+        (N_("Основание за неначисляване на ДДС"), "vat_basis"),
+        (N_("Начин на плащане"), "payment_method"), (N_("Срок за плащане"), "payment_due"),
+        (N_("IBAN"), "sender_iban"), (N_("BIC"), "sender_bic"), (N_("Банка"), "sender_bank"),
+        (N_("Съставил"), "compiled_by"), (N_("Забележки"), "notes"),
+    ],
 }
 
 _XLSX_ITEM_COLUMNS = {
@@ -1182,6 +1213,9 @@ _XLSX_ITEM_COLUMNS = {
                       ("material_code", "Код на материала"), ("qty", "Количество"),
                       ("unit_price", "Единична цена, EUR"),
                       ("__row_total__", "Обща цена, EUR")],
+    "invoice_bg": [("description", "Наименование на стоката/услугата"), ("unit", "Мярка"),
+                   ("qty", "Количество"), ("unit_price", "Ед. цена без ДДС, EUR"),
+                   ("__vat_label__", "ДДС"), ("__row_total__", "Стойност без ДДС, EUR")],
 }
 
 # Одит (16.08.2026, находка №19, средна): всички стойности в data/items се
@@ -1415,6 +1449,7 @@ _DATE_FIELDS = {
     "invoice_br": {"doc_date"},
     "invoice_no": {"doc_date"},
     "invoice_dubai": {"doc_date"},
+    "invoice_bg": {"doc_date", "tax_date", "payment_due"},
 }
 
 #: Изчислените колони на редовете във фактурите — не се пазят в data (за
@@ -1425,6 +1460,8 @@ _DATE_FIELDS = {
 _INVOICE_COMPUTED_COLUMNS = {
     "__row_total__": invoice_row_total,
     "__row_weight__": invoice_row_weight,
+    # Заявка (10.12.2026): ставката на реда във фактурата с ДДС (България).
+    "__vat_label__": lambda it: invoice_bg.vat_label(invoice_bg.vat_key(it)),
 }
 
 
@@ -1499,6 +1536,9 @@ def _export_fields_and_items(doc_type, data):
         # items (виж appcore.pallet_total_qty), точно както във формата и
         # печатните шаблони.
         value = pallet_total_qty(data.get("items")) if key == "__total_qty__" else data.get(key, "")
+        if key.startswith("__bg_"):
+            # Заявка (10.12.2026): сумите на фактурата с ДДС — от редовете.
+            value = invoice_bg.summary_for(data)[key[5:-2] + "_text"]
         # Одит (25.08.2026, находка №11 / 26.09.2026, находка №8): валутата
         # е фиксирана — съвпада с печатната бланка и за стари записи.
         if key in _FIELD_EXPORT_FIXED:
@@ -2337,6 +2377,7 @@ _REQUIRED_FIELDS = {
     "invoice_br": ("consignee_name",),
     "invoice_no": ("consignee_name",),
     "invoice_dubai": ("consignee_name",),
+    "invoice_bg": ("consignee_name",),
 }
 
 
@@ -2392,6 +2433,17 @@ def _issue_new_document(con, doc_type, data):
                 "и опитайте пак — въведеното е запазено."), "error")
         token = _store_preview("doc", (doc_type, data, None, None))
         return redirect("%s?restore=%s" % (form_url, token)), None
+    if doc_type == invoice_bg.DOC_TYPE:
+        # Заявка (10.12.2026): фактурата с ДДС не се издава без реквизитите по
+        # чл. 114 ЗДДС и без уникален 10-цифрен номер (invoice_bg.problems).
+        errors = invoice_bg.problems(con, data)
+        if errors:
+            for text in errors:
+                flash(_("Фактурата НЕ е издадена: %s") % text, "error")
+            token = _store_preview("doc", (doc_type, data, None, None))
+            return redirect("%s?restore=%s" % (form_url, token)), None
+        for text in invoice_bg.warnings(data):
+            flash(text, "warning")
     if flow["needs_items"]:
         # Одит (12.08.2026, находка №3): за ВСИЧКИ типове документи с
         # редове (не само фактурите с ръчен номер по-долу) — вижте
@@ -2596,7 +2648,11 @@ def _document_new(doc_type):
         ctx["invoice_clients_total"] = invoice_clients_module.count_all(con)
         ctx["invoice_clients_json"] = invoice_clients_module.as_json(con)
     if flow["manual_number_field"]:
-        ctx["suggested_invoice_number"] = _suggest_invoice_number(con, doc_type)
+        # Заявка (10.12.2026): при фактурата с ДДС — 10-цифрен номер по всички
+        # години (номерацията по ЗДДС не започва отначало всяка година).
+        ctx["suggested_invoice_number"] = (invoice_bg.suggest_number(con)
+                                           if doc_type == invoice_bg.DOC_TYPE
+                                           else _suggest_invoice_number(con, doc_type))
     if restore_data is not None:
         ctx["edit_data"] = restore_data
     return render_template(flow["form_template"], **ctx)

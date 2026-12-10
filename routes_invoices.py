@@ -96,6 +96,9 @@ def register(app):
     # — страницата „Е-фактури 2028“, проверка и преглед на структурирани фактури.
     import einvoice_ready
     einvoice_ready.register(app)
+    # Заявка (10.12.2026): фактура с ДДС към получател в България.
+    import invoice_bg
+    invoice_bg.register(app)
 
 
 @login_required

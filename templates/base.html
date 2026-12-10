@@ -17,6 +17,7 @@
 {# Заявка (06.11.2026, CUSTOMS): LDM, CN/TARIC, проверка Норвегия, Intrastat. #}
 <link rel="stylesheet" href="{{ url_for('static', filename='customs.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='einvoice.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='invoice-bg.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='modern.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='modern-dashboard.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='modern-modules.css') }}">
@@ -121,6 +122,8 @@
       {{ navitem('invoice_br_new', _('Фактура за Бразилия'), 'file-text') }}
       {{ navitem('invoice_no_new', _('Фактура за Норвегия'), 'file-text') }}
       {{ navitem('invoice_dubai_new', _('Фактура за Дубай'), 'file-text') }}
+      {# Заявка (10.12.2026): фактура с ДДС към получател в България (invoice_bg.py). #}
+      {{ navitem('invoice_bg_new', _('Фактура с ДДС (България)'), 'file-text') }}
       {{ navitem('invoices_list', _('Издадени фактури'), 'folder') }}
       {# Заявка (10.12.2026): готовност за задължителното е-фактуриране (einvoice_ready.py). #}
       {{ navitem('einvoice_ready', _('Е-фактури 2028'), 'shield') }}
@@ -407,6 +410,7 @@
 {% if session.user_id and not public_view %}<script src="{{ url_for('static', filename='book.js') }}"></script>{% endif %}
 {# Заявка (06.11.2026, CUSTOMS): CN/TARIC, EORI/MRN и калкулатор LDM (само където има маркерите). #}
 <script src="{{ url_for('static', filename='customs.js') }}"></script>
+<script src="{{ url_for('static', filename='invoice-bg.js') }}"></script>
 {# Заявка (10.12.2026, PH Logistics Modern): горна лента, свиване на менюто, смяна на тема. #}
 <script src="{{ url_for('static', filename='modern.js') }}"></script>
 {% block scripts %}{% endblock %}

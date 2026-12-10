@@ -111,6 +111,8 @@ def _records(con):
 
 
 def _due_date(rec):
+    if rec.get("payment_due"):  # фактурата с ДДС (България) има изричен срок
+        return rec["payment_due"]
     days = fin_data.payment_days(rec["terms_payment"])
     if days is None:
         return ""
@@ -171,7 +173,10 @@ def _line_columns():
         (_("Единична цена"), lambda r, ln: ln["price"]),
         (_("Стойност"), lambda r, ln: ln["total"]),
         (_("Валута"), lambda r, ln: r["currency"]),
-        (_("ДДС категория"), lambda r, ln: r["vat_category"]),
+        (_("ДДС категория"), lambda r, ln: ln.get("vat_cat") if r.get("vat_groups")
+         else r["vat_category"]),
+        # Заявка (10.12.2026): ставката на реда — само при фактурата с ДДС.
+        (_("ДДС ставка, %"), lambda r, ln: ln.get("vat_rate") if r.get("vat_groups") else 0),
     ]
 
 
@@ -322,7 +327,8 @@ def mi_value(rec, field, settings):
         "debit_account": settings.get("fin_mi_debit") or "411",
         "credit_account": settings.get("fin_mi_credit") or "702",
         "net": rec["net"], "vat": rec["vat"], "total": rec["total"],
-        "currency": rec["currency"], "vat_rate": 0, "vat_category": rec["vat_category"],
+        "currency": rec["currency"], "vat_rate": rec.get("vat_rate_text") or 0,
+        "vat_category": rec["vat_category"],
         "vat_basis": rec["vat_basis"],
         "description": "Фактура № %s%s" % (rec["number"], (" / PO " + ", ".join(rec["orders"]))
                                            if rec["orders"] else ""),

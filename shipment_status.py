@@ -798,7 +798,7 @@ def shipment_pod_mark(anchor_id, attachment_id):
 # ---------------------------------------------------------------- „Повтори пратка“
 
 _REPEAT_ORDER = {"cmr": 0, "packing": 1, "invoice_br": 2, "invoice_no": 2, "invoice_dubai": 2,
-                 "dualuse": 3, "export_it": 3, "waybill": 4, "pallet": 5}
+                 "invoice_bg": 2, "dualuse": 3, "export_it": 3, "waybill": 4, "pallet": 5}
 #: По подразбиране отметнати: ЧМР и опаковъчният лист (останалите — по избор).
 _REPEAT_DEFAULT = ("cmr", "packing")
 

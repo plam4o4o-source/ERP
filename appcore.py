@@ -154,6 +154,7 @@ PRINT_TEMPLATES = {
     "invoice_br": "invoice_br_print.html",
     "invoice_no": "invoice_no_print.html",
     "invoice_dubai": "invoice_dubai_print.html",
+    "invoice_bg": "invoice_bg_print.html",
 }
 
 FORM_TEMPLATES = {
@@ -166,6 +167,7 @@ FORM_TEMPLATES = {
     "invoice_br": "invoice_br_form.html",
     "invoice_no": "invoice_no_form.html",
     "invoice_dubai": "invoice_dubai_form.html",
+    "invoice_bg": "invoice_bg_form.html",
 }
 
 # Регистър на петте документни потока (издаване/преглед) — заменя петте
@@ -273,6 +275,18 @@ DOCUMENT_FLOWS = {
         "invoice_clients": True,
         "success_message": N_("Фактура за Дубай № %s е издадена и запазена."),
         "default_sender_lang": "en",
+    },
+    # Заявка (10.12.2026): фактура с ДДС към получател в България (invoice_bg.py)
+    # — на български (изпращачът е винаги на БГ), получателят е от общата
+    # адресна книга (там са ЕИК и ДДС №), номерът е 10-цифрен и задължителен.
+    "invoice_bg": {
+        "form_template": FORM_TEMPLATES["invoice_bg"],
+        "needs_items": True,
+        "embed_unload_points": False,
+        "manual_number_field": "invoice_number",
+        "invoice_clients": True,
+        "success_message": N_("Фактура № %s е издадена и запазена."),
+        "default_sender_lang": "bg",
     },
 }
 
