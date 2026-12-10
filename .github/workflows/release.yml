@@ -64,7 +64,7 @@ jobs:
         run: |
           pip install -r requirements.txt -c constraints-release.txt
           pip install pyinstaller==6.21.0 -c constraints-release.txt
-          pip install "pytest>=8.0" -c constraints-release.txt
+          pip install "pytest>=8.0" pytest-timeout -c constraints-release.txt
 
       - name: Run tests (hard gate)
         # Одит (16.08.2026, находка №28, дребна — частично): .github/
@@ -101,9 +101,16 @@ jobs:
         # забиване. 40 мин. връща запаса приблизително ×2 спрямо горната
         # граница на измереното, без да губи смисъла на предпазителя (при
         # блокиран GUI цикъл алтернативата е 6 часа).
+        #
+        # Заявка (10.12.2026): изданията 3.91.0 и 3.92.0 увиснаха в тази стъпка
+        # повече от час, без 40-минутният таван да я спре — и без лог, защото
+        # логът на незавършила стъпка не може да се изтегли. --timeout (плъгин
+        # pytest-timeout, метод „thread“): тест, който тече над 5 мин., се
+        # спира, отпечатва се стекът на всички нишки (точно къде е забил) и
+        # стъпката пада веднага — с лог. --durations: най-бавните тестове.
         if: steps.exists.outputs.exists == 'false'
         timeout-minutes: 40
-        run: python -m pytest -q -m "not e2e"
+        run: python -m pytest -q -m "not e2e" --timeout=300 --timeout-method=thread --durations=25
 
       - name: Stamp version into exe metadata
         # Обновява version_info.txt на всеки билд: версийния номер (FileVersion/
