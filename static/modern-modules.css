@@ -3,12 +3,12 @@
 
    Част 1 — НОВИТЕ страници (Автопарк /fleet, Поръчки /orders): класовете
    fleet-*, ord-*, mod-* са само в техните шаблони, затова стоят без
-   /* Модерните правила — само за екрана (печатът остава като в Classic). */
-@media screen {
-:root[data-ui="modern"] — страниците изглеждат добре и в класическите теми
+   :root[data-ui="modern"] — страниците изглеждат добре и в класическите теми
    (цветовете идват от общите променливи на темата).
    Част 2 — полировка на СЪЩЕСТВУВАЩИТЕ модули: ВСИЧКО е под
    :root[data-ui="modern"] — класическият вид не се променя. */
+/* Модерните правила — само за екрана (печатът остава като в Classic). */
+@media screen {
 
 /* =============================================================== 1. нови страници */
 
@@ -16,6 +16,7 @@
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
   gap: 8px 16px; margin-bottom: 14px;
 }
+.mod-page-head > div:first-child { flex: 1 1 420px; min-width: 0; }
 .mod-page-head h1 { margin-bottom: 4px; }
 .mod-page-head .page-lead { margin: 0; max-width: 820px; }
 .mod-page-head .actions { margin: 0; }
@@ -204,16 +205,26 @@ a.mod-chip:hover { text-decoration: none; border-color: var(--accent); }
 /* Лепкаво заглавие на таблицата на широк екран (под горната лента).
    Обвивката overflow-x:auto (вграден стил) прави таблицата скрол-контейнер
    и sticky не работи — на широк екран таблицата се побира, затова там
-   обвивката е видима. На тесен екран остава хоризонталното плъзгане. */
+   обвивката е видима. На тесен екран остава хоризонталното плъзгане.
+   Заявка (24.12.2026): ако редовете все пак са по-широки от картата,
+   modern.js слага .is-wide на обвивката — плъзгането се връща, а заглавието
+   не е лепкаво (таблицата излизаше извън картата в „Всички документи“). */
 @media screen and (min-width: 1200px) {
-  :root[data-ui="modern"] [data-search-results] .card > div[style*="overflow-x"]:has(> table.list) { overflow: visible !important; }
+  :root[data-ui="modern"] [data-search-results] .card > div[style*="overflow-x"]:not(.is-wide):has(> table.list) { overflow: visible !important; }
   :root[data-ui="modern"] [data-search-results] table.list { overflow: visible; }
   :root[data-ui="modern"] [data-search-results] table.list tr:first-child > th {
     position: sticky; top: var(--topbar-h, 60px); z-index: 3;
     box-shadow: 0 1px 0 var(--border);
   }
+  :root[data-ui="modern"] [data-search-results] .is-wide > table.list tr:first-child > th { position: static; }
   :root[data-ui="modern"] [data-search-results] table.list tr:first-child > th:first-child { border-top-left-radius: var(--radius-lg); }
   :root[data-ui="modern"] [data-search-results] table.list tr:first-child > th:last-child { border-top-right-radius: var(--radius-lg); }
+}
+
+/* Заявка (24.12.2026): на лаптоп авторът и датата се пренасят на два реда —
+   така бутоните за действия се побират в картата. */
+@media screen and (min-width: 1000px) and (max-width: 1500px) {
+  :root[data-ui="modern"] table.list td.wrap-narrow { white-space: normal; }
 }
 
 /* ---- Страници: пагинация, празни състояния */

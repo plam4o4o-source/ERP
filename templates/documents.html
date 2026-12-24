@@ -106,7 +106,7 @@
     {# Одит (04.10.2026, P10/A7): заглавието на колоната с действия не е
        празно (скрит текст за екранния четец), а клетките носят data-label —
        на телефон редът става карта и етикетът идва от него. #}
-    <tr><th>{{ _('Тип') }}</th><th>{{ _('Номер') }}</th><th>{{ _('Баркод') }}</th><th>{{ _('Получател/Клиент') }}</th><th>{{ _('Издаден от') }}</th><th>{{ _('Дата') }}</th><th><span class="visually-hidden">{{ _('Действия') }}</span></th></tr>
+    <tr><th>{{ _('Тип') }}</th><th>{{ _('Номер') }}</th><th>{{ _('Баркод') }}</th><th>{{ _('Получател/Клиент')|e|replace('/', '/<wbr>'|safe) }}</th><th>{{ _('Издаден от') }}</th><th>{{ _('Дата') }}</th><th><span class="visually-hidden">{{ _('Действия') }}</span></th></tr>
     {% set ns = namespace(prev_key=None) %}
     {# Одит (01.10.2026, F5): иконите, преводите и CSRF токенът се смятат
        веднъж, не по веднъж на ред (/docs 28 → 12 ms при 100 реда). #}
@@ -138,8 +138,8 @@
       <td class="nowrap" data-label="{{ l_number }}">{{ doc.number }}{% set sb = ship_badges.get(doc.id) %}{% if sb %}<br><span class="ship-badge ship-badge--{{ sb.status }}{% if not sb.is_anchor %} is-member" title="{{ t_member }}{% endif %}">{{ sb.label }}</span>{% if sb.pod %}<span class="ship-pod-icon" title="{{ t_pod }}">{{ icon_ref('file-text', 13) }}POD</span>{% endif %}{% endif %}</td>
       <td class="nowrap" data-label="{{ l_barcode }}">{{ doc.barcode }}</td>
       <td data-label="{{ l_client }}">{{ client_name or '—' }}</td>
-      <td class="nowrap" data-label="{{ l_author }}">{{ doc.author or '—' }}</td>
-      <td class="nowrap" data-label="{{ l_date }}">{{ format_date(doc.created_at) }}</td>
+      <td class="nowrap wrap-narrow" data-label="{{ l_author }}">{{ doc.author or '—' }}</td>
+      <td class="nowrap wrap-narrow" data-label="{{ l_date }}">{{ format_date(doc.created_at) }}</td>
       {# Одит (04.10.2026, P2/Б7): основното действие „Преглед“ е контурен
          бутон; „Редактирай“, „Копирай като нов“ и „Изтрий“ са тихи иконни
          бутони (текстът е в .btn-label — скрит визуално, но четим; изтриването

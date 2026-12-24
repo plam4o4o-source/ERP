@@ -172,8 +172,28 @@
     }, 400);
   }
 
+  /* Заявка (24.12.2026): таблица, по-широка от картата си, се плъзга вътре в
+     нея (.is-wide — modern-modules.css), вместо да излиза навън. Мери се наново
+     при промяна на ширината (и свито меню) и след живото търсене. */
+  function initWideTables() {
+    var boxes = document.querySelectorAll("[data-search-results]");
+    if (!boxes.length) return;
+    function check() {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-search-results] .card > div[style*="overflow-x"]'), function (wrap) {
+        var table = wrap.querySelector("table.list");
+        if (table) wrap.classList.toggle("is-wide", table.offsetWidth > wrap.clientWidth + 1);
+      });
+    }
+    check();
+    Array.prototype.forEach.call(boxes, function (box) {
+      if (typeof ResizeObserver === "function") new ResizeObserver(check).observe(box);
+      new MutationObserver(check).observe(box, { childList: true });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initCollapse();
+    initWideTables();
     initSearchSlot();
     initMenus();
     initNotesBadge();
